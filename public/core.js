@@ -161,38 +161,58 @@ function orderDailyEvents(dateKey, events) {
 // TOČKOVANJE IN IZRAČUN POLETA OD LETA 0 DO LETA 2026
 // (Do leta 2026 priletiš ZGOLJ, če zadeneš vseh 5 letnic točno v nulo!)
 // ============================================================================
-function calculateScore(guessYear, actualYear, eraId) {
-  const diff = Math.abs(guessYear - actualYear);
-  if (diff === 0) {
-    return { points: 1000, tier: "tier-perfect", emoji: "🎯" };
-  }
+// ============================================================================
+// TOČKOVANJE — od UNIFIED_SCORING_FROM enotno za vsa obdobja:
+//   🎯 0 let      = 1000 točk
+//   🔥 1–5 let    = 950 → 800
+//   🌤️ 6–25 let   = 750 → 500
+//   🌥️ 26–100 let = 450 → 150
+//   ❄️ nad 100    = 100 → 0 (pri 300 letih in več 0)
+// Pretekli dnevni izzivi se točkujejo po starem pravilu, da rezultati v sobah
+// in zgodovini ostanejo primerljivi.
+// ============================================================================
+const UNIFIED_SCORING_FROM = "2026-12-05";
 
-  const scaleByEra = {
-    1: 95,
-    2: 45,
-    3: 24,
-    4: 15,
-    5: 9
-  };
+function tierForPoints(points, diff) {
+  if (diff === 0) return { tier: "tier-perfect", emoji: "🎯" };
+  if (points >= 800) return { tier: "tier-great", emoji: "🟢" };
+  if (points >= 500) return { tier: "tier-good", emoji: "🟡" };
+  if (points >= 150) return { tier: "tier-ok", emoji: "🟠" };
+  return { tier: "tier-miss", emoji: "🔴" };
+}
+
+function unifiedPoints(diff) {
+  const lin = (d, d0, d1, p0, p1) => p0 + ((d - d0) / (d1 - d0)) * (p1 - p0);
+  if (diff === 0) return 1000;
+  if (diff <= 5) return Math.round(lin(diff, 1, 5, 950, 800));
+  if (diff <= 25) return Math.round(lin(diff, 6, 25, 750, 500));
+  if (diff <= 100) return Math.round(lin(diff, 26, 100, 450, 150));
+  if (diff < 300) return Math.round(lin(diff, 101, 300, 100, 0));
+  return 0;
+}
+
+// Staro točkovanje (do UNIFIED_SCORING_FROM): odvisno od obdobja
+function legacyPoints(diff, eraId) {
+  if (diff === 0) return 1000;
+  const scaleByEra = { 1: 95, 2: 45, 3: 24, 4: 15, 5: 9 };
   const halfLife = scaleByEra[eraId] || 25;
+  return Math.max(0, Math.min(985, Math.round(1000 * Math.exp(-diff / halfLife))));
+}
 
-  const rawPoints = Math.round(1000 * Math.exp(-diff / halfLife));
-  const points = Math.max(0, Math.min(985, rawPoints));
-
-  let tier = "tier-miss";
-  let emoji = "🔴";
-  if (points >= 800) {
-    tier = "tier-great";
-    emoji = "🟢";
-  } else if (points >= 500) {
-    tier = "tier-good";
-    emoji = "🟡";
-  } else if (points >= 200) {
-    tier = "tier-ok";
-    emoji = "🟠";
+// dateKey: datum dnevnega izziva (za stare dneve staro pravilo); brez datuma = novo
+function calculateScore(guessYear, actualYear, eraId, dateKey = null) {
+  const diff = Math.abs(guessYear - actualYear);
+  const legacy = dateKey && dateKey < UNIFIED_SCORING_FROM;
+  const points = legacy ? legacyPoints(diff, eraId) : unifiedPoints(diff);
+  if (legacy) {
+    // stare meje stopenj (800 / 500 / 200)
+    if (diff === 0) return { points, tier: "tier-perfect", emoji: "🎯" };
+    if (points >= 800) return { points, tier: "tier-great", emoji: "🟢" };
+    if (points >= 500) return { points, tier: "tier-good", emoji: "🟡" };
+    if (points >= 200) return { points, tier: "tier-ok", emoji: "🟠" };
+    return { points, tier: "tier-miss", emoji: "🔴" };
   }
-
-  return { points, tier, emoji };
+  return { points, ...tierForPoints(points, diff) };
 }
 
 function computeJourneyYearFromGuesses(guesses) {
@@ -227,7 +247,7 @@ function scoreDailyAnswers(dateKey, answers) {
     if (!Number.isInteger(guessYear) || guessYear < 1 || guessYear > 2026) {
       throw new Error("Letnica mora biti celo število med 1 in 2026.");
     }
-    const { points, tier, emoji } = calculateScore(guessYear, ev.year, ev.era);
+    const { points, tier, emoji } = calculateScore(guessYear, ev.year, ev.era, dateKey);
     return { eventId: ev.id, guessYear, actualYear: ev.year, diff: Math.abs(guessYear - ev.year), points, tier, emoji, timedOut: false };
   });
   const points = guesses.reduce((sum, g) => sum + g.points, 0);

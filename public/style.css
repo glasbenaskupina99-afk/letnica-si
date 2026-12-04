@@ -5327,12 +5327,14 @@ html.touch .hint-touch { display: inline; }
 
 .verdict.v-hot { --c: #34d399; --vbg: rgba(52, 211, 153, 0.12); --vln: rgba(52, 211, 153, 0.45); }
 .verdict.v-warm { --c: #fbbf24; --vbg: rgba(251, 191, 36, 0.11); --vln: rgba(251, 191, 36, 0.42); }
+.verdict.v-far { --c: #fb923c; --vbg: rgba(251, 146, 60, 0.11); --vln: rgba(251, 146, 60, 0.42); }
 .verdict.v-cold { --c: #60a5fa; --vbg: rgba(96, 165, 250, 0.11); --vln: rgba(96, 165, 250, 0.42); }
 .verdict.v-timeout { --c: #f87171; --vbg: rgba(248, 113, 113, 0.11); --vln: rgba(248, 113, 113, 0.42); }
 
 [data-theme="light"] .verdict.v-gold { --c: #a86b06; }
 [data-theme="light"] .verdict.v-hot { --c: #0f8a5f; }
 [data-theme="light"] .verdict.v-warm { --c: #a06a00; }
+[data-theme="light"] .verdict.v-far { --c: #c2410c; }
 [data-theme="light"] .verdict.v-cold { --c: #2563eb; }
 [data-theme="light"] .verdict.v-timeout { --c: #c2410c; }
 

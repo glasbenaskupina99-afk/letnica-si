@@ -803,7 +803,7 @@ function submitCurrentGuess() {
 
   const ev = state.events[state.currentRound];
   const diff = Math.abs(rawVal - ev.year);
-  const { points, tier, emoji } = calculateScore(rawVal, ev.year, ev.era);
+  const { points, tier, emoji } = calculateScore(rawVal, ev.year, ev.era, state.mode === "daily" ? state.activeDateKey : null);
 
   const prevYear = state.journeyYear;
   const tempGuesses = [...state.guesses, { points, diff, timedOut: false }];
@@ -883,7 +883,8 @@ function verdictFor(g) {
   if (g.diff === 0) return { cls: "v-gold", tag: "🎯 Zadetek v nulo!", bars: 4 };
   if (g.tier === "tier-great") return { cls: "v-hot", tag: "🔥 Vroče!", bars: 3 };
   if (g.tier === "tier-good") return { cls: "v-warm", tag: "🌤️ Toplo", bars: 2 };
-  return { cls: "v-cold", tag: "❄️ Daleč", bars: 1 };
+  if (g.tier === "tier-ok") return { cls: "v-far", tag: "🌥️ Daleč", bars: 1 };
+  return { cls: "v-cold", tag: "❄️ Zelo daleč", bars: 0 };
 }
 
 function showVerdict(g, ev) {
