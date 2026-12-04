@@ -171,7 +171,7 @@ function orderDailyEvents(dateKey, events) {
 // Pretekli dnevni izzivi se točkujejo po starem pravilu, da rezultati v sobah
 // in zgodovini ostanejo primerljivi.
 // ============================================================================
-const UNIFIED_SCORING_FROM = "2026-12-05";
+const UNIFIED_SCORING_FROM = "2026-12-04";
 
 function tierForPoints(points, diff) {
   if (diff === 0) return { tier: "tier-perfect", emoji: "🎯" };

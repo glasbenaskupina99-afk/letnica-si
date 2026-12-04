@@ -188,6 +188,13 @@ function pruneDailyHistory() {
     if (!valid) {
       delete state.dailyHistory[key];
       changed = true;
+    } else if (key >= UNIFIED_SCORING_FROM) {
+      const guesses = rescoreGuesses(key, entry.guesses);
+      const score = guesses.reduce((sum, g) => sum + (g.points || 0), 0);
+      if (score !== entry.score) {
+        state.dailyHistory[key] = { ...entry, guesses, score, reachedYear: computeJourneyYearFromGuesses(guesses) };
+        changed = true;
+      }
     }
   });
   if (state.lastCompletedDate && !state.dailyHistory[state.lastCompletedDate]) {
@@ -319,10 +326,33 @@ const DAILY_PROGRESS_KEY = "casolov_daily_progress";
 
 function readDailyProgress() {
   try {
-    return JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY) || "null");
+    const p = JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY) || "null");
+    if (p && p.dateKey && Array.isArray(p.guesses)) p.guesses = rescoreGuesses(p.dateKey, p.guesses);
+    return p;
   } catch {
     return null;
   }
+}
+
+// Ponovno točkuje shranjene odgovore po pravilu, ki velja za ta dan
+// (npr. ko se enotno točkovanje začne že na dan, ki je bil delno odigran).
+function rescoreGuesses(dateKey, guesses) {
+  const events = getDailyEventsForDateKey(dateKey);
+  const out = [];
+  guesses.forEach((g) => {
+    const ev = events.find((e) => e.id === g.eventId);
+    let ng = { ...g };
+    if (ev && !g.timedOut && Number.isInteger(g.guessYear)) {
+      const { points, tier, emoji } = calculateScore(g.guessYear, ev.year, ev.era, dateKey);
+      ng = { ...ng, points, tier, emoji };
+    }
+    const before = computeJourneyYearFromGuesses(out);
+    const after = computeJourneyYearFromGuesses([...out, ng]);
+    ng.targetYearAfter = after;
+    ng.yearGain = Math.max(0, after - before);
+    out.push(ng);
+  });
+  return out;
 }
 
 function saveDailyProgress(roundStartedAt) {
