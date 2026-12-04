@@ -1179,6 +1179,16 @@ function finishGameSession() {
 }
 
 // Anonimna statistika: koliko iger je odigranih (brez osebnih podatkov)
+// Anonimno štetje obiskov (strežnik shrani le dnevno psevdonimno oznako, ne IP-naslova)
+function reportVisitAnonymously() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    fetch("/api/visit", { method: "POST", keepalive: true }).catch(() => {});
+  } catch {
+    /* statistika ni pomembna za igro */
+  }
+}
+
 function reportPlayAnonymously(isFreshDaily) {
   if (!/^https?:$/.test(location.protocol)) return;
   if (state.mode === "daily" && !isFreshDaily) return;
@@ -2037,6 +2047,7 @@ function closeModal(id) {
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
   loadPersistedState();
+  reportVisitAnonymously();
   checkAchievements(null); // obstoječim igralcem tiho odkleni že izpolnjene dosežke
   applyTheme();
   updateTopbarStreak();

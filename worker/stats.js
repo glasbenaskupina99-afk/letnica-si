@@ -13,6 +13,7 @@ import { todayKeyLjubljana } from "./pages.js";
 
 // Dan, ko se je začelo štetje vseh iger
 const COUNTING_FROM = "2026-11-19";
+const VISITS_FROM = "2026-12-04";
 
 const EVENTS_BY_ID = new Map(globalThis.SLOVENIAN_EVENTS.map((e) => [e.id, e]));
 
@@ -221,6 +222,21 @@ export async function recordPlay(request, env, Core, json, HttpError) {
   return json({ ok: true });
 }
 
+export async function recordVisit(request, env, json) {
+  const day = todayKeyLjubljana();
+  const visitor = await visitorHash(env, request, day);
+  await env.DB.prepare(
+    `INSERT INTO visits (day, visitor, views, first_at) VALUES (?, ?, 1, ?)
+     ON CONFLICT (day, visitor) DO UPDATE SET views = MIN(views + 1, 10000)`
+  )
+    .bind(day, visitor, Date.now())
+    .run();
+  if (Math.random() < 0.01) {
+    await env.DB.prepare("DELETE FROM visits WHERE day < ?").bind(shiftKey(day, -400)).run();
+  }
+  return json({ ok: true });
+}
+
 // ---------------------------------------------------------------- zasebna stran
 async function statsPage(env, url, Core) {
   const today = todayKeyLjubljana();
@@ -253,6 +269,10 @@ async function statsPage(env, url, Core) {
     roomByDay.set(d, x);
   }
   const playsByDay = new Map(daily.map((d) => [d.day, d]));
+  const visitRows = (
+    await env.DB.prepare("SELECT day, COUNT(*) AS visitors, SUM(views) AS views FROM visits WHERE day >= ? GROUP BY day").bind(from).all()
+  ).results;
+  const visitsByDay = new Map(visitRows.map((v) => [v.day, v]));
   const epochKey = Core.formatDateKey(Core.EPOCH_START);
   const allDays = [];
   for (let k = today; k >= from && k >= epochKey; k = shiftKey(k, -1)) allDays.push(k);
@@ -300,6 +320,14 @@ async function statsPage(env, url, Core) {
   });
   const dayNum = Core.getDayNumberFromDateKey(today);
   const maxHour = Math.max(1, ...byHour);
+  const tVisits = visitsByDay.get(today) || { visitors: 0, views: 0 };
+  // Koliko današnjih obiskovalcev je tudi igralo (ista dnevna oznaka)
+  const tConverted = (
+    await env.DB.prepare("SELECT COUNT(*) AS n FROM visits v WHERE v.day = ? AND EXISTS (SELECT 1 FROM plays p WHERE p.day = v.day AND p.visitor = v.visitor)")
+      .bind(today)
+      .first()
+  ).n;
+  const visitTotals = await env.DB.prepare("SELECT COUNT(*) AS visitors, SUM(views) AS views FROM visits").first();
 
   const totals = await env.DB.prepare(
     `SELECT COUNT(*) AS games, SUM(mode = 'daily') AS daily, SUM(mode = 'freeplay') AS free,
@@ -380,12 +408,14 @@ async function statsPage(env, url, Core) {
 </style></head>
 <body><main>
   <h1>Časolov · <span>statistika iger</span> <a href="/statistika?odjava" style="float:right;font-size:13px;color:#8592a8;font-weight:500">Odjava</a></h1>
-  <p class="muted">Danes je ${fmt(today)}. »Igralci« so različni obiskovalci na dan (iz IP-naslova in dnevno spremenljive vrednosti; IP-naslovi se ne shranjujejo). Isti igralec je na različne dni štet ločeno.</p>
+  <p class="muted">Danes je ${fmt(today)}. »Obiskovalci« so različni IP-naslovi, ki so odprli igro, »igralci« pa tisti, ki so odigrali vsaj eno igro; oboje se šteje na dan (iz IP-naslova in dnevno spremenljive vrednosti; IP-naslovi se ne shranjujejo). Isti igralec je na različne dni štet ločeno.</p>
 
   <section class="today">
     <h2>Danes · ${fmt(today)} · izziv #${dayNum}</h2>
     <div class="cards" style="margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
-      <div class="card"><b>${tStats.players}</b><span>različnih igralcev</span></div>
+      <div class="card"><b>${tVisits.visitors}</b><span>različnih obiskovalcev</span></div>
+      <div class="card"><b>${n(tVisits.views)}</b><span>ogledov strani</span></div>
+      <div class="card"><b>${tStats.players}</b><span>različnih igralcev${tVisits.visitors ? ` (${Math.round((tConverted / tVisits.visitors) * 100)} % obiskovalcev)` : ""}</span></div>
       <div class="card"><b>${tStats.games}</b><span>odigranih iger</span></div>
       <div class="card"><b>${tStats.daily}</b><span>dnevnih izzivov</span></div>
       <div class="card"><b>${tStats.free}</b><span>prostih iger</span></div>
@@ -413,23 +443,27 @@ async function statsPage(env, url, Core) {
 
   <h2>Skupaj</h2>
   <div class="cards">
+    <div class="card"><b>${n(visitTotals.visitors)}</b><span>obiskovalcev (vsota po dnevih)</span></div>
+    <div class="card"><b>${n(visitTotals.views)}</b><span>ogledov strani</span></div>
     <div class="card"><b>${n(totals.games)}</b><span>vseh odigranih iger</span></div>
     <div class="card"><b>${n(totals.daily)}</b><span>dnevnih izzivov</span></div>
     <div class="card"><b>${n(totals.free)}</b><span>prostih iger</span></div>
     <div class="card"><b>${n(totals.avg_year)}</b><span>povprečno doseženo leto</span></div>
     <div class="card"><b>${n(totals.landings)}</b><span>pristankov v letu 2026</span></div>
   </div>
-  <p class="muted">Štetje vseh iger teče od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
+  <p class="muted">Štetje obiskov teče od ${fmt(VISITS_FROM)}, štetje vseh iger pa od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
 
   <h2>Zadnjih 30 dni</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Dan</th><th class="r">Igralci</th><th class="r">Dnevni izziv</th><th class="r">Proste igre</th><th class="r">Povp. leto</th><th class="r">Pristanki 2026</th><th class="r">Igre v sobah</th></tr></thead>
+    <thead><tr><th>Dan</th><th class="r">Obiskovalci</th><th class="r">Ogledi</th><th class="r">Igralci</th><th class="r">Dnevni izziv</th><th class="r">Proste igre</th><th class="r">Povp. leto</th><th class="r">Pristanki 2026</th><th class="r">Igre v sobah</th></tr></thead>
     <tbody>${allDays
       .map((day) => {
         const d = playsByDay.get(day) || {};
         const r = roomByDay.get(day);
         const before = day < COUNTING_FROM;
-        return `<tr><td>${fmt(day)}${before ? ' <span class="muted">· pred štetjem</span>' : ""}</td><td class="r"><b>${before ? "–" : n(d.players)}</b></td><td class="r">${before ? "–" : n(d.daily)}</td><td class="r">${before ? "–" : n(d.free)}</td><td class="r">${before ? "–" : n(d.avg_year)}</td><td class="r">${before ? "–" : n(d.landings)}</td><td class="r">${r ? `${r.games} (${r.players.size} ${r.players.size === 1 ? "igralec" : r.players.size === 2 ? "igralca" : r.players.size <= 4 ? "igralci" : "igralcev"})` : 0}</td></tr>`;
+        const v = visitsByDay.get(day);
+        const vCell = (x) => (day < VISITS_FROM ? "–" : n(x));
+        return `<tr><td>${fmt(day)}${before ? ' <span class="muted">· pred štetjem</span>' : ""}</td><td class="r"><b>${vCell(v && v.visitors)}</b></td><td class="r">${vCell(v && v.views)}</td><td class="r"><b>${before ? "–" : n(d.players)}</b></td><td class="r">${before ? "–" : n(d.daily)}</td><td class="r">${before ? "–" : n(d.free)}</td><td class="r">${before ? "–" : n(d.avg_year)}</td><td class="r">${before ? "–" : n(d.landings)}</td><td class="r">${r ? `${r.games} (${r.players.size} ${r.players.size === 1 ? "igralec" : r.players.size === 2 ? "igralca" : r.players.size <= 4 ? "igralci" : "igralcev"})` : 0}</td></tr>`;
       })
       .join("")}</tbody>
   </table></div>

@@ -8,7 +8,7 @@
 import "../public/events.js";
 import "../public/core.js";
 import { archiveIndex, archiveDay, sitemap } from "./pages.js";
-import { recordPlay, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
+import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
 
 const Core = globalThis.CasolovCore;
 
@@ -423,6 +423,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/rooms" && method === "POST") return createRoom(request, env);
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
+  if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
   // Šolski način (beta) vidi samo lastnik, prijavljen v /statistika
   if (path === "/api/beta" && method === "GET") return json({ owner: await isStatsOwner(request, env) });
   if (roomMatch) {
