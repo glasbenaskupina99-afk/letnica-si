@@ -481,12 +481,12 @@ const SLOVENIAN_EVENTS = [
     id: "sl_039",
     era: 2,
     year: 1591,
-    title: "Smrt skladatelja Jacobusa Gallusa v Pragi",
-    prompt: "V Pragi umre največji slovenski renesančni skladatelj Jakob Petelin Kranjski, avtor obsežne zbirke cerkvenih skladb Opus musicum.",
-    category: "Glasba · smrt",
-    region: "Praga",
-    hint: "Zadnje desetletje 16. stoletja.",
-    explanation: "Jacobus Gallus je umrl v Pragi 18. julija 1591."
+    title: "Prvi napad Hasan-paše Predojevića na Sisek",
+    prompt: "Bosanski beglerbeg Hasan-paša Predojević brez napovedi vojne napade trdnjavo Sisek ob Kolpi, a ga branilci, med katerimi so tudi kranjski vojaki, po štirih dneh bojev odbijejo.",
+    category: "Vojaška zgodovina",
+    region: "Sisek / Vojna krajina",
+    hint: "Dve leti pred znamenito bitko pri Sisku.",
+    explanation: "Avgusta 1591 je Hasan-paša prvič oblegal Sisek, ki je varoval pot proti Zagrebu in slovenskim deželam. Napad je bil odbit, odločilna bitka pri Sisku pa je sledila 22. junija 1593."
   },
   {
     id: "sl_040",
@@ -5681,7 +5681,7 @@ const SLOVENIAN_EVENTS = [
     category: "Osebnosti · smrt",
     region: "Praga",
     hint: "Konec 16. stoletja.",
-    explanation: "Gallus je umrl 18. julija 1591, istega leta, ko je izšla njegova zbirka Moralia."
+    explanation: "Gallus je umrl v Pragi 18. julija 1591. Njegovo zbirko Moralia je brat Georg Handl izdal posmrtno, leta 1596 v Nürnbergu."
   },
   {
     id: "sl_509",
