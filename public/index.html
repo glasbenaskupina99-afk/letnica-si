@@ -496,6 +496,20 @@
             <span class="btn-label">Kopiraj besedilo</span>
           </button>
         </div>
+        <div class="reminder-card" id="reminder-card" hidden>
+          <div class="reminder-head">
+            <span class="reminder-ic" aria-hidden="true">🔔</span>
+            <div>
+              <b id="reminder-title">Opomni me na nov izziv</b>
+              <span id="reminder-sub">Vsak dan ob izbrani uri, a le, če izziva še nisi odigral.</span>
+            </div>
+          </div>
+          <div class="reminder-row" id="reminder-controls">
+            <select id="reminder-hour" aria-label="Ura opomnika"></select>
+            <button type="button" class="btn-reminder" id="reminder-toggle">Vklopi opomnik</button>
+          </div>
+          <p class="reminder-note" id="reminder-note" hidden></p>
+        </div>
         <aside class="ad-slot ad-summary" data-ad="summary" aria-label="Oglas" hidden></aside>
         <button type="button" class="btn-secondary-action full" id="btn-summary-play-more">
           <svg class="ic"><use href="#i-shuffle" /></svg>

@@ -9,6 +9,7 @@ import "../public/events.js";
 import "../public/core.js";
 import { archiveIndex, archiveDay, sitemap } from "./pages.js";
 import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
+import { pushRoute, sendReminders } from "./push.js";
 
 const Core = globalThis.CasolovCore;
 
@@ -424,6 +425,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
   if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
+  if (path.startsWith("/api/push/")) return pushRoute(request, env, path, method, json, readJson, HttpError, rateLimit);
   // Šolski način (beta) vidi samo lastnik, prijavljen v /statistika
   if (path === "/api/beta" && method === "GET") return json({ owner: await isStatsOwner(request, env) });
   if (roomMatch) {
@@ -463,5 +465,14 @@ export default {
       console.error(err);
       return json({ error: "Na strežniku je prišlo do napake. Poskusi znova čez trenutek." }, 500);
     }
+  },
+
+  // Opomniki: cron vsakih 5 minut (wrangler.toml → [triggers])
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      sendReminders(env, Core)
+        .then((r) => r.sent && console.log("opomniki", JSON.stringify(r)))
+        .catch((err) => console.error("opomniki", err))
+    );
   }
 };

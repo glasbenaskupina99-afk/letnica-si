@@ -5477,3 +5477,45 @@ html.touch .hint-touch { display: inline; }
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
+
+/* ==================== OPOMNIKI (push obvestila) ==================== */
+.reminder-card {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--gold-line);
+  background: var(--gold-soft);
+  text-align: left;
+}
+.reminder-head { display: flex; gap: 12px; align-items: flex-start; }
+.reminder-ic { font-size: 22px; line-height: 1.2; }
+.reminder-head b { display: block; font-size: 14.5px; font-weight: 800; color: var(--text); }
+.reminder-head span { display: block; font-size: 13px; color: var(--text-2); margin-top: 2px; line-height: 1.4; }
+.reminder-row { display: flex; gap: 8px; margin-top: 12px; }
+.reminder-row select {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.btn-reminder {
+  flex: 1;
+  height: 42px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fcd770, var(--gold));
+  color: var(--gold-ink);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-reminder.off { background: transparent; border: 1px solid var(--line-strong); color: var(--text-2); }
+.btn-reminder:disabled { opacity: 0.6; cursor: progress; }
+.reminder-card.on { border-color: color-mix(in srgb, var(--emerald) 45%, transparent); background: var(--emerald-soft); }
+.reminder-note { margin: 10px 0 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }

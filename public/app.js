@@ -1160,6 +1160,7 @@ function finishGameSession() {
     savePersistedState();
   }
   if (!state.practiceEra) reportPlayAnonymously(isFreshDaily);
+  if (isFreshDaily && state.activeDateKey === formatDateKey(new Date())) reportPushPlayed();
   const freshAchievements = checkAchievements(state.guesses);
 
   const roomsBox = document.getElementById("summary-rooms");
@@ -1176,6 +1177,194 @@ function finishGameSession() {
     renderSummary();
     announceAchievements(freshAchievements);
   });
+}
+
+// ============================================================================
+// OPOMNIKI: spletna push obvestila za nov dnevni izziv
+// ============================================================================
+const PUSH_HOUR_KEY = "casolov_push_hour";
+
+function pushSupported() {
+  return (location.protocol === "https:" || location.hostname === "localhost") && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+
+function isIOSDevice() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isStandaloneApp() {
+  return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+}
+
+function b64uToBytes(str) {
+  const s = str.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(s + "=".repeat((4 - (s.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function currentPushSub() {
+  if (!pushSupported()) return null;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration("/");
+    return reg ? await reg.pushManager.getSubscription() : null;
+  } catch {
+    return null;
+  }
+}
+
+function savedReminderHour() {
+  try {
+    const h = Number(localStorage.getItem(PUSH_HOUR_KEY));
+    return Number.isInteger(h) && h >= 6 && h <= 22 ? h : 8;
+  } catch {
+    return 8;
+  }
+}
+
+function pushContext() {
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  return {
+    playedToday: !!state.dailyHistory[formatDateKey(today)],
+    playedYesterday: !!state.dailyHistory[formatDateKey(yesterday)],
+    streak: state.streak
+  };
+}
+
+async function enableReminder(hour) {
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") throw new Error(perm === "denied" ? "denied" : "dismissed");
+  const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    const res = await fetch("/api/push/key");
+    const { key } = await res.json();
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(key) });
+  }
+  const res = await fetch("/api/push/subscribe", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ subscription: sub.toJSON(), hour, ...pushContext() })
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "server");
+  }
+  try {
+    localStorage.setItem(PUSH_HOUR_KEY, String(hour));
+  } catch {
+    /* ni pomembno */
+  }
+}
+
+async function disableReminder() {
+  const sub = await currentPushSub();
+  if (!sub) return;
+  await fetch("/api/push/unsubscribe", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ endpoint: sub.endpoint })
+  }).catch(() => {});
+  await sub.unsubscribe().catch(() => {});
+}
+
+async function reportPushPlayed() {
+  const sub = await currentPushSub();
+  if (!sub) return;
+  fetch("/api/push/played", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ endpoint: sub.endpoint, streak: state.streak, date: formatDateKey(new Date()) }),
+    keepalive: true
+  }).catch(() => {});
+}
+
+let reminderBusy = false;
+
+async function renderReminderCard() {
+  const card = document.getElementById("reminder-card");
+  if (!card) return;
+  const title = document.getElementById("reminder-title");
+  const sub = document.getElementById("reminder-sub");
+  const controls = document.getElementById("reminder-controls");
+  const select = document.getElementById("reminder-hour");
+  const btn = document.getElementById("reminder-toggle");
+  const note = document.getElementById("reminder-note");
+
+  if (state.practiceEra) {
+    card.hidden = true;
+    return;
+  }
+  // iPhone: obvestila delujejo le v aplikaciji na začetnem zaslonu
+  if (isIOSDevice() && !isStandaloneApp()) {
+    card.hidden = false;
+    card.classList.remove("on");
+    title.textContent = "Opomni me na nov izziv";
+    sub.textContent = "Na iPhonu najprej dodaj Časolov na začetni zaslon: tapni Deli (kvadrat s puščico) in nato »Dodaj na začetni zaslon«. Opomnik nato vklopiš v tej aplikaciji.";
+    controls.hidden = true;
+    note.hidden = true;
+    return;
+  }
+  if (!pushSupported()) {
+    card.hidden = true;
+    return;
+  }
+
+  if (!select.options.length) {
+    for (let h = 6; h <= 22; h++) select.add(new Option(`ob ${h}.00`, String(h)));
+  }
+  const active = (await currentPushSub()) && Notification.permission === "granted";
+  card.hidden = false;
+  controls.hidden = false;
+  card.classList.toggle("on", !!active);
+  select.value = String(savedReminderHour());
+  title.textContent = active ? "Opomnik je vklopljen" : "Opomni me na nov izziv";
+  sub.textContent = active
+    ? `Vsak dan ob ${select.value}.00 te opomnim na nov izziv, a le, če ga še nisi odigral.`
+    : "Vsak dan ob izbrani uri, a le, če izziva še nisi odigral.";
+  btn.textContent = active ? "Izklopi" : "Vklopi opomnik";
+  btn.classList.toggle("off", !!active);
+  if (Notification.permission === "denied") {
+    note.hidden = false;
+    note.textContent = "Obvestila so za to stran v brskalniku blokirana. Dovoli jih v nastavitvah strani (ikona ob naslovu), nato poskusi znova.";
+  } else {
+    note.hidden = true;
+  }
+
+  btn.onclick = async () => {
+    if (reminderBusy) return;
+    reminderBusy = true;
+    btn.disabled = true;
+    try {
+      if (active) await disableReminder();
+      else await enableReminder(Number(select.value));
+    } catch (err) {
+      if (err.message !== "dismissed" && err.message !== "denied") {
+        showToast(`Opomnika ni bilo mogoče vklopiti${err.message && err.message !== "server" ? `: ${String(err.message).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}` : "."}`);
+      }
+    } finally {
+      reminderBusy = false;
+      btn.disabled = false;
+      renderReminderCard();
+    }
+  };
+  select.onchange = async () => {
+    try {
+      localStorage.setItem(PUSH_HOUR_KEY, select.value);
+    } catch {
+      /* ni pomembno */
+    }
+    if (active) {
+      try {
+        await enableReminder(Number(select.value));
+      } catch {
+        /* ostane stara ura */
+      }
+      renderReminderCard();
+    }
+  };
 }
 
 // Anonimna statistika: koliko iger je odigranih (brez osebnih podatkov)
@@ -1313,6 +1502,7 @@ function finishFinale(skipped) {
 
 function renderSummary() {
   document.getElementById("active-round-area").style.display = "none";
+  renderReminderCard();
   const summaryPanel = document.getElementById("summary-panel");
   summaryPanel.classList.add("visible");
 

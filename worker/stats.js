@@ -60,7 +60,7 @@ async function visitorHash(env, request, day = todayKeyLjubljana()) {
 
 // Omejitev števila dejanj na obiskovalca na dan (zaščita brezplačne kvote pred boti)
 // Velikodušno, ker si šola ali podjetje lahko deli en IP-naslov
-export const LIMITS_PER_DAY = { player: 60, room: 30, join: 150, freeplay: 200, login: 10 };
+export const LIMITS_PER_DAY = { player: 60, room: 30, join: 150, freeplay: 200, login: 10, push: 30 };
 
 export async function rateLimit(env, request, action, HttpError) {
   const max = LIMITS_PER_DAY[action];
@@ -328,6 +328,7 @@ async function statsPage(env, url, Core) {
       .first()
   ).n;
   const visitTotals = await env.DB.prepare("SELECT COUNT(*) AS visitors, SUM(views) AS views FROM visits").first();
+  const pushSubs = (await env.DB.prepare("SELECT COUNT(*) AS n FROM push_subs").first()).n;
 
   const totals = await env.DB.prepare(
     `SELECT COUNT(*) AS games, SUM(mode = 'daily') AS daily, SUM(mode = 'freeplay') AS free,
@@ -446,6 +447,7 @@ async function statsPage(env, url, Core) {
     <div class="card"><b>${n(visitTotals.visitors)}</b><span>obiskovalcev (vsota po dnevih)</span></div>
     <div class="card"><b>${n(visitTotals.views)}</b><span>ogledov strani</span></div>
     <div class="card"><b>${n(totals.games)}</b><span>vseh odigranih iger</span></div>
+    <div class="card"><b>${n(pushSubs)}</b><span>naročenih na opomnik</span></div>
     <div class="card"><b>${n(totals.daily)}</b><span>dnevnih izzivov</span></div>
     <div class="card"><b>${n(totals.free)}</b><span>prostih iger</span></div>
     <div class="card"><b>${n(totals.avg_year)}</b><span>povprečno doseženo leto</span></div>

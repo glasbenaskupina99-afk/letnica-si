@@ -12,6 +12,10 @@ binding = "ASSETS"
 # (brezplačno in brez omejitve, ne štejejo v dnevno omejitev zahtev)
 run_worker_first = ["/api/*", "/arhiv", "/arhiv/*", "/sitemap.xml", "/statistika"]
 
+# Opomniki (push obvestila): vsakih 5 minut pošlje tistim, katerih ura je prišla
+[triggers]
+crons = ["*/5 * * * *"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "casolov"
