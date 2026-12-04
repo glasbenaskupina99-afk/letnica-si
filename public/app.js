@@ -876,6 +876,54 @@ function presentRoundOutcome(guessRecord, ev, prevYear, newJourneyYear) {
   }
 }
 
+// Ocena po pristanku: koliko let si zgrešil, v katero smer in kako blizu je to
+// (meje so enake kot pri točkah, zato upoštevajo obdobje)
+function verdictFor(g) {
+  if (g.timedOut) return { cls: "v-timeout", tag: "⏰ Čas je potekel", bars: 0 };
+  if (g.diff === 0) return { cls: "v-gold", tag: "🎯 Zadetek v nulo!", bars: 4 };
+  if (g.tier === "tier-great") return { cls: "v-hot", tag: "🔥 Vroče!", bars: 3 };
+  if (g.tier === "tier-good") return { cls: "v-warm", tag: "🌤️ Toplo", bars: 2 };
+  return { cls: "v-cold", tag: "❄️ Daleč", bars: 1 };
+}
+
+function showVerdict(g, ev) {
+  const box = document.getElementById("verdict");
+  if (!box) return;
+  const v = verdictFor(g);
+  box.className = `verdict ${v.cls}`;
+  void box.offsetWidth; // ponovno sproži animacijo
+  box.classList.add("show");
+  document.getElementById("v-tag").textContent = v.tag;
+
+  const num = document.getElementById("v-num");
+  const unit = document.getElementById("v-unit");
+  const dir = document.getElementById("v-dir");
+  if (g.timedOut) {
+    num.textContent = "–";
+    unit.textContent = "";
+    dir.textContent = "Ni odgovora · 0 točk";
+  } else {
+    // Število let se na hitro odšteje do končne vrednosti
+    const from = Math.min(2025, g.diff * 3 + 25);
+    animateNumber(num, from, g.diff, 750, (n) => {
+      unit.textContent = formatYearsWord(n);
+      return String(n);
+    });
+    dir.textContent = g.diff === 0 ? "Točno na leto" : g.guessYear < ev.year ? "prezgodaj" : "prepozno";
+  }
+
+  // Črtice merilnika se prižgejo ena za drugo
+  box.querySelectorAll(".v-meter i").forEach((bar, i) => {
+    bar.classList.remove("on");
+    if (i < v.bars) setTimeout(() => bar.classList.add("on"), 250 + i * 160);
+  });
+
+  document.getElementById("v-guess").textContent = g.timedOut ? "—" : g.guessYear;
+  document.getElementById("v-actual").textContent = ev.year;
+  document.getElementById("v-fly").textContent = `+${g.yearGain} ${formatYearsWord(g.yearGain)}`;
+  document.getElementById("v-points").textContent = g.points;
+}
+
 function revealRoundResult(guessRecord, ev, prevYear, newJourneyYear, roundIdx) {
   const resPanel = document.getElementById("round-result");
   if (!resPanel.classList.contains("in-flight")) return;
@@ -903,6 +951,8 @@ function revealRoundResult(guessRecord, ev, prevYear, newJourneyYear, roundIdx) 
     jsbTitle.textContent = "Preveliko odstopanje — časoplov je obmiroval";
     jsbSub.textContent = `Ostajaš v letu ${newJourneyYear} (+0 let premika)`;
   }
+
+  showVerdict(guessRecord, ev);
 
   const userYearEl = document.getElementById("res-user-year");
   const actualYearEl = document.getElementById("res-actual-year");

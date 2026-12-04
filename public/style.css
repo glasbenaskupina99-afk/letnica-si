@@ -5261,3 +5261,185 @@ html.touch .hint-touch { display: inline; }
     white-space: nowrap;
   }
 }
+
+/* ==================== OCENA PO ODGOVORU (odstopanje) ==================== */
+/* Stari prikazi rezultata so nadomeščeni z oceno */
+.round-result .result-top-grid,
+.round-result .diff-banner,
+.round-result .visual-timeline-compare,
+.round-result .vt-legend {
+  display: none !important;
+}
+
+.verdict,
+.v-pts {
+  display: none;
+}
+
+.round-result.revealed .verdict {
+  display: block;
+}
+
+.round-result.revealed .v-pts {
+  display: flex;
+}
+
+/* Med poletom pasica »časoplov je na poti«, po pristanku pa ocena */
+.round-result.revealed .journey-step-banner {
+  display: none;
+}
+
+.verdict {
+  --c: var(--gold);
+  --vbg: var(--gold-soft);
+  --vln: var(--gold-line);
+  border-radius: var(--r-lg);
+  background: var(--vbg);
+  border: 1px solid var(--vln);
+  padding: 14px 14px 12px;
+  text-align: center;
+}
+
+.verdict.show {
+  animation: verdictIn 0.45s var(--ease-spring);
+}
+
+@keyframes verdictIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.verdict.v-gold {
+  --c: #fcd770;
+  --vbg: linear-gradient(145deg, rgba(252, 215, 112, 0.22), rgba(212, 133, 15, 0.14));
+  --vln: rgba(252, 215, 112, 0.6);
+  box-shadow: 0 0 0 0 rgba(252, 215, 112, 0.5);
+}
+
+.verdict.v-gold.show {
+  animation: verdictIn 0.45s var(--ease-spring), verdictGlow 1.6s ease-out 0.3s;
+}
+
+@keyframes verdictGlow {
+  0% { box-shadow: 0 0 0 0 rgba(252, 215, 112, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(252, 215, 112, 0); }
+}
+
+.verdict.v-hot { --c: #34d399; --vbg: rgba(52, 211, 153, 0.12); --vln: rgba(52, 211, 153, 0.45); }
+.verdict.v-warm { --c: #fbbf24; --vbg: rgba(251, 191, 36, 0.11); --vln: rgba(251, 191, 36, 0.42); }
+.verdict.v-cold { --c: #60a5fa; --vbg: rgba(96, 165, 250, 0.11); --vln: rgba(96, 165, 250, 0.42); }
+.verdict.v-timeout { --c: #f87171; --vbg: rgba(248, 113, 113, 0.11); --vln: rgba(248, 113, 113, 0.42); }
+
+[data-theme="light"] .verdict.v-gold { --c: #a86b06; }
+[data-theme="light"] .verdict.v-hot { --c: #0f8a5f; }
+[data-theme="light"] .verdict.v-warm { --c: #a06a00; }
+[data-theme="light"] .verdict.v-cold { --c: #2563eb; }
+[data-theme="light"] .verdict.v-timeout { --c: #c2410c; }
+
+.v-tag {
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+.v-big {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 46px;
+  line-height: 1.05;
+  margin-top: 4px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.v-unit {
+  font-size: 24px;
+  color: var(--c);
+}
+
+.v-dir {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--c);
+  margin-top: 2px;
+}
+
+.v-meter {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.v-meter i {
+  width: 30px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-3);
+  transition: background 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.v-meter i.on {
+  background: var(--c);
+  transform: scaleY(1.25);
+}
+
+.v-years {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.v-years b {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--text);
+  margin-left: 4px;
+}
+
+.v-years .ok b {
+  color: var(--emerald);
+}
+
+.v-pts {
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 2px 12px;
+  font-size: 13px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.v-pts b {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .v-big { font-size: 40px; }
+  .v-unit { font-size: 21px; }
+  .verdict { padding: 12px 12px 10px; }
+  .v-pts { margin: 8px 2px 10px; }
+}
+
+@media (max-width: 640px) {
+  .verdict { padding: 10px 12px 9px; }
+  .v-big { font-size: 36px; margin-top: 2px; }
+  .v-unit { font-size: 19px; }
+  .v-dir { font-size: 14px; margin-top: 0; }
+  .v-meter { margin-top: 7px; }
+  .v-years { margin-top: 7px; }
+  .v-years b { font-size: 17px; }
+  /* Obvestila na telefonu zgoraj, da ne prekrijejo gumba »Naslednji polet« */
+  .toast-wrap {
+    top: 64px;
+    bottom: auto;
+  }
+}
