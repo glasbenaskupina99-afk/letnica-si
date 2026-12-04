@@ -167,7 +167,7 @@ function orderDailyEvents(dateKey, events) {
 //   🔥 1–5 let    = 950 → 800
 //   🌤️ 6–25 let   = 750 → 500
 //   🌥️ 26–100 let = 450 → 150
-//   ❄️ nad 100    = 100 → 0 (pri 300 letih in več 0)
+//   ❄️ nad 100    = 149 → 1 (200 let ≈ 100, 300 let ≈ 67, 500 let ≈ 30; vedno vsaj 1)
 // Pretekli dnevni izzivi se točkujejo po starem pravilu, da rezultati v sobah
 // in zgodovini ostanejo primerljivi.
 // ============================================================================
@@ -187,8 +187,8 @@ function unifiedPoints(diff) {
   if (diff <= 5) return Math.round(lin(diff, 1, 5, 950, 800));
   if (diff <= 25) return Math.round(lin(diff, 6, 25, 750, 500));
   if (diff <= 100) return Math.round(lin(diff, 26, 100, 450, 150));
-  if (diff < 300) return Math.round(lin(diff, 101, 300, 100, 0));
-  return 0;
+  // Nad 100 let točke počasi padajo, a vsak odgovor prinese vsaj 1 točko
+  return Math.max(1, Math.round(150 * Math.exp(-(diff - 100) / 250)));
 }
 
 // Staro točkovanje (do UNIFIED_SCORING_FROM): odvisno od obdobja
