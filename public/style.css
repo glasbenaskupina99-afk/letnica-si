@@ -1,3 +1,10 @@
+/* Pisave gostimo sami (Inter, Fraunces — SIL Open Font License, glej /fonts/OFL.txt) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-017F; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500 900; font-display: swap; src: url("/fonts/fraunces-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500 900; font-display: swap; src: url("/fonts/fraunces-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-017F; }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 700; font-display: swap; src: url("/fonts/fraunces-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
 /* ============================================================================
    ČASOLOV — oblikovni sistem
    »Kinematografski atlas«: črnilno temno nebo, zlato, serifna tipografija za
@@ -5546,3 +5553,37 @@ html.touch .hint-touch { display: inline; }
 .cal-legend .lg-diff { font-style: normal; color: var(--gold); margin-right: 6px; letter-spacing: 1px; }
 .archive-diff { font-size: 13px; }
 .menu-reminder { margin: 0 0 14px; }
+
+/* Prvi obisk: navodilo pred prvim vprašanjem */
+.intro-pending #question-event-card,
+.intro-pending #guess-panel { filter: blur(6px); pointer-events: none; user-select: none; }
+.first-intro {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(3, 6, 14, 0.55);
+  animation: first-intro-in 0.25s ease both;
+}
+@keyframes first-intro-in { from { opacity: 0; } to { opacity: 1; } }
+.first-intro-card {
+  width: 100%; max-width: 380px;
+  background: var(--surface-solid); border: 1px solid var(--gold-line);
+  border-radius: 20px; padding: 22px 20px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  color: var(--text);
+}
+.first-intro-card > b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+.first-intro-card ol { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.first-intro-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.first-intro-card li b { color: var(--text); }
+.first-intro-card li p { margin: 0; }
+.first-intro-card li > span {
+  flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold-soft); color: var(--gold); font-weight: 800; font-size: 13px;
+}
+.first-intro-go {
+  width: 100%; min-height: 50px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--gold-ink);
+  font: 800 17px var(--font-ui);
+}
+.first-intro-go:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }

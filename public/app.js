@@ -256,6 +256,8 @@ function cancelFinaleSilently() {
 
 function showMenuView() {
   stopRoundTimer();
+  document.querySelectorAll(".first-intro").forEach((el) => el.remove());
+  document.getElementById("active-round-area")?.classList.remove("intro-pending");
   cancelFinaleSilently();
   state.view = "menu";
   document.body.dataset.era = "0";
@@ -676,22 +678,92 @@ function renderCurrentRound(resumeStartedAt = null) {
   document.getElementById("round-result").classList.remove("visible", "in-flight", "revealed");
   document.getElementById("event-explanation").hidden = true;
 
-  // Dnevni izziv: zapomni si, kdaj se je vprašanje začelo (osvežitev strani ne ponastavi ure)
-  const startedAt = resumeStartedAt ?? Date.now();
-  if (state.mode === "daily") saveDailyProgress(startedAt);
-  const remaining = ROUND_TIME_LIMIT_MS - (Date.now() - startedAt);
-  if (remaining <= 0) {
-    startRoundTimer(0);
-  } else {
-    startRoundTimer(remaining);
-  }
+  const begin = () => {
+    // Dnevni izziv: zapomni si, kdaj se je vprašanje začelo (osvežitev strani ne ponastavi ure)
+    const startedAt = resumeStartedAt ?? Date.now();
+    if (state.mode === "daily") saveDailyProgress(startedAt);
+    const remaining = ROUND_TIME_LIMIT_MS - (Date.now() - startedAt);
+    if (remaining <= 0) {
+      startRoundTimer(0);
+    } else {
+      startRoundTimer(remaining);
+    }
 
-  // Na telefonih tipkovnice ne odpremo sami — drsnik in gumbi so dovolj
-  if (!IS_TOUCH) {
-    setTimeout(() => {
-      yearInput.focus({ preventScroll: true });
-    }, 40);
+    // Na telefonih tipkovnice ne odpremo sami — drsnik in gumbi so dovolj
+    if (!IS_TOUCH) {
+      setTimeout(() => {
+        yearInput.focus({ preventScroll: true });
+      }, 40);
+    }
+  };
+
+  if (state.currentRound === 0 && resumeStartedAt == null && needsFirstIntro()) {
+    showFirstIntro(begin);
+  } else {
+    begin();
   }
+}
+
+// Prvi obisk: pred prvim vprašanjem kratko navodilo, ura stoji, dokler ne tapneš »Začni«
+const INTRO_SEEN_KEY = "casolov_intro_seen";
+
+function needsFirstIntro() {
+  try {
+    if (localStorage.getItem(INTRO_SEEN_KEY)) return false;
+  } catch {
+    return false;
+  }
+  if (Object.keys(state.dailyHistory || {}).length) {
+    markIntroSeen();
+    return false;
+  }
+  return true;
+}
+
+function markIntroSeen() {
+  try {
+    localStorage.setItem(INTRO_SEEN_KEY, "1");
+  } catch {
+    /* ni pomembno */
+  }
+}
+
+function showFirstIntro(onStart) {
+  const stopTimerCard = document.getElementById("timer-bar-card");
+  const displayEl = document.getElementById("timer-display");
+  const fillEl = document.getElementById("timer-progress-fill");
+  stopRoundTimer();
+  if (stopTimerCard) stopTimerCard.style.display = "";
+  if (displayEl) displayEl.textContent = `${(ROUND_TIME_LIMIT_MS / 1000).toFixed(1)} s`;
+  if (fillEl) fillEl.style.width = "100%";
+
+  document.querySelectorAll(".first-intro").forEach((el) => el.remove());
+  const area = document.getElementById("active-round-area");
+  area.classList.add("intro-pending");
+  const box = document.createElement("div");
+  box.className = "first-intro";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-labelledby", "first-intro-title");
+  box.innerHTML = `
+    <div class="first-intro-card">
+      <b id="first-intro-title">Kako igraš</b>
+      <ol>
+        <li><span>1</span><p>Preberi dogodek iz slovenske zgodovine.</p></li>
+        <li><span>2</span><p><b>Vpiši letnico</b> ali jo nastavi z <b>drsnikom</b>.</p></li>
+        <li><span>3</span><p>Bližje kot si, več točk in dlje poletiš. Za vsako vprašanje imaš ${Math.round(ROUND_TIME_LIMIT_MS / 1000)} sekund.</p></li>
+      </ol>
+      <button type="button" class="first-intro-go">Začni ▸</button>
+    </div>`;
+  document.body.appendChild(box);
+  const go = box.querySelector(".first-intro-go");
+  go.focus({ preventScroll: true });
+  go.addEventListener("click", () => {
+    markIntroSeen();
+    box.remove();
+    area.classList.remove("intro-pending");
+    onStart();
+  });
 }
 
 // ============================================================================

@@ -33,12 +33,8 @@
       "description": "Spletna igra ugibanja letnic iz slovenske zgodovine z dnevnim izzivom in sobami s prijatelji."
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap"
-  />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
@@ -130,8 +126,8 @@
           </div>
           <h2 class="hero-title">Poleti skozi <em>2026 let</em> naše zgodovine.</h2>
           <p class="hero-desc">
-            Pet dogodkov. Petindvajset sekund za vsako letnico. Bolj kot si natančen, dlje poleti tvoj časoplov —
-            <strong>v letu 2026 pristaneš le s petimi zadetki v nulo.</strong>
+            Pet dogodkov, za vsako letnico 25 sekund. Bolj kot si natančen, dlje poleti tvoj časoplov —
+            <strong>do leta 2026 prideš le s petimi popolnimi odgovori.</strong>
           </p>
 
           <button type="button" class="btn-hero" id="btn-menu-start-daily">

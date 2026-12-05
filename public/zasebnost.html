@@ -27,9 +27,8 @@
       if (s.theme === "light") document.documentElement.setAttribute("data-theme", "light");
     } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body data-era="0">
@@ -77,7 +76,7 @@
 
       <h2>Gostovanje in tehnični podatki</h2>
       <p>Stran gostuje pri ponudniku <strong>Cloudflare</strong>, podatki sob pa so shranjeni v njegovi podatkovni bazi v regiji Zahodna Evropa. Pri vsakem obisku Cloudflare obdela tehnične podatke, kot sta IP-naslov in vrsta brskalnika, da lahko stran dostavi in jo zaščiti pred zlorabami. Cloudflare lahko v ta namen nastavi tudi nujni varnostni piškotek.</p>
-      <p>Pisave naložimo s storitve <strong>Google Fonts</strong>, knjižnico za animacijo konfetov pa s storitve <strong>jsDelivr</strong>. Pri tem brskalnik tema ponudnikoma posreduje tvoj IP-naslov.</p>
+      <p>Pisave gostimo sami. Knjižnico za animacijo konfetov naložimo s storitve <strong>jsDelivr</strong>, pri čemer brskalnik temu ponudniku posreduje tvoj IP-naslov.</p>
 
       <h2>Anonimna statistika obiskov in iger</h2>
       <p>Ko odpreš igro, strežnik zabeleži obisk, ko končaš igro, pa njen izid — za kateri izziv gre, tvoje letnice, točke in doseženo leto. Tako vemo, koliko ljudi obišče stran, koliko iger je odigranih in kateri dogodki so pretežki. Da lahko štejemo različne obiskovalce in igralce na dan, iz tvojega IP-naslova in naključne vrednosti, ki se vsak dan zamenja in se po dveh dneh izbriše, izračunamo kratko <strong>psevdonimno oznako</strong>. <strong>IP-naslova ne shranimo</strong>, oznak pa ni mogoče povezati med dnevi ali z drugimi podatki o tebi. Te podatke obdelujemo na podlagi zakonitega interesa (izboljševanje igre) in jih hranimo največ 400 dni.</p>
