@@ -5543,3 +5543,5 @@ html.touch .hint-touch { display: inline; }
 .cal-cell.off u.cal-diff { display: none; }
 .archive-text strong .archive-diff, .archive-diff { display: inline; color: var(--gold); letter-spacing: 1px; font-weight: 600; margin-left: 4px; }
 .archive-diff-line { color: var(--text-2); }
+.cal-legend .lg-diff { font-style: normal; color: var(--gold); margin-right: 6px; letter-spacing: 1px; }
+.archive-diff { font-size: 13px; }

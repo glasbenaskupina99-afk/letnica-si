@@ -150,7 +150,7 @@ export function archiveIndex(Core) {
       items.push(`<li class="archive-item">
           <a href="/arhiv/${n}">
             <span class="archive-num">#${n}</span>
-            <span class="archive-text"><strong>${esc(prettyDate(key))} <span class="archive-diff" title="Zahtevnost ${Core.challengeDifficulty(events).level}/5">${Core.difficultyStars(Core.challengeDifficulty(events).level)}</span></strong><span>${events.map((e) => esc(e.title)).join(" · ")}</span></span>
+            <span class="archive-text"><strong>${esc(prettyDate(key))} <span class="archive-diff" title="Zahtevnost ${Core.challengeDifficulty(events).level}/5">zahtevnost ${Core.difficultyStars(Core.challengeDifficulty(events).level)}</span></strong><span>${events.map((e) => esc(e.title)).join(" · ")}</span></span>
             <span class="archive-arrow" aria-hidden="true">→</span>
           </a>
         </li>`);

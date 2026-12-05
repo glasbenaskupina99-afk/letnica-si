@@ -290,7 +290,7 @@ function renderMenuDashboard() {
     titleEl.textContent = "Poglej današnji polet";
   } else {
     const diff = challengeDifficulty(getDailyEventsForDateKey(todayKey));
-    statusTag.textContent = `IZZIV #${todayDayNum} · ${formatSlovenianDate(todayKey)} · ${difficultyStars(diff.level)}`;
+    statusTag.textContent = `IZZIV #${todayDayNum} · ${formatSlovenianDate(todayKey)} · ZAHTEVNOST ${difficultyStars(diff.level)}`;
     statusTag.title = `Zahtevnost: ${diff.level}/5 (${diff.label})`;
     titleEl.textContent = "Igraj dnevni izziv";
   }
@@ -1968,7 +1968,7 @@ function renderArchiveGrid() {
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
     <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
-    <span>••• Zahtevnost (1–5 pik)</span>`;
+    <span><i class="lg-diff">•••</i>Zahtevnost izziva: 1 pika = lahek, 5 pik = zelo zahteven</span>`;
   grid.appendChild(legend);
 
   grid.querySelectorAll("button.cal-cell").forEach((btn) => {
