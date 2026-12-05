@@ -150,7 +150,7 @@ export function archiveIndex(Core) {
       items.push(`<li class="archive-item">
           <a href="/arhiv/${n}">
             <span class="archive-num">#${n}</span>
-            <span class="archive-text"><strong>${esc(prettyDate(key))}</strong><span>${events.map((e) => esc(e.title)).join(" · ")}</span></span>
+            <span class="archive-text"><strong>${esc(prettyDate(key))} <span class="archive-diff" title="Zahtevnost ${Core.challengeDifficulty(events).level}/5">${Core.difficultyStars(Core.challengeDifficulty(events).level)}</span></strong><span>${events.map((e) => esc(e.title)).join(" · ")}</span></span>
             <span class="archive-arrow" aria-hidden="true">→</span>
           </a>
         </li>`);
@@ -207,6 +207,7 @@ export function archiveDay(Core, n) {
   const body = `      <p class="doc-eyebrow"><a href="/arhiv" style="text-decoration:none">Arhiv</a> · izziv #${n}</p>
       <h1>Dnevni izziv #${n}</h1>
       <p class="doc-lead">${esc(prettyDate(key))} — pet dogodkov iz petih obdobij slovenske zgodovine. Znaš umestiti vse v pravo leto?</p>
+      <p class="archive-diff-line">Zahtevnost: <span class="archive-diff">${Core.difficultyStars(Core.challengeDifficulty(events).level)}</span> ${esc(Core.challengeDifficulty(events).label)}</p>
       <p><a href="/?izziv=${n}">Odigraj ta izziv v igri →</a></p>
 ${cards}
       <a class="doc-cta" href="/?izziv=${n}">Odigraj izziv #${n} →</a>

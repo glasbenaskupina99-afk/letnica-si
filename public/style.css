@@ -5519,3 +5519,27 @@ html.touch .hint-touch { display: inline; }
 .btn-reminder:disabled { opacity: 0.6; cursor: progress; }
 .reminder-card.on { border-color: color-mix(in srgb, var(--emerald) 45%, transparent); background: var(--emerald-soft); }
 .reminder-note { margin: 10px 0 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+
+/* ==================== ZAHTEVNOST IZZIVA ==================== */
+.summary-difficulty {
+  margin: 14px auto 0;
+  max-width: 420px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--field);
+  text-align: center;
+}
+.sd-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.sd-lbl { color: var(--text-2); font-weight: 700; }
+.sd-stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+.sd-name { color: var(--text); font-weight: 700; }
+.sd-rating { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 8px; }
+.sd-rating b { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--gold); }
+.sd-rating span { color: var(--text-2); font-weight: 700; }
+.sd-rating em { font-style: normal; font-weight: 800; margin-left: 6px; color: var(--text); }
+.sd-note { margin-top: 6px; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+.cal-cell u.cal-diff { text-decoration: none; font-size: 8px; line-height: 1; letter-spacing: 0.5px; color: var(--gold); opacity: 0.8; }
+.cal-cell.off u.cal-diff { display: none; }
+.archive-text strong .archive-diff, .archive-diff { display: inline; color: var(--gold); letter-spacing: 1px; font-weight: 600; margin-left: 4px; }
+.archive-diff-line { color: var(--text-2); }

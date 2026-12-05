@@ -260,8 +260,36 @@ function scoreDailyAnswers(dateKey, answers) {
   };
 }
 
+// ZAHTEVNOST: vsak dogodek ima oceno 1–5 (difficulty v events.js);
+// stopnja izziva je izračunana iz povprečja petih dogodkov.
+const DIFFICULTY_LABELS = ["", "lahek", "zmeren", "srednje zahteven", "zahteven", "zelo zahteven"];
+// Pričakovane točke na vprašanje glede na oceno dogodka (enotno točkovanje);
+// umerjeno na ~725 dejanskih odgovorov igralcev (december 2026)
+const EXPECTED_POINTS = [0, 830, 760, 570, 340, 210];
+
+function challengeDifficulty(events) {
+  const ds = events.map((e) => (e && e.difficulty >= 1 && e.difficulty <= 5 ? e.difficulty : 3));
+  const avg = ds.reduce((a, b) => a + b, 0) / Math.max(1, ds.length);
+  const level = avg <= 2.81 ? 1 : avg <= 3.01 ? 2 : avg <= 3.41 ? 3 : avg <= 3.61 ? 4 : 5;
+  const expected = Math.round(ds.reduce((a, d) => a + EXPECTED_POINTS[d], 0) / 50) * 50;
+  return { level, label: DIFFICULTY_LABELS[level], expected };
+}
+
+function difficultyStars(level) {
+  return "★".repeat(level) + "☆".repeat(5 - level);
+}
+
+// Ocena 1–10 glede na pričakovani rezultat za ta vprašanja (pričakovano = 6,0)
+function performanceRating(points, expected, max = 5000) {
+  const r = points >= expected ? 6 + (4 * (points - expected)) / Math.max(1, max - expected) : 1 + (5 * points) / Math.max(1, expected);
+  return Math.round(Math.max(1, Math.min(10, r)) * 10) / 10;
+}
+
 // Za strežnik (ES modul) tudi kot lastnost globalnega objekta
 globalThis.CasolovCore = {
+  challengeDifficulty,
+  difficultyStars,
+  performanceRating,
   EPOCH_START,
   formatDateKey,
   getDayNumberFromDateKey,

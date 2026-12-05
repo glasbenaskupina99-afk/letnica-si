@@ -289,7 +289,9 @@ function renderMenuDashboard() {
     statusTag.textContent = `IZZIV #${todayDayNum} · ODIGRANO · LETO ${savedToday.reachedYear}`;
     titleEl.textContent = "Poglej današnji polet";
   } else {
-    statusTag.textContent = `IZZIV #${todayDayNum} · ${formatSlovenianDate(todayKey)}`;
+    const diff = challengeDifficulty(getDailyEventsForDateKey(todayKey));
+    statusTag.textContent = `IZZIV #${todayDayNum} · ${formatSlovenianDate(todayKey)} · ${difficultyStars(diff.level)}`;
+    statusTag.title = `Zahtevnost: ${diff.level}/5 (${diff.label})`;
     titleEl.textContent = "Igraj dnevni izziv";
   }
 }
@@ -1500,6 +1502,34 @@ function finishFinale(skipped) {
   );
 }
 
+// Zahtevnost izziva in ocena glede na pričakovani rezultat za ta vprašanja
+function summaryRatingInfo(totalScore) {
+  const diff = challengeDifficulty(state.events);
+  const unified = state.mode !== "daily" || !state.activeDateKey || state.activeDateKey >= UNIFIED_SCORING_FROM;
+  const rated = !state.practiceEra && unified;
+  return { diff, rating: rated ? performanceRating(totalScore, diff.expected) : null };
+}
+
+function formatRating(r) {
+  return r.toFixed(1).replace(".", ",");
+}
+
+function renderSummaryDifficulty(totalScore) {
+  const el = document.getElementById("summary-difficulty");
+  if (!el) return;
+  const { diff, rating } = summaryRatingInfo(totalScore);
+  const verdict = rating === null ? "" : rating >= 9 ? "Izjemno!" : rating >= 7.5 ? "Odlično!" : rating >= 6 ? "Nad pričakovanji!" : rating >= 4.5 ? "Solidno." : "Danes je šlo težje.";
+  el.hidden = false;
+  el.innerHTML = `
+    <div class="sd-row"><span class="sd-lbl">Zahtevnost izziva</span><span class="sd-stars" aria-label="${diff.level} od 5">${difficultyStars(diff.level)}</span><span class="sd-name">${diff.label}</span></div>
+    ${
+      rating === null
+        ? ""
+        : `<div class="sd-rating"><b>${formatRating(rating)}</b><span>/ 10</span><em>${verdict}</em></div>
+    <div class="sd-note">Za tako zahtevna vprašanja je pričakovan rezultat okoli ${diff.expected.toLocaleString("sl-SI")} točk, ti si jih zbral ${totalScore.toLocaleString("sl-SI")}.</div>`
+    }`;
+}
+
 function renderSummary() {
   document.getElementById("active-round-area").style.display = "none";
   renderReminderCard();
@@ -1513,6 +1543,7 @@ function renderSummary() {
   animateNumber(document.getElementById("summary-year-reached"), 0, reachedYear, 1400, (v) => `Leto ${v}`);
   restartAnimation(summaryPanel, "summary-enter");
 
+  renderSummaryDifficulty(totalScore);
   const exactCount = state.guesses.filter((g) => !g.timedOut && g.diff === 0).length;
   document.getElementById("summary-subtitle").textContent =
     reachedYear === 2026
@@ -1597,7 +1628,9 @@ function buildShareText() {
     })
     .join("\n");
 
-  return `${headerTitle}\n🛸 Časoplov je priletel do: Leto ${reachedYear} / 2026 (${totalScore} tč)\n${emojiRow}\n\n${detailRows}\n\nhttps://casolov.si`;
+  const { diff, rating } = summaryRatingInfo(totalScore);
+  const diffLine = `📊 Zahtevnost ${difficultyStars(diff.level)}${rating === null ? "" : ` · ocena ${formatRating(rating)}/10`}`;
+  return `${headerTitle}\n🛸 Časoplov je priletel do: Leto ${reachedYear} / 2026 (${totalScore} tč)\n${diffLine}\n${emojiRow}\n\n${detailRows}\n\nhttps://casolov.si`;
 }
 
 function flashButtonLabel(btnId, text) {
@@ -1893,20 +1926,23 @@ function renderArchiveGrid() {
         continue;
       }
       const dayNum = getDayNumberFromDateKey(key);
+      const dLevel = challengeDifficulty(getDailyEventsForDateKey(key)).level;
+      const dTip = `zahtevnost ${dLevel}/5`;
+      const dDots = `<u class="cal-diff" aria-hidden="true">${"•".repeat(dLevel)}</u>`;
       if (saved) {
         played++;
         const yr = reachedYearOf(saved);
         const t = Math.max(0, Math.min(1, yr / 2026));
         const pct = Math.round(18 + t * 72);
         cells += `<button type="button" class="cal-cell played${yr === 2026 ? " perfect" : ""}${isToday ? " today" : ""}" data-key="${key}"
-          style="--heat: ${pct}%" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · Leto ${yr}"
-          aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, odigrano, doseženo leto ${yr}">
-          <b>${d}</b><i>${yr}</i></button>`;
+          style="--heat: ${pct}%" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · ${dTip} · Leto ${yr}"
+          aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, ${dTip}, odigrano, doseženo leto ${yr}">
+          <b>${d}</b><i>${yr}</i>${dDots}</button>`;
       } else {
         cells += `<button type="button" class="cal-cell open${isToday ? " today" : ""}" data-key="${key}"
-          data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · še ni odigran"
-          aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, še ni odigran">
-          <b>${d}</b><i>${isToday ? "danes" : "▶"}</i></button>`;
+          data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · ${dTip} · še ni odigran"
+          aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, ${dTip}, še ni odigran">
+          <b>${d}</b><i>${isToday ? "danes" : "▶"}</i>${dDots}</button>`;
       }
     }
 
@@ -1931,7 +1967,8 @@ function renderArchiveGrid() {
   legend.className = "cal-legend";
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
-    <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>`;
+    <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
+    <span>••• Zahtevnost (1–5 pik)</span>`;
   grid.appendChild(legend);
 
   grid.querySelectorAll("button.cal-cell").forEach((btn) => {
