@@ -177,6 +177,21 @@
         </div>
       </div>
 
+        <div class="reminder-card menu-reminder" id="reminder-card-menu" hidden>
+          <div class="reminder-head">
+            <span class="reminder-ic" aria-hidden="true">🔔</span>
+            <div>
+              <b data-r="title">Opomni me na nov izziv</b>
+              <span data-r="sub">Vsak dan ob izbrani uri, a le, če izziva še nisi odigral.</span>
+            </div>
+          </div>
+          <div class="reminder-row" data-r="controls">
+            <select data-r="hour" aria-label="Ura opomnika"></select>
+            <button type="button" class="btn-reminder" data-r="toggle">Vklopi opomnik</button>
+          </div>
+          <p class="reminder-note" data-r="note" hidden></p>
+        </div>
+
       <div class="menu-actions-grid">
         <div class="panel freeplay-menu-box">
           <div class="panel-head">
@@ -501,15 +516,15 @@
           <div class="reminder-head">
             <span class="reminder-ic" aria-hidden="true">🔔</span>
             <div>
-              <b id="reminder-title">Opomni me na nov izziv</b>
-              <span id="reminder-sub">Vsak dan ob izbrani uri, a le, če izziva še nisi odigral.</span>
+              <b data-r="title">Opomni me na nov izziv</b>
+              <span data-r="sub">Vsak dan ob izbrani uri, a le, če izziva še nisi odigral.</span>
             </div>
           </div>
-          <div class="reminder-row" id="reminder-controls">
-            <select id="reminder-hour" aria-label="Ura opomnika"></select>
-            <button type="button" class="btn-reminder" id="reminder-toggle">Vklopi opomnik</button>
+          <div class="reminder-row" data-r="controls">
+            <select data-r="hour" aria-label="Ura opomnika"></select>
+            <button type="button" class="btn-reminder" data-r="toggle">Vklopi opomnik</button>
           </div>
-          <p class="reminder-note" id="reminder-note" hidden></p>
+          <p class="reminder-note" data-r="note" hidden></p>
         </div>
         <aside class="ad-slot ad-summary" data-ad="summary" aria-label="Oglas" hidden></aside>
         <button type="button" class="btn-secondary-action full" id="btn-summary-play-more">

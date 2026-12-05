@@ -284,6 +284,7 @@ function renderMenuDashboard() {
 
   const statusTag = document.getElementById("menu-daily-status-tag");
   const titleEl = document.getElementById("menu-daily-title");
+  renderReminderCard();
 
   if (savedToday) {
     statusTag.textContent = `IZZIV #${todayDayNum} · ODIGRANO · LETO ${savedToday.reachedYear}`;
@@ -1285,17 +1286,24 @@ async function reportPushPlayed() {
 
 let reminderBusy = false;
 
-async function renderReminderCard() {
-  const card = document.getElementById("reminder-card");
-  if (!card) return;
-  const title = document.getElementById("reminder-title");
-  const sub = document.getElementById("reminder-sub");
-  const controls = document.getElementById("reminder-controls");
-  const select = document.getElementById("reminder-hour");
-  const btn = document.getElementById("reminder-toggle");
-  const note = document.getElementById("reminder-note");
+function renderReminderCard() {
+  const today = formatDateKey(new Date());
+  renderReminderInto(document.getElementById("reminder-card"), !state.practiceEra);
+  // na začetnem zaslonu le, ko je današnji izziv že odigran
+  renderReminderInto(document.getElementById("reminder-card-menu"), !!state.dailyHistory[today]);
+}
 
-  if (state.practiceEra) {
+async function renderReminderInto(card, wanted) {
+  if (!card) return;
+  const q = (r) => card.querySelector(`[data-r="${r}"]`);
+  const title = q("title");
+  const sub = q("sub");
+  const controls = q("controls");
+  const select = q("hour");
+  const btn = q("toggle");
+  const note = q("note");
+
+  if (!wanted) {
     card.hidden = true;
     return;
   }

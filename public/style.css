@@ -5545,3 +5545,4 @@ html.touch .hint-touch { display: inline; }
 .archive-diff-line { color: var(--text-2); }
 .cal-legend .lg-diff { font-style: normal; color: var(--gold); margin-right: 6px; letter-spacing: 1px; }
 .archive-diff { font-size: 13px; }
+.menu-reminder { margin: 0 0 14px; }
