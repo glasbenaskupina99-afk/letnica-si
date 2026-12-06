@@ -5587,3 +5587,7 @@ html.touch .hint-touch { display: inline; }
   font: 800 17px var(--font-ui);
 }
 .first-intro-go:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+
+/* Sobe: igre, odigrane po dnevu izziva, ne štejejo */
+.rb-row.late { opacity: 0.62; }
+.rb-late { grid-column: 2 / -1; justify-self: end; margin-top: -4px; font-size: 11.5px; font-weight: 700; color: var(--text-3); }

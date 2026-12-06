@@ -99,6 +99,15 @@ function assertPlayableDate(key) {
   if (key < epochKey || key > tomorrow) throw new HttpError(400, "Za ta dan dnevni izziv ne obstaja.");
 }
 
+// Igra je pravočasna, če je oddana do 1.00 po ljubljanski polnoči, ki zaključi dan izziva
+function onTimeDeadline(dateKey) {
+  const hour = Number(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Ljubljana", hour: "2-digit", hourCycle: "h23" }).format(new Date(`${dateKey}T12:00:00Z`))
+  );
+  const offsetMs = (hour - 12) * 3600000;
+  return Date.parse(`${shiftDateKey(dateKey, 1)}T00:00:00Z`) - offsetMs + 3600000;
+}
+
 function shiftDateKey(key, days) {
   const [y, m, d] = key.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
@@ -251,7 +260,7 @@ async function periodTotals(env, code, from, to) {
     `SELECT r.player_id, COUNT(*) AS days, SUM(r.points) AS points, SUM(r.reached_year) AS years,
             SUM(CASE WHEN r.reached_year = 2026 THEN 1 ELSE 0 END) AS landings
        FROM results r JOIN room_members m ON m.player_id = r.player_id AND m.room_code = ?
-      WHERE r.date_key BETWEEN ? AND ?
+      WHERE r.date_key BETWEEN ? AND ? AND r.on_time = 1
       GROUP BY r.player_id`
   )
     .bind(code, from, to)
@@ -319,7 +328,7 @@ async function roomBoard(request, env, code, url) {
   ).results;
 
   const dayRows = await env.DB.prepare(
-    `SELECT r.player_id, r.reached_year, r.points, r.exact_count, r.emojis
+    `SELECT r.player_id, r.reached_year, r.points, r.exact_count, r.emojis, r.on_time
        FROM results r JOIN room_members m ON m.player_id = r.player_id AND m.room_code = ?
       WHERE r.date_key = ?`
   )
@@ -344,12 +353,13 @@ async function roomBoard(request, env, code, url) {
   const day = members
     .map((m) => {
       const r = byDay.get(m.id);
-      const base = { id: m.id, name: m.name, isYou: m.id === player.id, played: !!r };
+      const base = { id: m.id, name: m.name, isYou: m.id === player.id, played: !!r, late: !!r && !r.on_time };
       if (!r || !viewerPlayed) return base;
       return { ...base, reachedYear: r.reached_year, points: r.points, exactCount: r.exact_count, emojis: r.emojis };
     })
     .sort((a, b) => {
       if (a.played !== b.played) return a.played ? -1 : 1;
+      if (a.late !== b.late) return a.late ? 1 : -1;
       return (b.points ?? 0) - (a.points ?? 0) || a.name.localeCompare(b.name, "sl");
     });
 
@@ -391,10 +401,10 @@ async function submitResult(request, env) {
 
   const answers = JSON.stringify(scored.guesses.map((g) => g.guessYear));
   await env.DB.prepare(
-    `INSERT OR IGNORE INTO results (player_id, date_key, reached_year, points, exact_count, emojis, answers, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT OR IGNORE INTO results (player_id, date_key, reached_year, points, exact_count, emojis, answers, created_at, on_time)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
   )
-    .bind(player.id, date, scored.reachedYear, scored.points, scored.exactCount, scored.emojis, answers, Date.now())
+    .bind(player.id, date, scored.reachedYear, scored.points, scored.exactCount, scored.emojis, answers, Date.now(), Date.now() < onTimeDeadline(date) ? 1 : 0)
     .run();
 
   // Prvi oddani rezultat dneva velja; ponovna oddaja vrne shranjenega

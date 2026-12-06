@@ -439,7 +439,7 @@ const CasolovRooms = (() => {
 
     const dayRows = board.day
       .map((r, i) => {
-        const rank = r.played && board.viewerPlayed ? `${i + 1}.` : "";
+        const rank = r.played && !r.late && board.viewerPlayed ? `${i + 1}.` : "";
         let detail;
         if (!r.played) detail = `<span class="rb-pending">${r.isYou ? "še nisi igral" : "še ni igral(a)"}</span>`;
         else if (!board.viewerPlayed) detail = `<span class="rb-hidden"><svg class="ic"><use href="#i-check" /></svg>odigrano</span>`;
@@ -447,7 +447,8 @@ const CasolovRooms = (() => {
           detail = `<span class="rb-emojis" aria-label="${r.exactCount} zadetkov v nulo">${esc(r.emojis)}</span>
             <span class="rb-year">${r.reachedYear}</span>
             <span class="rb-points">${r.points} tč</span>`;
-        return `<li class="rb-row${r.isYou ? " you" : ""}${r.reachedYear === 2026 ? " perfect" : ""}">
+        if (r.late) detail += `<span class="rb-late" title="Odigrano po dnevu izziva — ne šteje na lestvicah sobe">⏪ ne šteje</span>`;
+        return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${r.reachedYear === 2026 && !r.late ? " perfect" : ""}">
             <span class="rb-rank">${rank}</span>
             <span class="rb-name">${esc(r.name)}${r.isYou ? " <em>(ti)</em>" : ""}</span>
             ${detail}
@@ -559,7 +560,7 @@ const CasolovRooms = (() => {
             <tbody>${tableRows(activePeriod.rows)}</tbody>
           </table>
         </div>
-        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}Vsak odigran dan šteje.</p>
+        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}Šteje vsak dan, odigran na dan izziva. Pretekle izzive iz koledarja lahko igraš, a v sobi ne štejejo.</p>
       </section>
 
       <div class="room-foot">
