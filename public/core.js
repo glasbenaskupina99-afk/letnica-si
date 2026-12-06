@@ -265,7 +265,7 @@ function scoreDailyAnswers(dateKey, answers) {
 const DIFFICULTY_LABELS = ["", "lahek", "zmeren", "srednje zahteven", "zahteven", "zelo zahteven"];
 // Pričakovane točke na vprašanje glede na oceno dogodka (enotno točkovanje);
 // umerjeno na ~725 dejanskih odgovorov igralcev (december 2026)
-const EXPECTED_POINTS = [0, 830, 760, 570, 340, 210];
+const EXPECTED_POINTS = [0, 460, 420, 310, 190, 115];
 
 function challengeDifficulty(events) {
   const ds = events.map((e) => (e && e.difficulty >= 1 && e.difficulty <= 5 ? e.difficulty : 3));

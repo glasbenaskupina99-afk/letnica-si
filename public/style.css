@@ -1673,8 +1673,22 @@ button {
 
 /* Drsnik — razpon obdobja vprašanja, obarvan v barvi obdobja */
 .timeline-assist {
+  position: relative;
   margin-bottom: 10px;
 }
+
+/* Plast nad drsnikom: lastno, natančnejše vlečenje (glej setupFineSlider) */
+.timeline-hit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 40px;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.timeline-slider.dragging::-webkit-slider-thumb { transform: scale(1.15); cursor: grabbing; }
 
 .timeline-slider {
   --fill: 50%;

@@ -813,7 +813,7 @@ function configureSlider() {
   const slider = document.getElementById("timeline-slider");
   slider.min = 0;
   slider.max = 1000;
-  slider.step = 1;
+  slider.step = "any";
   slider.value = 500;
   const pr = practiceRange();
   let ticks = SLIDER_TICKS;
@@ -842,6 +842,65 @@ function updateSliderBubble() {
   input.classList.toggle("outside", hasValue && (typed < 1 || typed > 2026));
   input.classList.toggle("filled", hasValue);
   slider.setAttribute("aria-valuetext", `Leto ${hasValue ? typed : posToYear(slider.value)}`);
+}
+
+// Natančen drsnik: tap na progo skoči tja, vlečenje pa je relativno in odvisno
+// od hitrosti — počasen premik prsta premakne letnico le malo, hiter pa daleč.
+const THUMB_HALF = 15;
+
+function setupFineSlider(slider) {
+  const hit = document.getElementById("timeline-hit");
+  if (!hit) return;
+  let drag = null;
+
+  const geom = () => {
+    const r = slider.getBoundingClientRect();
+    return { left: r.left + THUMB_HALF, width: Math.max(1, r.width - THUMB_HALF * 2) };
+  };
+  const apply = (pos) => {
+    const p = Math.max(0, Math.min(1000, pos));
+    slider.value = String(p);
+    slider.dispatchEvent(new Event("input", { bubbles: true }));
+    return p;
+  };
+
+  hit.addEventListener("pointerdown", (e) => {
+    if (state.roundSubmitted || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const g = geom();
+    let pos = Number(slider.value);
+    const untouched = slider.classList.contains("untouched");
+    const thumbX = g.left + (pos / 1000) * g.width;
+    // Tap/klik daleč od ročice: skoči tja (kot običajen drsnik)
+    if (untouched || Math.abs(e.clientX - thumbX) > 26) pos = apply(((e.clientX - g.left) / g.width) * 1000);
+    else apply(pos);
+    drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, pos };
+    try {
+      hit.setPointerCapture(e.pointerId);
+    } catch {
+      /* ni pomembno */
+    }
+    slider.classList.add("dragging");
+  });
+
+  hit.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dt = Math.max(1, e.timeStamp - drag.t);
+    const v = Math.abs(dx) / dt; // px/ms
+    const factor = v <= 0.12 ? 0.18 : v >= 1.1 ? 1 : 0.18 + (0.82 * (v - 0.12)) / 0.98;
+    drag.pos = apply(drag.pos + (dx / geom().width) * 1000 * factor);
+    drag.x = e.clientX;
+    drag.t = e.timeStamp;
+  });
+
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null;
+    slider.classList.remove("dragging");
+    slider.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  hit.addEventListener("pointerup", end);
+  hit.addEventListener("pointercancel", end);
 }
 
 // Premik letnice za korak (tipkovnica, kolesce): ostane v razponu 1–2026
@@ -2452,6 +2511,7 @@ document.addEventListener("DOMContentLoaded", () => {
     yearInput.value = String(posToYear(slider.value));
     updateSliderBubble();
   });
+  setupFineSlider(slider);
   // Po premiku drsnika ostane fokus na letnici, da tipke in Enter delujejo naprej
   slider.addEventListener("change", () => {
     if (!IS_TOUCH) yearInput.focus({ preventScroll: true });
