@@ -69,10 +69,10 @@ function startAnimationLoop() {
 }
 
 // ============================================================================
-// PROSTA IGRA: 3 igre na dan, brez dogodkov današnjega in naslednjih 30
+// PROSTA IGRA: 1 igra na dan, brez dogodkov današnjega in naslednjih 30
 // dnevnih izzivov (da prosta igra ne razkrije prihodnjih vprašanj)
 // ============================================================================
-const FREEPLAY_PER_DAY = 3;
+const FREEPLAY_PER_DAY = 1;
 const FREEPLAY_SPOILER_DAYS = 30;
 
 function getFreeplayEvents() {
@@ -122,11 +122,11 @@ function renderFreeplayLimit() {
   if (fpSupport) fpSupport.hidden = !(left === 0 && supportAvailable());
   if (btn) {
     btn.disabled = left === 0;
-    label.textContent = left === 0 ? `Nove igre čez ${cd}` : "Začni prosto igro";
+    label.textContent = left === 0 ? `Nova igra čez ${cd}` : "Začni prosto igro";
   }
   if (sumBtn) {
     sumBtn.disabled = left === 0;
-    sumLabel.textContent = left === 0 ? `Proste igre: 3/3 · nove čez ${cd}` : unlimited ? "Nova prosta igra" : `Nova prosta igra (še ${left})`;
+    sumLabel.textContent = left === 0 ? `Prosta igra odigrana · nova čez ${cd}` : unlimited ? "Nova prosta igra" : `Nova prosta igra (še ${left})`;
   }
 }
 
@@ -2786,7 +2786,7 @@ function openSupportModal(mode = "offer") {
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const perks = `<ul class="support-perks">
       <li><span>🗓️</span><p><b>Vsi pretekli izzivi</b> odklenjeni</p></li>
-      <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le 3 na dan</p></li>
+      <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le ena na dan</p></li>
       <li><span>⭐</span><p>Enkratno plačilo, <b>za vedno</b> — brez naročnine</p></li>
     </ul>`;
   if (mode === "waiting") {
