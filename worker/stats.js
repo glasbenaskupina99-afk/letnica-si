@@ -477,7 +477,7 @@ async function statsPage(env, url, Core) {
   <p class="muted">Štetje obiskov teče od ${fmt(VISITS_FROM)}, štetje vseh iger pa od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
 
   <h2 id="podporniki">Podporniki</h2>
-  <p><b>${n(sup.live)}</b> podpornikov${sup.total > sup.live ? ` (+ ${n(sup.total - sup.live)} testnih nakupov)` : ""}. Gumb za podporo je v igri viden le, ko je spodaj vpisana povezava za nakup.</p>
+  <p><b>${n(sup.live)}</b> podpornikov${sup.total > sup.live ? ` (+ ${n(sup.total - sup.live)} testnih nakupov)` : ""}. Gumb za podporo je v igri viden le, ko je spodaj vpisana povezava za nakup. Testno povezavo (buy.stripe.com/test_…) vidiš le ti, ko si prijavljen tukaj.</p>
   ${lsMsg ? `<p class="muted">Nastavitve: ${attr(lsMsg)}</p>` : ""}
   <form method="post" action="/statistika" style="display:grid;gap:8px;margin:8px 0 12px;max-width:640px">
     <label class="muted">Povezava za nakup (Stripe Payment Link https://buy.stripe.com/… ali Lemon Squeezy)

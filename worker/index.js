@@ -440,7 +440,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
   if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
-  if (path.startsWith("/api/support/")) return supportRoute(request, env, path, method, json, HttpError);
+  if (path.startsWith("/api/support/")) return supportRoute(request, env, path, method, json, HttpError, isStatsOwner);
   if (path.startsWith("/api/push/")) return pushRoute(request, env, path, method, json, readJson, HttpError, rateLimit);
   // Šolski način (beta) vidi samo lastnik, prijavljen v /statistika
   if (path === "/api/beta" && method === "GET") return json({ owner: await isStatsOwner(request, env) });

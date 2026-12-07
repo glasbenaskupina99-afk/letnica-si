@@ -178,10 +178,14 @@ async function handleStripe(request, env, json, HttpError) {
   return json({ ok: true, ignored: true });
 }
 
-export async function supportRoute(request, env, path, method, json, HttpError) {
+export async function supportRoute(request, env, path, method, json, HttpError, isOwner) {
   if (path === "/api/support/stripe" && method === "POST") return handleStripe(request, env, json, HttpError);
   if (path === "/api/support/config" && method === "GET") {
-    return json({ checkoutUrl: await checkoutUrl(env), price: "5 €" });
+    let url = await checkoutUrl(env);
+    // Testna povezava (Stripe test_…): gumb vidi le lastnik, prijavljen v /statistika
+    const test = !!url && /\/test_/.test(new URL(url).pathname);
+    if (test && !(isOwner && (await isOwner(request, env)))) url = null;
+    return json({ checkoutUrl: url, test, price: "5 €" });
   }
   if (path === "/api/support/webhook" && method === "POST") return handleWebhook(request, env, json, HttpError);
   throw new HttpError(404, "Ni najdeno.");
