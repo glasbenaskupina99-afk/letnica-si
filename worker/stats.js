@@ -10,7 +10,7 @@
 // ============================================================================
 
 import { todayKeyLjubljana } from "./pages.js";
-import { webhookSecret, checkoutUrl, setCheckoutUrl, supporterStats } from "./support.js";
+import { webhookSecret, checkoutUrl, setCheckoutUrl, supporterStats, stripeSecret, setStripeSecret } from "./support.js";
 
 // Dan, ko se je začelo štetje vseh iger
 const COUNTING_FROM = "2026-11-19";
@@ -147,6 +147,7 @@ export async function statsRoute(request, env, url, Core, HttpError) {
     if (form && form.has("ls_checkout")) {
       let msg = "shranjeno";
       try {
+        await setStripeSecret(env, form.get("stripe_secret"));
         await setCheckoutUrl(env, form.get("ls_checkout"));
       } catch (err) {
         msg = err.message;
@@ -346,6 +347,7 @@ async function statsPage(env, url, Core) {
   const sup = await supporterStats(env);
   const lsSecret = await webhookSecret(env);
   const lsCheckout = (await checkoutUrl(env)) || "";
+  const hasStripeSecret = !!(await stripeSecret(env));
   const lsMsg = url.searchParams.get("podporniki");
   const attr = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -474,17 +476,21 @@ async function statsPage(env, url, Core) {
   </div>
   <p class="muted">Štetje obiskov teče od ${fmt(VISITS_FROM)}, štetje vseh iger pa od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
 
-  <h2 id="podporniki">Podporniki (Lemon Squeezy)</h2>
+  <h2 id="podporniki">Podporniki</h2>
   <p><b>${n(sup.live)}</b> podpornikov${sup.total > sup.live ? ` (+ ${n(sup.total - sup.live)} testnih nakupov)` : ""}. Gumb za podporo je v igri viden le, ko je spodaj vpisana povezava za nakup.</p>
-  ${lsMsg ? `<p class="muted">Povezava za nakup: ${attr(lsMsg)}</p>` : ""}
-  <form method="post" action="/statistika" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
-    <input name="ls_checkout" value="${attr(lsCheckout)}" placeholder="https://….lemonsqueezy.com/buy/…" style="flex:1;min-width:240px;padding:8px;border-radius:8px;border:1px solid #334;background:#0b1220;color:#eef">
-    <button type="submit" style="padding:8px 14px;border-radius:8px;border:0;background:#f5b942;font-weight:700">Shrani</button>
+  ${lsMsg ? `<p class="muted">Nastavitve: ${attr(lsMsg)}</p>` : ""}
+  <form method="post" action="/statistika" style="display:grid;gap:8px;margin:8px 0 12px;max-width:640px">
+    <label class="muted">Povezava za nakup (Stripe Payment Link https://buy.stripe.com/… ali Lemon Squeezy)
+      <input name="ls_checkout" value="${attr(lsCheckout)}" placeholder="https://buy.stripe.com/…" style="width:100%;padding:8px;border-radius:8px;border:1px solid #334;background:#0b1220;color:#eef"></label>
+    <label class="muted">Stripe: skrivnost webhooka (whsec_…) ${hasStripeSecret ? "— <b>shranjena</b>, pusti prazno, če je ne menjaš" : "— še ni vpisana"}
+      <input name="stripe_secret" type="password" autocomplete="off" placeholder="whsec_…" style="width:100%;padding:8px;border-radius:8px;border:1px solid #334;background:#0b1220;color:#eef"></label>
+    <button type="submit" style="justify-self:start;padding:8px 14px;border-radius:8px;border:0;background:#f5b942;font-weight:700">Shrani</button>
   </form>
-  <p class="muted">V Lemon Squeezy → Settings → Webhooks dodaj webhook:<br>
-  URL: <code>https://casolov.si/api/support/webhook</code><br>
-  Signing secret: <code>${attr(lsSecret)}</code><br>
-  Dogodka: <code>order_created</code> in <code>order_refunded</code>.</p>
+  <p class="muted"><b>Stripe</b> → Developers → Webhooks → Add endpoint:<br>
+  URL: <code>https://casolov.si/api/support/stripe</code><br>
+  Dogodki: <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>charge.refunded</code><br>
+  Nato kopiraj »Signing secret« (whsec_…) v polje zgoraj.</p>
+  <p class="muted"><b>Lemon Squeezy</b> (če ga uporabljaš): webhook <code>https://casolov.si/api/support/webhook</code>, signing secret <code>${attr(lsSecret)}</code>, dogodka <code>order_created</code> in <code>order_refunded</code>.</p>
 
   <h2>Zadnjih 30 dni</h2>
   <div class="scroll"><table>

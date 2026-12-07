@@ -1,10 +1,11 @@
 // ============================================================================
-// ČASOLOV — PODPORNIKI (enkratno plačilo prek Lemon Squeezy)
-// Lemon Squeezy je prodajalec (merchant of record): izda račun in obračuna DDV.
-// Ob plačilu pošlje podpisano obvestilo (webhook) na /api/support/webhook;
-// v custom_data nosi id igralca, ki mu odklenemo vse pretekle izzive in
-// neomejeno prosto igro. Povezava za nakup in skrivnost za podpis sta v
-// app_config (nastaviš ju na strani /statistika).
+// ČASOLOV — PODPORNIKI (enkratno plačilo prek Stripe Managed Payments ali Lemon Squeezy)
+// Ponudnik je prodajalec (merchant of record): izda račun in obračuna DDV.
+// Ob plačilu pošlje podpisano obvestilo (webhook):
+//   Stripe:        /api/support/stripe   (client_reference_id = id igralca)
+//   Lemon Squeezy: /api/support/webhook  (custom_data.player_id = id igralca)
+// Igralcu odklenemo vse pretekle izzive in neomejeno prosto igro. Povezava za
+// nakup in skrivnosti za podpis so v app_config (nastaviš jih na /statistika).
 // ============================================================================
 
 const enc = new TextEncoder();
@@ -52,11 +53,22 @@ export async function setCheckoutUrl(env, raw) {
   } catch {
     throw new Error("Povezava ni veljavna.");
   }
-  if (u.protocol !== "https:" || !/(^|\.)lemonsqueezy\.com$/.test(u.hostname)) {
-    throw new Error("Povezava mora biti https://…lemonsqueezy.com/…");
+  if (u.protocol !== "https:" || !(/(^|\.)lemonsqueezy\.com$/.test(u.hostname) || u.hostname === "buy.stripe.com")) {
+    throw new Error("Povezava mora biti https://buy.stripe.com/… ali https://…lemonsqueezy.com/…");
   }
   await setConfig(env, "ls_checkout_url", u.toString());
   return u.toString();
+}
+
+export async function stripeSecret(env) {
+  return getConfig(env, "stripe_webhook_secret");
+}
+
+export async function setStripeSecret(env, raw) {
+  const v = String(raw || "").trim();
+  if (!v) return;
+  if (!/^whsec_[A-Za-z0-9]{16,}$/.test(v)) throw new Error("Skrivnost mora biti oblike whsec_…");
+  await setConfig(env, "stripe_webhook_secret", v);
 }
 
 export async function isSupporter(env, playerId) {
@@ -117,7 +129,57 @@ async function handleWebhook(request, env, json, HttpError) {
   return json({ ok: true, ignored: true });
 }
 
+async function addSupporter(env, playerId, orderId, testMode) {
+  if (!/^[0-9a-f-]{36}$/i.test(playerId || "")) return "bad-player";
+  const player = await env.DB.prepare("SELECT id FROM players WHERE id = ?").bind(playerId).first();
+  if (!player) return "no-player";
+  await env.DB.prepare(
+    "INSERT INTO supporters (player_id, order_id, test_mode, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(player_id) DO UPDATE SET order_id = excluded.order_id"
+  )
+    .bind(playerId, orderId, testMode ? 1 : 0, Date.now())
+    .run();
+  return "ok";
+}
+
+// Stripe: glava Stripe-Signature = "t=<čas>,v1=<hmac>"; podpisano je "<čas>.<telo>"
+async function handleStripe(request, env, json, HttpError) {
+  const raw = await request.text();
+  if (raw.length > 500000) throw new HttpError(413, "Prevelik zahtevek.");
+  const secret = await stripeSecret(env);
+  if (!secret) throw new HttpError(503, "Stripe ni nastavljen.");
+  const parts = {};
+  for (const kv of (request.headers.get("stripe-signature") || "").split(",")) {
+    const i = kv.indexOf("=");
+    if (i > 0) (parts[kv.slice(0, i)] ||= []).push(kv.slice(i + 1));
+  }
+  const t = Number(parts.t?.[0]);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 600) throw new HttpError(401, "Neveljaven podpis.");
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const expected = hex(await crypto.subtle.sign("HMAC", key, enc.encode(`${t}.${raw}`)));
+  if (!(parts.v1 || []).some((sig) => timingSafeEqualHex(expected, sig.toLowerCase()))) throw new HttpError(401, "Neveljaven podpis.");
+
+  let evt;
+  try {
+    evt = JSON.parse(raw);
+  } catch {
+    throw new HttpError(400, "Neveljaven JSON.");
+  }
+  const obj = evt?.data?.object || {};
+  const test = evt.livemode === false;
+  if (evt.type === "checkout.session.completed" || evt.type === "checkout.session.async_payment_succeeded") {
+    if (obj.payment_status !== "paid") return json({ ok: true, ignored: "unpaid" });
+    const orderId = String(obj.payment_intent || obj.id || "");
+    return json({ ok: true, result: await addSupporter(env, String(obj.client_reference_id || ""), orderId, test) });
+  }
+  if (evt.type === "charge.refunded" && obj.refunded && obj.payment_intent) {
+    await env.DB.prepare("DELETE FROM supporters WHERE order_id = ?").bind(String(obj.payment_intent)).run();
+    return json({ ok: true });
+  }
+  return json({ ok: true, ignored: true });
+}
+
 export async function supportRoute(request, env, path, method, json, HttpError) {
+  if (path === "/api/support/stripe" && method === "POST") return handleStripe(request, env, json, HttpError);
   if (path === "/api/support/config" && method === "GET") {
     return json({ checkoutUrl: await checkoutUrl(env), price: "5 €" });
   }

@@ -2721,6 +2721,14 @@ function canPlayDay(key, todayKey) {
   return isSupporterLocal() || isDailyPlayable(key, todayKey);
 }
 
+function supportProvider() {
+  try {
+    return new URL(supportCheckoutUrl).hostname === "buy.stripe.com" ? "Stripe" : "Lemon Squeezy";
+  } catch {
+    return "plačilni ponudnik";
+  }
+}
+
 function supportAvailable() {
   return !!supportCheckoutUrl && !isSupporterLocal();
 }
@@ -2797,7 +2805,7 @@ function openSupportModal(mode = "offer") {
         <input id="support-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>`}
       <button type="button" class="support-pay" id="support-pay">Podpri s 5 € ▸</button>
       <p class="support-error" id="support-error" hidden></p>
-      <p class="support-fine">Plačilo varno izvede <b>Lemon Squeezy</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>.</p>`;
+      <p class="support-fine">Plačilo varno izvede <b>${supportProvider()}</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>.</p>`;
     document.getElementById("support-pay").addEventListener("click", startSupportCheckout);
   }
   if (!document.getElementById("modal-support").classList.contains("visible")) openModal("modal-support");
@@ -2820,7 +2828,8 @@ async function startSupportCheckout() {
       localStorage.setItem(PLAYER_STORE_KEY, JSON.stringify(p));
     }
     const u = new URL(supportCheckoutUrl);
-    u.searchParams.set("checkout[custom][player_id]", p.id);
+    if (u.hostname === "buy.stripe.com") u.searchParams.set("client_reference_id", p.id);
+    else u.searchParams.set("checkout[custom][player_id]", p.id);
     location.href = u.toString();
   } catch (err) {
     errEl.textContent = err.message;
