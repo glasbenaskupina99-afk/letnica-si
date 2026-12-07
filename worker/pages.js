@@ -160,12 +160,12 @@ export function archiveIndex(Core) {
   const body = `      <p class="doc-eyebrow">Arhiv</p>
       <h1>Pretekli dnevni izzivi</h1>
       <p class="doc-lead">Vsak dan opolnoči se dnevni izziv preseli sem — s petimi dogodki iz petih obdobij slovenske zgodovine.</p>
-      <p>Letnic arhiv ne razkriva, zato ga lahko brez skrbi pregleduješ tudi pred igranjem. Vsak pretekli izziv lahko odigraš s klikom na <strong>Odigraj ta izziv</strong> ali v igri pod <strong>Koledar izzivov</strong>.</p>
+      <p>Letnic arhiv ne razkriva, zato ga lahko brez skrbi pregleduješ tudi pred igranjem. Izzive iz zadnjih treh dni lahko še odigraš s klikom na <strong>Odigraj ta izziv</strong> ali v igri pod <strong>Koledar izzivov</strong>, starejši so zaklenjeni.</p>
       ${list}`;
   return html(
     layout({
       title: "Arhiv dnevnih izzivov",
-      description: "Pretekli dnevni izzivi Časolova: dogodki iz slovenske zgodovine, ki jih lahko odigraš znova.",
+      description: "Pretekli dnevni izzivi Časolova: dogodki iz slovenske zgodovine po dnevih.",
       path: "/arhiv",
       body,
       current: "/arhiv"
@@ -185,6 +185,7 @@ export function archiveDay(Core, n) {
 
   const key = keyForNumber(Core, n);
   const events = Core.getDailyEventsForDateKey(key);
+  const playable = Core.isDailyPlayable(key, todayKeyLjubljana());
   const cards = events
     .map((e) => {
       const era = ERAS.find((x) => x.id === e.era);
@@ -207,9 +208,9 @@ export function archiveDay(Core, n) {
       <h1>Dnevni izziv #${n}</h1>
       <p class="doc-lead">${esc(prettyDate(key))} — pet dogodkov iz petih obdobij slovenske zgodovine. Znaš umestiti vse v pravo leto?</p>
       <p class="archive-diff-line">Zahtevnost: <span class="archive-diff">${Core.difficultyStars(Core.challengeDifficulty(events).level)}</span> ${esc(Core.challengeDifficulty(events).label)}</p>
-      <p><a href="/?izziv=${n}">Odigraj ta izziv v igri →</a></p>
+      ${playable ? `<p><a href="/?izziv=${n}">Odigraj ta izziv v igri →</a></p>` : `<p>🔒 Ta izziv je zaklenjen — zamujene izzive lahko odigraš le še ${Core.PLAYABLE_PAST_DAYS} dni.</p>`}
 ${cards}
-      <a class="doc-cta" href="/?izziv=${n}">Odigraj izziv #${n} →</a>
+      ${playable ? `<a class="doc-cta" href="/?izziv=${n}">Odigraj izziv #${n} →</a>` : `<a class="doc-cta" href="/">Igraj današnji izziv →</a>`}
       <nav class="archive-pager" aria-label="Arhiv">${prev}${next}</nav>`;
   return html(
     layout({

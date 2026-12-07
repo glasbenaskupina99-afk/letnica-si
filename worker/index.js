@@ -97,6 +97,9 @@ function assertPlayableDate(key) {
   const epochKey = Core.formatDateKey(Core.EPOCH_START);
   const tomorrow = new Date(Date.now() + 14 * 3600 * 1000).toISOString().slice(0, 10);
   if (key < epochKey || key > tomorrow) throw new HttpError(400, "Za ta dan dnevni izziv ne obstaja.");
+  // Zamujeni izzivi: le zadnji dnevi (en dan rezerve za časovne pasove in igre čez polnoč)
+  const ljToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  if (key < shiftDateKey(ljToday, -(Core.PLAYABLE_PAST_DAYS + 1))) throw new HttpError(400, "Ta izziv je zaklenjen.");
 }
 
 // Igra je pravočasna, če je oddana do 1.00 po ljubljanski polnoči, ki zaključi dan izziva

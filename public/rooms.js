@@ -560,7 +560,7 @@ const CasolovRooms = (() => {
             <tbody>${tableRows(activePeriod.rows)}</tbody>
           </table>
         </div>
-        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}Šteje vsak dan, odigran na dan izziva. Pretekle izzive iz koledarja lahko igraš, a v sobi ne štejejo.</p>
+        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}Šteje vsak dan, odigran na dan izziva. Zamujene izzive iz koledarja lahko nadoknadiš, a v sobi ne štejejo.</p>
       </section>
 
       <div class="room-foot">

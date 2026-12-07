@@ -396,6 +396,13 @@ function startDailyGame(dateKey = formatDateKey(new Date())) {
   state.events = getDailyEventsForDateKey(dateKey);
 
   const saved = state.dailyHistory[dateKey];
+  const progress0 = readDailyProgress();
+  const inProgress = !!(progress0 && progress0.dateKey === dateKey);
+  if (!saved && !inProgress && !isDailyPlayable(dateKey, formatDateKey(new Date()))) {
+    showToast(`Ta izziv je zaklenjen. Zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni.`);
+    showArchiveView();
+    return;
+  }
   if (saved && Array.isArray(saved.guesses) && saved.guesses.length === 5) {
     state.guesses = saved.guesses;
     state.currentRound = 4;
@@ -2068,6 +2075,11 @@ function renderArchiveGrid() {
       const dLevel = challengeDifficulty(getDailyEventsForDateKey(key)).level;
       const dTip = `zahtevnost ${dLevel}/5`;
       const dDots = `<u class="cal-diff" aria-hidden="true">${"•".repeat(dLevel)}</u>`;
+      if (!saved && !isDailyPlayable(key, todayKey)) {
+        cells += `<span class="cal-cell locked" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · zaklenjen"
+          aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, zaklenjen"><b>${d}</b><i>🔒</i></span>`;
+        continue;
+      }
       if (saved) {
         played++;
         const yr = reachedYearOf(saved);
@@ -2106,6 +2118,7 @@ function renderArchiveGrid() {
   legend.className = "cal-legend";
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
+    <span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni</span>
     <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
     <span><i class="lg-diff">•••</i>Zahtevnost izziva: 1 pika = lahek, 5 pik = zelo zahteven</span>`;
   grid.appendChild(legend);
@@ -2651,5 +2664,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = formatDateKey(new Date(EPOCH_START.getFullYear(), EPOCH_START.getMonth(), EPOCH_START.getDate() + izziv - 1));
     history.replaceState(null, "", location.pathname + location.hash);
     if (key <= formatDateKey(new Date())) startDailyGame(key);
+    // zaklenjen izziv: startDailyGame pokaže obvestilo in koledar
   }
 });

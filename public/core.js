@@ -285,8 +285,24 @@ function performanceRating(points, expected, max = 5000) {
   return Math.round(Math.max(1, Math.min(10, r)) * 10) / 10;
 }
 
+// Pretekle dnevne izzive je mogoče igrati le še nekaj dni (danes + zadnji 3 dnevi)
+const PLAYABLE_PAST_DAYS = 3;
+
+function shiftDateKeyBy(key, days) {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+function isDailyPlayable(dateKey, todayKey) {
+  if (dateKey > todayKey || dateKey < formatDateKey(EPOCH_START)) return false;
+  return dateKey >= shiftDateKeyBy(todayKey, -PLAYABLE_PAST_DAYS);
+}
+
 // Za strežnik (ES modul) tudi kot lastnost globalnega objekta
 globalThis.CasolovCore = {
+  PLAYABLE_PAST_DAYS,
+  isDailyPlayable,
+  shiftDateKeyBy,
   challengeDifficulty,
   difficultyStars,
   performanceRating,
