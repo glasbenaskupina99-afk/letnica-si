@@ -5610,3 +5610,30 @@ html.touch .hint-touch { display: inline; }
 .cal-cell.locked { opacity: 0.45; cursor: not-allowed; }
 .cal-cell.locked i { font-style: normal; font-size: 11px; filter: grayscale(1); }
 .lg-cell.locked { display: inline-grid; place-items: center; font-style: normal; font-size: 9px; filter: grayscale(1); }
+
+/* Podporniki */
+.support-cta {
+  margin-top: 12px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--gold);
+  font: 700 13.5px var(--font-ui); text-align: left;
+}
+.support-link {
+  display: block; width: 100%; margin-top: 8px; padding: 8px; border: 0; background: none; cursor: pointer;
+  color: var(--gold); font: 700 13px var(--font-ui); text-decoration: underline; text-underline-offset: 3px;
+}
+.support-lead { font-size: 15px; line-height: 1.5; color: var(--text); margin: 0 0 12px; }
+.support-perks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.support-perks li { display: flex; gap: 10px; align-items: center; font-size: 14.5px; color: var(--text-2); }
+.support-perks li p { margin: 0; }
+.support-perks li b { color: var(--text); }
+.support-perks li span { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-3); }
+.support-name { display: grid; gap: 6px; font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.support-name input { padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--field); color: var(--text); font: 500 15px var(--font-ui); }
+.support-pay {
+  width: 100%; min-height: 50px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font: 800 17px var(--font-ui);
+}
+.support-pay:disabled { opacity: 0.6; cursor: wait; }
+.support-error { color: var(--red); font-size: 13px; margin: 8px 0 0; }
+.support-fine { font-size: 12.5px; line-height: 1.5; color: var(--text-3); margin: 12px 0 0; }
+.support-fine a { color: var(--gold); }

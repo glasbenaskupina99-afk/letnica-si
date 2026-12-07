@@ -10,6 +10,7 @@
 // ============================================================================
 
 import { todayKeyLjubljana } from "./pages.js";
+import { webhookSecret, checkoutUrl, setCheckoutUrl, supporterStats } from "./support.js";
 
 // Dan, ko se je začelo štetje vseh iger
 const COUNTING_FROM = "2026-11-19";
@@ -140,6 +141,19 @@ export async function statsRoute(request, env, url, Core, HttpError) {
   }
 
   let key = null;
+  // Lastnik: nastavitev povezave za nakup (podporniki)
+  if (request.method === "POST" && (await isStatsOwner(request, env))) {
+    const form = await request.clone().formData().catch(() => null);
+    if (form && form.has("ls_checkout")) {
+      let msg = "shranjeno";
+      try {
+        await setCheckoutUrl(env, form.get("ls_checkout"));
+      } catch (err) {
+        msg = err.message;
+      }
+      return new Response(null, { status: 303, headers: { location: `/statistika?podporniki=${encodeURIComponent(msg)}#podporniki`, "cache-control": "no-store" } });
+    }
+  }
   if (request.method === "POST") {
     try {
       await rateLimit(env, request, "login", HttpError);
@@ -329,6 +343,11 @@ async function statsPage(env, url, Core) {
   ).n;
   const visitTotals = await env.DB.prepare("SELECT COUNT(*) AS visitors, SUM(views) AS views FROM visits").first();
   const pushSubs = (await env.DB.prepare("SELECT COUNT(*) AS n FROM push_subs").first()).n;
+  const sup = await supporterStats(env);
+  const lsSecret = await webhookSecret(env);
+  const lsCheckout = (await checkoutUrl(env)) || "";
+  const lsMsg = url.searchParams.get("podporniki");
+  const attr = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   const totals = await env.DB.prepare(
     `SELECT COUNT(*) AS games, SUM(mode = 'daily') AS daily, SUM(mode = 'freeplay') AS free,
@@ -454,6 +473,18 @@ async function statsPage(env, url, Core) {
     <div class="card"><b>${n(totals.landings)}</b><span>pristankov v letu 2026</span></div>
   </div>
   <p class="muted">Štetje obiskov teče od ${fmt(VISITS_FROM)}, štetje vseh iger pa od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
+
+  <h2 id="podporniki">Podporniki (Lemon Squeezy)</h2>
+  <p><b>${n(sup.live)}</b> podpornikov${sup.total > sup.live ? ` (+ ${n(sup.total - sup.live)} testnih nakupov)` : ""}. Gumb za podporo je v igri viden le, ko je spodaj vpisana povezava za nakup.</p>
+  ${lsMsg ? `<p class="muted">Povezava za nakup: ${attr(lsMsg)}</p>` : ""}
+  <form method="post" action="/statistika" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+    <input name="ls_checkout" value="${attr(lsCheckout)}" placeholder="https://….lemonsqueezy.com/buy/…" style="flex:1;min-width:240px;padding:8px;border-radius:8px;border:1px solid #334;background:#0b1220;color:#eef">
+    <button type="submit" style="padding:8px 14px;border-radius:8px;border:0;background:#f5b942;font-weight:700">Shrani</button>
+  </form>
+  <p class="muted">V Lemon Squeezy → Settings → Webhooks dodaj webhook:<br>
+  URL: <code>https://casolov.si/api/support/webhook</code><br>
+  Signing secret: <code>${attr(lsSecret)}</code><br>
+  Dogodka: <code>order_created</code> in <code>order_refunded</code>.</p>
 
   <h2>Zadnjih 30 dni</h2>
   <div class="scroll"><table>

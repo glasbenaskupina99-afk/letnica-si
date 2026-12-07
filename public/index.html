@@ -208,6 +208,7 @@
             <svg class="ic"><use href="#i-play" /></svg>
             <span id="freeplay-btn-label">Začni prosto igro</span>
           </button>
+          <button type="button" class="support-link" id="freeplay-support" data-support hidden>⭐ Želiš igrati naprej? Neomejena prosta igra · 5 €</button>
         </div>
 
         <div class="menu-side">
@@ -570,6 +571,7 @@
           <div class="eyebrow"><span class="eyebrow-dot"></span>Koledar</div>
           <h2>Pretekli dnevni izzivi</h2>
           <p>Svetlejše zlato pomeni dlje doseženo leto. <span style="color:var(--gold)">Pike</span> pod dnevom kažejo zahtevnost izziva (1 pika = lahek, 5 pik = zelo zahteven). Zamujen izziv lahko odigraš le še 3 dni, starejši so zaklenjeni 🔒.</p>
+          <button type="button" class="support-cta" data-support hidden>⭐ Odkleni vse pretekle izzive in neomejeno igro · 5 €</button>
         </div>
         <button type="button" class="icon-btn" id="btn-archive-back-menu">
           <svg class="ic"><use href="#i-home" /></svg>
@@ -665,6 +667,18 @@
   <div class="sr-only" id="sr-live" aria-live="assertive" aria-atomic="true"></div>
 
   <!-- ==================== MODAL: PRAVILA ==================== -->
+  <div class="modal-backdrop" id="modal-support" role="dialog" aria-modal="true" aria-label="Podpri Časolov">
+    <div class="modal-card support-card">
+      <div class="modal-top">
+        <h3>Podpri Časolov ⭐</h3>
+        <button type="button" class="btn-close-modal" data-close="modal-support" aria-label="Zapri">
+          <svg class="ic"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="support-body"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="modal-rules" role="dialog" aria-modal="true" aria-label="Kako igrati">
     <div class="modal-card">
       <div class="modal-top">

@@ -101,6 +101,7 @@ function freeplayPlayedToday() {
 }
 
 function freeplayLeftToday() {
+  if (isSupporterLocal()) return Infinity;
   return Math.max(0, FREEPLAY_PER_DAY - freeplayPlayedToday());
 }
 
@@ -114,14 +115,18 @@ function renderFreeplayLimit() {
   const sumBtn = document.getElementById("btn-summary-play-more");
   const sumLabel = document.getElementById("summary-play-more-label");
   const cd = typeof formatCountdown === "function" ? formatCountdown() : "";
-  if (text) text.textContent = `${left} / ${FREEPLAY_PER_DAY} danes`;
+  const unlimited = left === Infinity;
+  pips.forEach((pip) => (pip.hidden = unlimited));
+  if (text) text.textContent = unlimited ? "⭐ neomejeno" : `${left} / ${FREEPLAY_PER_DAY} danes`;
+  const fpSupport = document.getElementById("freeplay-support");
+  if (fpSupport) fpSupport.hidden = !(left === 0 && supportAvailable());
   if (btn) {
     btn.disabled = left === 0;
     label.textContent = left === 0 ? `Nove igre čez ${cd}` : "Začni prosto igro";
   }
   if (sumBtn) {
     sumBtn.disabled = left === 0;
-    sumLabel.textContent = left === 0 ? `Proste igre: 3/3 · nove čez ${cd}` : `Nova prosta igra (še ${left})`;
+    sumLabel.textContent = left === 0 ? `Proste igre: 3/3 · nove čez ${cd}` : unlimited ? "Nova prosta igra" : `Nova prosta igra (še ${left})`;
   }
 }
 
@@ -398,9 +403,10 @@ function startDailyGame(dateKey = formatDateKey(new Date())) {
   const saved = state.dailyHistory[dateKey];
   const progress0 = readDailyProgress();
   const inProgress = !!(progress0 && progress0.dateKey === dateKey);
-  if (!saved && !inProgress && !isDailyPlayable(dateKey, formatDateKey(new Date()))) {
+  if (!saved && !inProgress && !canPlayDay(dateKey, formatDateKey(new Date()))) {
     showToast(`Ta izziv je zaklenjen. Zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni.`);
     showArchiveView();
+    if (supportAvailable()) openSupportModal();
     return;
   }
   if (saved && Array.isArray(saved.guesses) && saved.guesses.length === 5) {
@@ -2075,8 +2081,8 @@ function renderArchiveGrid() {
       const dLevel = challengeDifficulty(getDailyEventsForDateKey(key)).level;
       const dTip = `zahtevnost ${dLevel}/5`;
       const dDots = `<u class="cal-diff" aria-hidden="true">${"•".repeat(dLevel)}</u>`;
-      if (!saved && !isDailyPlayable(key, todayKey)) {
-        cells += `<span class="cal-cell locked" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · zaklenjen"
+      if (!saved && !canPlayDay(key, todayKey)) {
+        cells += `<span class="cal-cell locked" data-key="${key}" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · zaklenjen"
           aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, zaklenjen"><b>${d}</b><i>🔒</i></span>`;
         continue;
       }
@@ -2118,7 +2124,7 @@ function renderArchiveGrid() {
   legend.className = "cal-legend";
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
-    <span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni</span>
+    ${isSupporterLocal() ? `<span>⭐ Kot podpornik lahko odigraš vse pretekle izzive. Hvala!</span>` : `<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni</span>`}
     <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
     <span><i class="lg-diff">•••</i>Zahtevnost izziva: 1 pika = lahek, 5 pik = zelo zahteven</span>`;
   grid.appendChild(legend);
@@ -2126,6 +2132,20 @@ function renderArchiveGrid() {
   grid.querySelectorAll("button.cal-cell").forEach((btn) => {
     btn.addEventListener("click", () => startDailyGame(btn.dataset.key));
   });
+  if (supportAvailable()) {
+    grid.querySelectorAll(".cal-cell.locked").forEach((el) => {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+      el.style.cursor = "pointer";
+      el.addEventListener("click", openSupportModal);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openSupportModal();
+        }
+      });
+    });
+  }
 }
 
 function renderStatsModal() {
@@ -2427,6 +2447,8 @@ function closeModal(id) {
 document.addEventListener("DOMContentLoaded", () => {
   loadPersistedState();
   reportVisitAnonymously();
+  initSupport();
+  document.querySelectorAll("[data-support]").forEach((el) => el.addEventListener("click", () => openSupportModal()));
   checkAchievements(null); // obstoječim igralcem tiho odkleni že izpolnjene dosežke
   applyTheme();
   updateTopbarStreak();
@@ -2667,3 +2689,142 @@ document.addEventListener("DOMContentLoaded", () => {
     // zaklenjen izziv: startDailyGame pokaže obvestilo in koledar
   }
 });
+
+// ============================================================================
+// PODPORNIKI: enkratno plačilo 5 € (Lemon Squeezy) odklene vse pretekle
+// izzive in neomejeno prosto igro. Status je vezan na profil igralca.
+// ============================================================================
+const SUPPORTER_KEY = "casolov_supporter";
+const PLAYER_STORE_KEY = "casolov_player";
+let supportCheckoutUrl = null;
+
+function storedPlayer() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PLAYER_STORE_KEY) || "null");
+    return p && p.id && p.token ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+function isSupporterLocal() {
+  const p = storedPlayer();
+  try {
+    return !!p && localStorage.getItem(SUPPORTER_KEY) === p.id;
+  } catch {
+    return false;
+  }
+}
+
+function canPlayDay(key, todayKey) {
+  if (key > todayKey || key < formatDateKey(EPOCH_START)) return false;
+  return isSupporterLocal() || isDailyPlayable(key, todayKey);
+}
+
+function supportAvailable() {
+  return !!supportCheckoutUrl && !isSupporterLocal();
+}
+
+function renderSupportEntryPoints() {
+  document.querySelectorAll("[data-support]").forEach((el) => {
+    if (el.id === "freeplay-support") return;
+    el.hidden = !supportAvailable();
+  });
+  renderFreeplayLimit();
+  if (state.view === "archive") renderArchiveGrid();
+}
+
+async function refreshSupporter() {
+  const p = storedPlayer();
+  if (!p) return false;
+  try {
+    const res = await fetch("/api/me", { headers: { "x-casolov-player": p.token } });
+    if (!res.ok) return isSupporterLocal();
+    const data = await res.json();
+    if (data.supporter) localStorage.setItem(SUPPORTER_KEY, p.id);
+    else if (localStorage.getItem(SUPPORTER_KEY) === p.id) localStorage.removeItem(SUPPORTER_KEY);
+  } catch {
+    /* brez povezave: ostane shranjeno stanje */
+  }
+  return isSupporterLocal();
+}
+
+async function initSupport() {
+  try {
+    const res = await fetch("/api/support/config");
+    if (res.ok) supportCheckoutUrl = (await res.json()).checkoutUrl || null;
+  } catch {
+    /* ni pomembno */
+  }
+  await refreshSupporter();
+  renderSupportEntryPoints();
+
+  // Vrnitev s plačila: počakaj, da strežnik prejme potrdilo
+  if (new URLSearchParams(location.search).get("podpornik") !== null) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    openSupportModal("waiting");
+    for (let i = 0; i < 20 && !isSupporterLocal(); i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      await refreshSupporter();
+    }
+    renderSupportEntryPoints();
+    openSupportModal(isSupporterLocal() ? "thanks" : "pending");
+  }
+}
+
+function openSupportModal(mode = "offer") {
+  const body = document.getElementById("support-body");
+  if (!body) return;
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const perks = `<ul class="support-perks">
+      <li><span>🗓️</span><p><b>Vsi pretekli izzivi</b> odklenjeni</p></li>
+      <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le 3 na dan</p></li>
+      <li><span>⭐</span><p>Enkratno plačilo, <b>za vedno</b> — brez naročnine</p></li>
+    </ul>`;
+  if (mode === "waiting") {
+    body.innerHTML = `<p class="support-lead">Preverjam plačilo … To lahko traja nekaj sekund.</p>`;
+  } else if (mode === "thanks" || (mode === "offer" && isSupporterLocal())) {
+    body.innerHTML = `<p class="support-lead">Hvala, da podpiraš Časolov! ⭐</p>${perks}
+      <p class="support-fine">Podporo preneseš na drugo napravo s <b>Prenosom profila</b> (Sobe s prijatelji → tvoj profil).</p>`;
+  } else if (mode === "pending") {
+    body.innerHTML = `<p class="support-lead">Plačila še nisem prejel.</p>
+      <p class="support-fine">Če si plačal, osveži stran čez minuto ali dve. Če se odklepanje ne zgodi, piši prek strani <a href="/stik">Stik</a> in priloži številko naročila iz e-pošte.</p>`;
+  } else {
+    const p = storedPlayer();
+    body.innerHTML = `<p class="support-lead">Časolov ustvarjam sam. Če ti je igra všeč, jo podpri z enkratnim plačilom <b>5 €</b>. V zahvalo dobiš:</p>
+      ${perks}
+      ${p ? `<p class="support-fine">Podpora se shrani na tvoj profil <b>${esc(p.name)}</b>.</p>` : `<label class="support-name">Izberi vzdevek, na katerega se shrani podpora (vidijo ga le prijatelji v sobah)
+        <input id="support-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>`}
+      <button type="button" class="support-pay" id="support-pay">Podpri s 5 € ▸</button>
+      <p class="support-error" id="support-error" hidden></p>
+      <p class="support-fine">Plačilo varno izvede <b>Lemon Squeezy</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>.</p>`;
+    document.getElementById("support-pay").addEventListener("click", startSupportCheckout);
+  }
+  if (!document.getElementById("modal-support").classList.contains("visible")) openModal("modal-support");
+}
+
+async function startSupportCheckout() {
+  const btn = document.getElementById("support-pay");
+  const errEl = document.getElementById("support-error");
+  errEl.hidden = true;
+  btn.disabled = true;
+  try {
+    let p = storedPlayer();
+    if (!p) {
+      const name = (document.getElementById("support-name")?.value || "").trim();
+      if (name.length < 2) throw new Error("Vpiši vzdevek (vsaj 2 znaka).");
+      const res = await fetch("/api/players", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Profila ni bilo mogoče ustvariti.");
+      p = { id: data.player.id, name: data.player.name, token: data.token };
+      localStorage.setItem(PLAYER_STORE_KEY, JSON.stringify(p));
+    }
+    const u = new URL(supportCheckoutUrl);
+    u.searchParams.set("checkout[custom][player_id]", p.id);
+    location.href = u.toString();
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.hidden = false;
+    btn.disabled = false;
+  }
+}

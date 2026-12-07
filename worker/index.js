@@ -10,6 +10,7 @@ import "../public/core.js";
 import { archiveIndex, archiveDay, sitemap } from "./pages.js";
 import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
 import { pushRoute, sendReminders } from "./push.js";
+import { supportRoute, isSupporter } from "./support.js";
 
 const Core = globalThis.CasolovCore;
 
@@ -92,14 +93,14 @@ function isValidDateKey(key) {
 }
 
 // Dovoljeni so dnevi od začetka igre do jutri po UTC (za igralce vzhodno od UTC)
-function assertPlayableDate(key) {
+function assertPlayableDate(key, supporter = false) {
   if (!isValidDateKey(key)) throw new HttpError(400, "Datum mora biti v obliki LLLL-MM-DD.");
   const epochKey = Core.formatDateKey(Core.EPOCH_START);
   const tomorrow = new Date(Date.now() + 14 * 3600 * 1000).toISOString().slice(0, 10);
   if (key < epochKey || key > tomorrow) throw new HttpError(400, "Za ta dan dnevni izziv ne obstaja.");
   // Zamujeni izzivi: le zadnji dnevi (en dan rezerve za časovne pasove in igre čez polnoč)
   const ljToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  if (key < shiftDateKey(ljToday, -(Core.PLAYABLE_PAST_DAYS + 1))) throw new HttpError(400, "Ta izziv je zaklenjen.");
+  if (!supporter && key < shiftDateKey(ljToday, -(Core.PLAYABLE_PAST_DAYS + 1))) throw new HttpError(400, "Ta izziv je zaklenjen.");
 }
 
 // Igra je pravočasna, če je oddana do 1.00 po ljubljanski polnoči, ki zaključi dan izziva
@@ -159,6 +160,7 @@ async function getMe(request, env) {
     .all();
   return json({
     player,
+    supporter: await isSupporter(env, player.id),
     rooms: rooms.results.map((r) => ({ code: r.code, name: r.name, isOwner: !!r.is_owner, memberCount: r.member_count }))
   });
 }
@@ -393,7 +395,7 @@ async function submitResult(request, env) {
   const player = await getPlayer(request, env);
   const body = await readJson(request);
   const date = String(body.date || "");
-  assertPlayableDate(date);
+  assertPlayableDate(date, await isSupporter(env, player.id));
 
   let scored;
   try {
@@ -438,6 +440,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
   if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
+  if (path.startsWith("/api/support/")) return supportRoute(request, env, path, method, json, HttpError);
   if (path.startsWith("/api/push/")) return pushRoute(request, env, path, method, json, readJson, HttpError, rateLimit);
   // Šolski način (beta) vidi samo lastnik, prijavljen v /statistika
   if (path === "/api/beta" && method === "GET") return json({ owner: await isStatsOwner(request, env) });
