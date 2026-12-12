@@ -2812,7 +2812,7 @@ function openSupportModal(mode = "offer") {
       ${perks}
       ${p ? `<p class="support-fine">Podpora se shrani na tvoj profil <b>${esc(p.name)}</b>.</p>` : `<label class="support-name">Izberi vzdevek, na katerega se shrani podpora (vidijo ga le prijatelji v sobah)
         <input id="support-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>`}
-      <button type="button" class="support-pay" id="support-pay">Podpri s 5 € ▸</button>
+      <button type="button" class="support-pay" id="support-pay">Podpri s 5 € · enkratno ▸</button>
       <p class="support-error" id="support-error" hidden></p>
       <p class="support-fine">Plačilo varno izvede <b>${supportProvider()}</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>.</p>`;
     document.getElementById("support-pay").addEventListener("click", startSupportCheckout);

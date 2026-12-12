@@ -723,13 +723,13 @@ const CasolovRooms = (() => {
       const rows = b.day
         .map((r, i) => {
           const detail = !r.played ? `<span class="proj-wait">še igra …</span>` : b.viewerPlayed ? `<span class="proj-year">${r.reachedYear}</span><span class="proj-pts">${r.points} tč</span>` : `<span class="proj-done">✓ odigrano</span>`;
-          return `<li class="${r.played ? "" : "pending"}"><span class="proj-rank">${r.played && b.viewerPlayed ? i + 1 + "." : ""}</span><span class="proj-name">${esc(r.name)}</span>${detail}</li>`;
+          return `<li class="${r.played ? "" : "pending"}"><span class="proj-rank">${r.played && b.viewerPlayed ? i + 1 + "." : ""}</span><span class="proj-name">${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}</span>${detail}</li>`;
         })
         .join("");
       const week = b.week
         .filter((r) => r.days > 0)
         .slice(0, 8)
-        .map((r, i) => `<li><span class="proj-rank">${i + 1}.</span><span class="proj-name">${esc(r.name)}</span><span class="proj-pts">${r.points} tč</span></li>`)
+        .map((r, i) => `<li><span class="proj-rank">${i + 1}.</span><span class="proj-name">${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}</span><span class="proj-pts">${r.points} tč</span></li>`)
         .join("");
       el.innerHTML = `
         <div class="proj-inner">

@@ -5712,3 +5712,4 @@ html.touch .hint-touch { display: inline; }
   #btn-menu-open-rooms { order: 2; }
   #btn-menu-support { order: 3; }
 }
+.menu-support-btn .panel-sub b { color: var(--text); font-weight: 700; }
