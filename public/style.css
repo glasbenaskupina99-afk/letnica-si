@@ -5651,3 +5651,8 @@ html.touch .hint-touch { display: inline; }
 .ss-title { font-size: 15px; font-weight: 800; color: var(--text); }
 .ss-text b { color: var(--text); }
 .ss-go { margin-top: 4px; color: var(--gold); font-weight: 800; font-size: 14px; }
+
+/* Vstopni meni: gumb za podporo */
+.menu-support-btn { border-color: var(--gold-line); background: var(--gold-soft); }
+.menu-support-btn .panel-icon { font-size: 18px; }
+.menu-support-btn .panel-title { color: var(--gold); }
