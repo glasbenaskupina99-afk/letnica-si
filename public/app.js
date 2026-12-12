@@ -2799,7 +2799,7 @@ function openSupportModal(mode = "offer") {
       <p class="support-fine">Če si plačal, osveži stran čez minuto ali dve. Če se odklepanje ne zgodi, piši prek strani <a href="/stik">Stik</a> in priloži številko naročila iz e-pošte.</p>`;
   } else {
     const p = storedPlayer();
-    body.innerHTML = `<p class="support-lead">Časolov ustvarjam sam. Če ti je igra všeč, jo podpri z enkratnim plačilom <b>5 €</b>. V zahvalo dobiš:</p>
+    body.innerHTML = `<p class="support-lead">Časolov je <b>brez oglasov</b> in ga ustvarjam sam. Če ti je igra všeč, jo podpri z enkratnim plačilom <b>5 €</b> — denar gre za njeno delovanje (strežnik, domena, nova vprašanja). V zahvalo dobiš:</p>
       ${perks}
       ${p ? `<p class="support-fine">Podpora se shrani na tvoj profil <b>${esc(p.name)}</b>.</p>` : `<label class="support-name">Izberi vzdevek, na katerega se shrani podpora (vidijo ga le prijatelji v sobah)
         <input id="support-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>`}
