@@ -280,6 +280,7 @@ function standings(members, totals, viewerId) {
       return {
         id: m.id,
         name: m.name,
+        supporter: !!m.supporter,
         isYou: m.id === viewerId,
         days: w ? w.days : 0,
         points: w ? w.points : 0,
@@ -325,7 +326,8 @@ async function roomBoard(request, env, code, url) {
 
   const members = (
     await env.DB.prepare(
-      `SELECT p.id, p.name FROM room_members m JOIN players p ON p.id = m.player_id
+      `SELECT p.id, p.name, EXISTS(SELECT 1 FROM supporters s WHERE s.player_id = p.id) AS supporter
+         FROM room_members m JOIN players p ON p.id = m.player_id
         WHERE m.room_code = ? ORDER BY m.joined_at`
     )
       .bind(code)
@@ -358,7 +360,7 @@ async function roomBoard(request, env, code, url) {
   const day = members
     .map((m) => {
       const r = byDay.get(m.id);
-      const base = { id: m.id, name: m.name, isYou: m.id === player.id, played: !!r, late: !!r && !r.on_time };
+      const base = { id: m.id, name: m.name, supporter: !!m.supporter, isYou: m.id === player.id, played: !!r, late: !!r && !r.on_time };
       if (!r || !viewerPlayed) return base;
       return { ...base, reachedYear: r.reached_year, points: r.points, exactCount: r.exact_count, emojis: r.emojis };
     })

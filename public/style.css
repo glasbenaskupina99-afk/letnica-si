@@ -5663,3 +5663,40 @@ html.touch .hint-touch { display: inline; }
   /* Ozki telefoni: z gumbom ⭐ ostane le logotip, da gre vrstica v eno vrsto */
   .topbar-inner:has(#btn-top-support:not([hidden])) .brand-title { display: none; }
 }
+.rb-star { font-size: 0.85em; cursor: help; }
+
+/* Moja zgodovina */
+.history-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 8px; }
+.ht-era {
+  display: grid; gap: 3px; padding: 8px 6px 7px; border-radius: 12px; cursor: pointer; text-align: center;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); font: 600 11px var(--font-ui);
+}
+.ht-era.active { border-color: var(--era); background: color-mix(in srgb, var(--era) 14%, transparent); color: var(--text); }
+.ht-bar { position: relative; display: block; height: 26px; border-radius: 7px; background: color-mix(in srgb, var(--era) 22%, transparent); overflow: hidden; }
+.ht-bar .ht-dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.ht-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
+.ht-dot.tier-perfect { background: #f5c542; width: 10px; height: 10px; box-shadow: 0 0 0 2px #fff6, 0 0 8px #f5c542aa; z-index: 1; }
+.ht-dot.tier-great { background: #22c55e; }
+.ht-dot.tier-good { background: #eab308; }
+.ht-dot.tier-ok { background: #f97316; }
+.ht-dot.tier-miss { background: #ef4444; }
+.ht-dot.tier-timeout { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+.ht-code { font: 800 13px var(--font-display, var(--font-ui)); color: var(--era); }
+.ht-range { font-size: 10px; color: var(--text-3); white-space: nowrap; }
+.ht-num { font-weight: 800; color: var(--text); }
+.history-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 12px; font-size: 11.5px; color: var(--text-3); }
+.history-legend .ht-dot { margin-left: 4px; }
+.hl-head { margin: 0 0 8px; padding-left: 10px; border-left: 4px solid var(--era); font-size: 15px; color: var(--text); }
+.hl-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.hl-item { display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.hl-year { flex: none; min-width: 46px; font: 800 16px var(--font-display, var(--font-ui)); color: var(--gold); font-variant-numeric: tabular-nums; }
+.hl-body { display: grid; gap: 2px; font-size: 13.5px; line-height: 1.35; color: var(--text); }
+.hl-body b { font-weight: 650; }
+.hl-body small { font-size: 12px; color: var(--text-3); }
+.hl-item.tier-perfect { border-color: var(--gold-line); }
+.hl-empty { color: var(--text-3); font-size: 14px; }
+@media (max-width: 420px) {
+  .history-track { gap: 4px; }
+  .ht-era { padding: 6px 3px; }
+  .ht-range { font-size: 8.5px; }
+}

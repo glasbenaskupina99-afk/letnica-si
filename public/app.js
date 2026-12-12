@@ -29,7 +29,8 @@ const state = {
   lastCompletedDate: null,
   unlocked: [], // tipi odklenjenih mejnikov (zbirka)
   achievements: {}, // id dosežka -> čas odklepa
-  freeplayTotal: 0 // vse odigrane proste igre
+  freeplayTotal: 0, // vse odigrane proste igre
+  seen: {} // id dogodka -> { d: najboljša razlika v letih (null = potekel čas), at: čas }
 };
 
 let gameScene = null;
@@ -172,7 +173,9 @@ function loadPersistedState() {
     if (parsed.freeplay && typeof parsed.freeplay.count === "number") state.freeplay = parsed.freeplay;
     if (parsed.achievements && typeof parsed.achievements === "object") state.achievements = parsed.achievements;
     if (typeof parsed.freeplayTotal === "number") state.freeplayTotal = parsed.freeplayTotal;
+    if (parsed.seen && typeof parsed.seen === "object") state.seen = parsed.seen;
     pruneDailyHistory();
+    backfillSeen();
   } catch (err) {
     console.warn("Napaka pri branju shranjenega stanja:", err);
   }
@@ -222,7 +225,8 @@ function savePersistedState() {
         unlocked: state.unlocked,
         freeplay: state.freeplay,
         achievements: state.achievements,
-        freeplayTotal: state.freeplayTotal
+        freeplayTotal: state.freeplayTotal,
+        seen: state.seen
       })
     );
   } catch (err) {
@@ -1269,6 +1273,7 @@ function finishGameSession() {
   const totalScore = state.guesses.reduce((sum, g) => sum + g.points, 0);
   const reachedYear = computeJourneyYearFromGuesses(state.guesses);
   state.journeyYear = reachedYear;
+  recordSeen(state.guesses);
 
   let isFreshDaily = false;
   if (state.mode === "daily") clearDailyProgress();
@@ -2263,6 +2268,7 @@ function unlockPassedLandmarks(reachedYear) {
   fresh.forEach((lm) => state.unlocked.push(lm.type));
   savePersistedState();
   renderCollectionCount();
+  renderHistoryCount();
   fresh.forEach((lm, i) =>
     setTimeout(() => {
       showToast(
@@ -2647,12 +2653,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-open-rules").addEventListener("click", () => openModal("modal-rules"));
   document.getElementById("btn-menu-open-collection").addEventListener("click", () => openCollection());
   document.getElementById("btn-summary-collection").addEventListener("click", () => openCollection());
+  document.getElementById("btn-menu-open-history").addEventListener("click", () => openHistory());
+  document.getElementById("btn-summary-history").addEventListener("click", () => openHistory());
   // Tiho naknadno odklepanje za igralce z obstoječo zgodovino
   const bestEver = Math.max(0, ...Object.values(state.dailyHistory).map(reachedYearOf));
   LANDMARKS.forEach((lm) => {
     if (lm.year <= bestEver && !state.unlocked.includes(lm.type)) state.unlocked.push(lm.type);
   });
   renderCollectionCount();
+  renderHistoryCount();
 
   document.querySelectorAll(".btn-close-modal").forEach((btn) => {
     btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
@@ -2836,4 +2845,114 @@ async function startSupportCheckout() {
     errEl.hidden = false;
     btn.disabled = false;
   }
+}
+
+// ============================================================================
+// MOJA ZGODOVINA: vsi dogodki, ki si jih kdaj ugibal, na enem časovnem traku
+// ============================================================================
+const EVENT_BY_ID = new Map(SLOVENIAN_EVENTS.map((e) => [e.id, e]));
+let historyEra = null;
+
+function mergeSeen(eventId, diff, at) {
+  if (!EVENT_BY_ID.has(eventId)) return false;
+  const prev = state.seen[eventId];
+  const d = typeof diff === "number" ? diff : null;
+  if (!prev) {
+    state.seen[eventId] = { d, at: at || Date.now() };
+    return true;
+  }
+  if (d !== null && (prev.d === null || d < prev.d)) {
+    prev.d = d;
+    return true;
+  }
+  return false;
+}
+
+function recordSeen(guesses) {
+  let changed = false;
+  (guesses || []).forEach((g) => {
+    if (mergeSeen(g.eventId, g.timedOut ? null : g.diff, Date.now())) changed = true;
+  });
+  if (changed) savePersistedState();
+}
+
+// Dnevni izzivi, odigrani pred to funkcijo, se dodajo iz zgodovine
+function backfillSeen() {
+  let changed = false;
+  Object.values(state.dailyHistory).forEach((entry) => {
+    (entry.guesses || []).forEach((g) => {
+      if (mergeSeen(g.eventId, g.timedOut ? null : g.diff, entry.completedAt)) changed = true;
+    });
+  });
+  if (changed) savePersistedState();
+}
+
+function renderHistoryCount() {
+  const n = Object.keys(state.seen).length;
+  const el = document.getElementById("history-count");
+  if (el) el.textContent = `${n} / ${SLOVENIAN_EVENTS.length} dogodkov odkritih`;
+  const bar = document.getElementById("history-bar");
+  if (bar) bar.style.width = `${(n / SLOVENIAN_EVENTS.length) * 100}%`;
+}
+
+function seenMark(d) {
+  if (d === null || d === undefined) return { cls: "tier-timeout", emoji: "⏰" };
+  const t = tierForPoints(unifiedPoints(d), d);
+  return { cls: t.tier, emoji: t.emoji };
+}
+
+function openHistory(era) {
+  const seenIds = Object.keys(state.seen).filter((id) => EVENT_BY_ID.has(id));
+  const seenEvents = seenIds.map((id) => ({ ev: EVENT_BY_ID.get(id), ...state.seen[id] }));
+  const exact = seenEvents.filter((s) => s.d === 0).length;
+  document.getElementById("history-summary").textContent = seenEvents.length
+    ? `${seenEvents.length} od ${SLOVENIAN_EVENTS.length} dogodkov odkritih · ${exact} v nulo`
+    : "Še nič odkritega — odigraj izziv in tvoja zgodovina se začne polniti.";
+
+  if (era) historyEra = era;
+  if (!historyEra) {
+    const latest = seenEvents.sort((a, b) => (b.at || 0) - (a.at || 0))[0];
+    historyEra = latest ? latest.ev.era : 1;
+  }
+
+  // Trak: 5 obdobij enake širine, pike po letnici znotraj obdobja
+  const track = document.getElementById("history-track");
+  track.innerHTML = SLOVENIAN_ERAS.map((er) => {
+    const inEra = seenEvents.filter((s) => s.ev.era === er.id);
+    const total = SLOVENIAN_EVENTS.filter((e) => e.era === er.id).length;
+    const span = Math.max(1, er.maxYear - er.minYear);
+    const dots = inEra
+      .map((s) => {
+        const x = 5 + ((s.ev.year - er.minYear) / span) * 90;
+        return `<i class="ht-dot ${seenMark(s.d).cls}" style="left:${x.toFixed(2)}%"></i>`;
+      })
+      .join("");
+    return `<button type="button" class="ht-era${er.id === historyEra ? " active" : ""}" data-era="${er.id}" style="--era:${er.color}" aria-pressed="${er.id === historyEra}">
+        <span class="ht-bar">${dots}</span>
+        <span class="ht-code">${er.code}</span>
+        <span class="ht-range">${er.rangeText}</span>
+        <span class="ht-num">${inEra.length}/${total}</span>
+      </button>`;
+  }).join("");
+  track.querySelectorAll(".ht-era").forEach((b) => b.addEventListener("click", () => openHistory(Number(b.dataset.era))));
+
+  const er = SLOVENIAN_ERAS.find((e) => e.id === historyEra);
+  const list = seenEvents.filter((s) => s.ev.era === historyEra).sort((a, b) => a.ev.year - b.ev.year || a.ev.id.localeCompare(b.ev.id));
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  document.getElementById("history-list").innerHTML =
+    `<h4 class="hl-head" style="--era:${er.color}">${er.code}. ${esc(er.name)}</h4>` +
+    (list.length
+      ? `<ol class="hl-items">${list
+          .map((s) => {
+            const m = seenMark(s.d);
+            const res = s.d === null ? "potekel čas" : s.d === 0 ? "v nulo!" : `najbolje ±${s.d} ${formatYearsWord(s.d)}`;
+            return `<li class="hl-item ${m.cls}">
+              <span class="hl-year">${s.ev.year}</span>
+              <span class="hl-body"><b>${esc(s.ev.title)}</b><small>${m.emoji} ${res}</small></span>
+            </li>`;
+          })
+          .join("")}</ol>`
+      : `<p class="hl-empty">Iz tega obdobja še nisi ugibal nobenega dogodka.</p>`);
+
+  if (!document.getElementById("modal-history").classList.contains("visible")) openModal("modal-history");
 }

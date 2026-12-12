@@ -250,6 +250,18 @@
             <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
           </button>
 
+          <button type="button" class="panel menu-btn-archive collection-btn" id="btn-menu-open-history">
+            <div class="panel-head">
+              <span class="panel-icon emerald"><svg class="ic"><use href="#i-calendar" /></svg></span>
+              <div>
+                <div class="panel-title">Moja zgodovina</div>
+                <div class="panel-sub" id="history-count">0 / 588 dogodkov odkritih</div>
+                <div class="coll-progress"><i id="history-bar"></i></div>
+              </div>
+            </div>
+            <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </button>
+
           <button type="button" class="panel menu-btn-archive menu-support-btn" id="btn-menu-support" data-support hidden>
             <div class="panel-head">
               <span class="panel-icon gold">⭐</span>
@@ -560,6 +572,10 @@
           <svg class="ic"><use href="#i-archive" /></svg>
           Zbirka mejnikov
         </button>
+        <button type="button" class="btn-ghost" id="btn-summary-history">
+          <svg class="ic"><use href="#i-calendar" /></svg>
+          Moja zgodovina
+        </button>
         <button type="button" class="btn-ghost" id="btn-summary-back-menu">
           <svg class="ic"><use href="#i-home" /></svg>
           Nazaj v vstopni meni
@@ -682,6 +698,23 @@
       </div>
       <div class="collection-grid" id="collection-grid"></div>
       <aside class="ad-slot ad-page" data-ad="page" aria-label="Oglas" hidden></aside>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-history" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="modal-card wide">
+      <div class="modal-top">
+        <div>
+          <h3 id="history-title">Moja zgodovina</h3>
+          <p class="modal-sub" id="history-summary"></p>
+        </div>
+        <button type="button" class="btn-close-modal" data-close="modal-history" aria-label="Zapri">
+          <svg class="ic"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="history-track" id="history-track"></div>
+      <p class="history-legend"><i class="ht-dot tier-perfect"></i>v nulo <i class="ht-dot tier-great"></i>blizu <i class="ht-dot tier-good"></i><i class="ht-dot tier-ok"></i>srednje <i class="ht-dot tier-miss"></i>daleč <span class="hl-tip">· Tapni obdobje za seznam dogodkov.</span></p>
+      <div class="history-list" id="history-list"></div>
     </div>
   </div>
 

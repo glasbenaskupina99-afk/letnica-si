@@ -450,7 +450,7 @@ const CasolovRooms = (() => {
         if (r.late) detail += `<span class="rb-late" title="Odigrano po dnevu izziva — ne šteje na lestvicah sobe">⏪ ne šteje</span>`;
         return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${r.reachedYear === 2026 && !r.late ? " perfect" : ""}">
             <span class="rb-rank">${rank}</span>
-            <span class="rb-name">${esc(r.name)}${r.isYou ? " <em>(ti)</em>" : ""}</span>
+            <span class="rb-name">${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}${r.isYou ? " <em>(ti)</em>" : ""}</span>
             ${detail}
           </li>`;
       })
@@ -461,7 +461,7 @@ const CasolovRooms = (() => {
         .map(
           (r, i) => `<tr class="${r.isYou ? "you" : ""}">
           <td class="num">${r.days ? i + 1 + "." : ""}</td>
-          <td>${esc(r.name)}${r.isYou ? " <em>(ti)</em>" : ""}</td>
+          <td>${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}${r.isYou ? " <em>(ti)</em>" : ""}</td>
           <td class="num">${r.days}</td>
           <td class="num">${r.points}</td>
           <td class="num">${r.avgYear ?? "–"}</td>
