@@ -5704,3 +5704,11 @@ html.touch .hint-touch { display: inline; }
 /* Vstopni meni: levi stolpec (prosta igra + podpora) */
 .menu-main { display: flex; flex-direction: column; gap: 12px; }
 .menu-main .freeplay-menu-box { flex: 1; }
+@media (max-width: 760px) {
+  /* Telefon: prosta igra → sobe → podpora → ostalo */
+  .menu-main, .menu-side { display: contents; }
+  .menu-actions-grid > * , .menu-main > *, .menu-side > * { order: 4; }
+  .menu-main .freeplay-menu-box { order: 1; }
+  #btn-menu-open-rooms { order: 2; }
+  #btn-menu-support { order: 3; }
+}

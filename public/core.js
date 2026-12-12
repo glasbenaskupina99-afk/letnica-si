@@ -286,7 +286,7 @@ function performanceRating(points, expected, max = 5000) {
 }
 
 // Pretekle dnevne izzive je mogoče igrati le še nekaj dni (danes + zadnji 3 dnevi)
-const PLAYABLE_PAST_DAYS = 3;
+const PLAYABLE_PAST_DAYS = 1;
 
 function shiftDateKeyBy(key, days) {
   const [y, m, d] = key.split("-").map(Number);

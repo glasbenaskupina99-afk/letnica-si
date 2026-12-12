@@ -408,7 +408,7 @@ function startDailyGame(dateKey = formatDateKey(new Date())) {
   const progress0 = readDailyProgress();
   const inProgress = !!(progress0 && progress0.dateKey === dateKey);
   if (!saved && !inProgress && !canPlayDay(dateKey, formatDateKey(new Date()))) {
-    showToast(`Ta izziv je zaklenjen. Zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni.`);
+    showToast("Ta izziv je zaklenjen. Zamujen izziv lahko odigraš le še naslednji dan.");
     showArchiveView();
     if (supportAvailable()) openSupportModal();
     return;
@@ -2129,7 +2129,7 @@ function renderArchiveGrid() {
   legend.className = "cal-legend";
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
-    ${isSupporterLocal() ? `<span>⭐ Kot podpornik lahko odigraš vse pretekle izzive. Hvala!</span>` : `<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujene izzive lahko odigraš le še ${PLAYABLE_PAST_DAYS} dni</span>`}
+    ${isSupporterLocal() ? `<span>⭐ Kot podpornik lahko odigraš vse pretekle izzive. Hvala!</span>` : `<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujen izziv lahko odigraš le še naslednji dan</span>`}
     <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
     <span><i class="lg-diff">•••</i>Zahtevnost izziva: 1 pika = lahek, 5 pik = zelo zahteven</span>`;
   grid.appendChild(legend);
