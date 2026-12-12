@@ -5700,3 +5700,7 @@ html.touch .hint-touch { display: inline; }
   .ht-era { padding: 6px 3px; }
   .ht-range { font-size: 8.5px; }
 }
+
+/* Vstopni meni: levi stolpec (prosta igra + podpora) */
+.menu-main { display: flex; flex-direction: column; gap: 12px; }
+.menu-main .freeplay-menu-box { flex: 1; }
