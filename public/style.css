@@ -4038,7 +4038,8 @@ button {
   }
   .icon-btn.icon-only,
   #btn-back-menu,
-  #btn-open-stats {
+  #btn-open-stats,
+  #btn-top-support {
     width: 34px;
     padding: 0;
   }
@@ -4231,7 +4232,8 @@ button {
   }
   .icon-btn.icon-only,
   #btn-back-menu,
-  #btn-open-stats {
+  #btn-open-stats,
+  #btn-top-support {
     width: 32px;
   }
   .icon-btn .ic {
@@ -5656,3 +5658,8 @@ html.touch .hint-touch { display: inline; }
 .menu-support-btn { border-color: var(--gold-line); background: var(--gold-soft); }
 .menu-support-btn .panel-icon { font-size: 18px; }
 .menu-support-btn .panel-title { color: var(--gold); }
+.support-top { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold); font-weight: 800; }
+@media (max-width: 380px) {
+  /* Ozki telefoni: z gumbom ⭐ ostane le logotip, da gre vrstica v eno vrsto */
+  .topbar-inner:has(#btn-top-support:not([hidden])) .brand-title { display: none; }
+}
