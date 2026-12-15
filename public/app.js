@@ -2801,8 +2801,30 @@ function openSupportModal(mode = "offer") {
   if (mode === "waiting") {
     body.innerHTML = `<p class="support-lead">Preverjam plačilo … To lahko traja nekaj sekund.</p>`;
   } else if (mode === "thanks" || (mode === "offer" && isSupporterLocal())) {
+    const p = storedPlayer();
+    const link = p ? `${location.origin}/#prenos-${p.token}` : "";
     body.innerHTML = `<p class="support-lead">Hvala, da podpiraš Časolov! ⭐</p>${perks}
-      <p class="support-fine">Podporo preneseš na drugo napravo s <b>Prenosom profila</b> (Sobe s prijatelji → tvoj profil).</p>`;
+      ${p ? `<div class="support-transfer">
+        <p class="st-title">📱 Igraš tudi na drugi napravi?</p>
+        <p class="st-text">Podpora je shranjena <b>v tem brskalniku</b>. Da jo dobiš tudi na telefonu ali računalniku, odpri spodnjo povezavo na drugi napravi. Pošlji jo samo sebi in jo shrani — z njo podporo obnoviš tudi, če počistiš brskalnik.</p>
+        <div class="st-row">
+          <input id="support-transfer-link" readonly value="${esc(link)}" />
+          <button type="button" id="support-transfer-copy">Kopiraj</button>
+        </div>
+      </div>` : ""}
+      <p class="support-fine">Povezavo najdeš tudi pozneje: Sobe s prijatelji → »Igraj na drugi napravi«.</p>`;
+    const copyBtn = document.getElementById("support-transfer-copy");
+    if (copyBtn)
+      copyBtn.addEventListener("click", async () => {
+        const input = document.getElementById("support-transfer-link");
+        try {
+          await navigator.clipboard.writeText(input.value);
+        } catch {
+          input.select();
+          document.execCommand && document.execCommand("copy");
+        }
+        copyBtn.textContent = "Kopirano ✓";
+      });
   } else if (mode === "pending") {
     body.innerHTML = `<p class="support-lead">Plačila še nisem prejel.</p>
       <p class="support-fine">Če si plačal, osveži stran čez minuto ali dve. Če se odklepanje ne zgodi, piši prek strani <a href="/stik">Stik</a> in priloži številko naročila iz e-pošte.</p>`;

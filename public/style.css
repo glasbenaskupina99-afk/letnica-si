@@ -5713,3 +5713,11 @@ html.touch .hint-touch { display: inline; }
   #btn-menu-support { order: 3; }
 }
 .menu-support-btn .panel-sub b { color: var(--text); font-weight: 700; }
+
+/* Prenos podpore na drugo napravo (po nakupu) */
+.support-transfer { margin: 16px 0 0; padding: 14px 16px; border: 2px solid var(--gold); border-radius: 12px; background: rgba(233,185,73,.10); }
+.support-transfer .st-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--gold); }
+.support-transfer .st-text { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--text); }
+.support-transfer .st-row { display: flex; gap: 8px; }
+.support-transfer input { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border, rgba(255,255,255,.15)); background: rgba(0,0,0,.25); color: var(--text); font-size: 13px; }
+.support-transfer button { flex: none; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--gold); color: #0b1120; font-weight: 700; font-size: 14px; cursor: pointer; }

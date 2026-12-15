@@ -267,6 +267,8 @@ const CasolovRooms = (() => {
         me = null;
         syncLocalResults();
         done();
+        if (typeof refreshSupporter === "function")
+          refreshSupporter().then(() => typeof renderSupportEntryPoints === "function" && renderSupportEntryPoints());
       });
   }
 
