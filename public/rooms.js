@@ -246,7 +246,7 @@ const CasolovRooms = (() => {
         <p>${
           same
             ? "Na tej napravi že igraš s tem profilom."
-            : `Na tej napravi boš igral kot <strong>${esc(info.player.name)}</strong> in videl ${info.rooms.length} ${info.rooms.length === 1 ? "sobo" : info.rooms.length === 2 ? "sobi" : info.rooms.length <= 4 ? "sobe" : "sob"}.${
+            : `Na tej napravi boš igral kot <strong>${esc(info.player.name)}</strong> in videl ${info.rooms.length} ${info.rooms.length === 1 ? "sobo" : info.rooms.length === 2 ? "sobi" : info.rooms.length >= 3 && info.rooms.length <= 4 ? "sobe" : "sob"}.${
                 player && !same ? ` Trenutni profil »${esc(player.name)}« bo na tej napravi zamenjan.` : ""
               }`
         }</p>
