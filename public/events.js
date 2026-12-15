@@ -665,11 +665,11 @@ const SLOVENIAN_EVENTS = [
     year: 1778,
     difficulty: 2,
     title: "Štirje srčni možje iz Bohinja prvič stopijo na vrh Triglava",
-    prompt: "Na pobudo barona Žige Zois se Luka Korošec, Matevž Kos, Štefan Rožič in Lovrenc Willomitzer 26. avgusta kot prvi v zgodovini povzpnejo na najvišji slovenski vrh.",
+    prompt: "Na pobudo barona Žige Zoisa se Luka Korošec, Matevž Kos, Štefan Rožič in Lovrenc Willomitzer 26. avgusta kot prvi v zgodovini povzpnejo na najvišji slovenski vrh.",
     category: "Geografija, gorništvo & razsvetljenstvo",
     region: "Julijske Alpe (Bohinj / Triglav)",
     hint: "Konec sedemdesetih let 18. stoletja.",
-    explanation: "26. avgusta 1778 so štirje Bohinjci osvojili vrh Triglava (2864 m); njihov podvig je spodbujal razsvetljenski naravoslovec Belsazar Hacquet in mecena Žiga Zois."
+    explanation: "26. avgusta 1778 so štirje Bohinjci osvojili vrh Triglava (2864 m); njihov podvig sta spodbujala razsvetljenski naravoslovec Belsazar Hacquet in mecen Žiga Zois."
   },
   {
     id: "sl_052",
