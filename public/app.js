@@ -1774,20 +1774,14 @@ function buildShareText() {
   const reachedYear = state.journeyYear;
   const headerTitle =
     state.mode === "daily"
-      ? `🇸🇮 Časolov #${state.activeDayNumber} (${formatSlovenianDate(state.activeDateKey)})`
-      : `🇸🇮 Časolov (Prosta igra)`;
-
-  const emojiRow = state.guesses.map((g) => g.emoji).join("");
-  const detailRows = state.guesses
-    .map((g, i) => {
-      if (g.timedOut) return `${i + 1}. ⏰ potekel čas (+0 let)`;
-      return `${i + 1}. ${g.emoji} +${g.yearGain ?? 0} let (${g.diff === 0 ? "zlati polet!" : "±" + g.diff + " let"})`;
-    })
-    .join("\n");
-
+      ? `Časolov #${state.activeDayNumber} 🇸🇮`
+      : `Časolov · prosta igra 🇸🇮`;
+  const emojiRow = state.guesses.map((g) => (g.timedOut ? "⏰" : g.emoji)).join("");
   const { diff, rating } = summaryRatingInfo(totalScore);
+  const statLine = `🛸 Leto ${reachedYear} / 2026 · ${totalScore} tč`;
   const diffLine = `📊 Zahtevnost ${difficultyStars(diff.level)}${rating === null ? "" : ` · ocena ${formatRating(rating)}/10`}`;
-  return `${headerTitle}\n🛸 Časoplov je priletel do: Leto ${reachedYear} / 2026 (${totalScore} tč)\n${diffLine}\n${emojiRow}\n\n${detailRows}\n\nhttps://casolov.si`;
+  const challenge = state.mode === "daily" ? "Me premagaš v današnjem izzivu? 👉" : "Me premagaš? 👉";
+  return `${headerTitle}\n${emojiRow}\n${statLine}\n${diffLine}\n${challenge} https://casolov.si`;
 }
 
 function flashButtonLabel(btnId, text) {
@@ -1802,11 +1796,25 @@ function flashButtonLabel(btnId, text) {
   }, 2200);
 }
 
-function shareResultToClipboard() {
+// Na telefonu odpre sistemski meni za deljenje (Viber, WhatsApp, Messenger …),
+// drugje besedilo skopira v odložišče.
+async function shareResultToClipboard() {
   const text = buildShareText();
-  const done = () => flashButtonLabel("btn-copy-result", "Skopirano ✓");
+  const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (touch && navigator.share) {
+    try {
+      await navigator.share({ text });
+      flashButtonLabel("btn-copy-result", "Poslano ✓");
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, () => flashButtonLabel("btn-copy-result", "Kopiranje ni uspelo"));
+    navigator.clipboard.writeText(text).then(
+      () => flashButtonLabel("btn-copy-result", "Skopirano – prilepi prijatelju ✓"),
+      () => flashButtonLabel("btn-copy-result", "Kopiranje ni uspelo")
+    );
   }
 }
 

@@ -5738,3 +5738,7 @@ html.touch .hint-touch { display: inline; }
 .event-year { margin: 12px 0 4px; }
 .event-related { padding-left: 1.2em; }
 .event-related li { margin: 4px 0; }
+
+/* Poziv k deljenju rezultata (nad seznamom krogov) */
+.summary-share-hint { margin: 2px 0 8px; font: 600 13px/1.4 var(--font-ui); color: var(--text-2); text-align: center; }
+.summary-share-hint + .summary-actions { margin-bottom: 18px; }
