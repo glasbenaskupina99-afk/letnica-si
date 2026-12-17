@@ -5721,3 +5721,20 @@ html.touch .hint-touch { display: inline; }
 .support-transfer .st-row { display: flex; gap: 8px; }
 .support-transfer input { flex: 1; min-width: 0; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border, rgba(255,255,255,.15)); background: rgba(0,0,0,.25); color: var(--text); font-size: 13px; }
 .support-transfer button { flex: none; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--gold); color: #0b1120; font-weight: 700; font-size: 14px; cursor: pointer; }
+
+/* Strani dogodkov (/dogodki) */
+.event-era { margin: 28px 0; padding-left: 14px; border-left: 4px solid var(--ev-era, #c9a227); }
+.event-era h2 { margin-bottom: 8px; }
+.event-era-range { display: block; font-size: 0.8em; font-weight: 400; opacity: 0.7; }
+.event-index { margin: 0; padding-left: 1.2em; columns: 2 280px; column-gap: 28px; }
+.event-index li { break-inside: avoid; margin: 3px 0; }
+.event-era-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.event-era-nav a { padding: 4px 10px; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; font-size: 0.9em; opacity: 0.85; }
+.event-hint { opacity: 0.9; }
+.event-answer { margin-top: 14px; }
+.event-answer summary { cursor: pointer; display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--ev-era, #c9a227); color: #fff; font-weight: 600; list-style: none; }
+.event-answer summary::-webkit-details-marker { display: none; }
+.event-answer[open] summary { opacity: 0.6; }
+.event-year { margin: 12px 0 4px; }
+.event-related { padding-left: 1.2em; }
+.event-related li { margin: 4px 0; }

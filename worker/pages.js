@@ -2,7 +2,9 @@
 // ČASOLOV — strani, ki jih izriše strežnik (berljive tudi za iskalnike)
 //   /arhiv        seznam preteklih dnevnih izzivov
 //   /arhiv/N      izziv št. N (brez letnic, da ga lahko odigraš znova)
-//   /sitemap.xml  zemljevid strani z vsemi arhivskimi dnevi
+//   /dogodki      kazalo vseh dogodkov po obdobjih
+//   /dogodki/X    stran posameznega dogodka (vprašanje, namig, skrita letnica)
+//   /sitemap.xml  zemljevid strani z vsemi arhivskimi dnevi in dogodki
 // Arhiv pokaže le dneve PRED današnjim (po slovenskem času), zato nikoli ne
 // razkrije današnjega ali prihodnjih izzivov.
 // ============================================================================
@@ -10,7 +12,32 @@
 const SITE = "https://casolov.si";
 const ERAS = globalThis.SLOVENIAN_ERAS;
 
-const STATIC_PAGES = ["", "o-igri", "obdobja", "arhiv", "zasebnost", "stik"];
+const EVENTS = globalThis.SLOVENIAN_EVENTS;
+
+const STATIC_PAGES = ["", "o-igri", "obdobja", "dogodki", "arhiv", "zasebnost", "stik"];
+
+// Berljiv in stalen URL za vsak dogodek (iz naslova; ob podvojitvi doda številko)
+function slugify(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[čć]/g, "c").replace(/š/g, "s").replace(/ž/g, "z").replace(/đ/g, "d")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80)
+    .replace(/-+$/g, "");
+}
+const EVENT_SLUGS = new Map();
+const EVENT_BY_SLUG = new Map();
+for (const e of EVENTS) {
+  let slug = slugify(e.title) || e.id;
+  if (EVENT_BY_SLUG.has(slug)) slug = `${slug}-${e.id.replace(/\D/g, "")}`;
+  EVENT_SLUGS.set(e.id, slug);
+  EVENT_BY_SLUG.set(slug, e);
+}
+export function eventPath(e) {
+  return `/dogodki/${EVENT_SLUGS.get(e.id)}`;
+}
 
 function esc(text) {
   return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -37,6 +64,7 @@ function footer(current) {
     ["/", "Igra"],
     ["/o-igri", "O igri"],
     ["/obdobja", "Obdobja"],
+    ["/dogodki", "Dogodki"],
     ["/arhiv", "Arhiv"],
     ["/zasebnost", "Zasebnost"],
     ["/stik", "Stik"]
@@ -49,7 +77,7 @@ function footer(current) {
   </footer>`;
 }
 
-function layout({ title, description, path, body, current, noindex = false }) {
+function layout({ title, description, path, body, current, noindex = false, jsonLd = null }) {
   return `<!DOCTYPE html>
 <html lang="sl">
 <head>
@@ -74,6 +102,7 @@ function layout({ title, description, path, body, current, noindex = false }) {
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>` : ""}
   <script>
     try {
       var s = JSON.parse(localStorage.getItem("letnica_si_state_v2") || "{}");
@@ -227,9 +256,131 @@ export function sitemap(Core) {
   const urls = STATIC_PAGES.map((p) => `${SITE}/${p}`);
   const last = lastArchivedDay(Core);
   if (last) for (let n = 1; n <= last.number; n++) urls.push(`${SITE}/arhiv/${n}`);
+  for (const e of EVENTS) urls.push(`${SITE}${eventPath(e)}`);
   const body =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n") +
     "\n</urlset>\n";
   return new Response(body, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+}
+
+// ----------------------------------------------------------------------------
+// Dogodki: kazalo in strani posameznih dogodkov
+// Letnica je skrita pod »Pokaži letnico«, da stran ne pokvari igre.
+// Dogodki iz današnjega in jutrišnjega izziva letnice sploh ne razkrijejo.
+// ----------------------------------------------------------------------------
+function hiddenToday(Core) {
+  const today = todayKeyLjubljana();
+  const ids = new Set();
+  for (const key of [today, shiftKey(today, 1)]) for (const e of Core.getDailyEventsForDateKey(key)) ids.add(e.id);
+  return ids;
+}
+
+export function eventsIndex() {
+  const sections = ERAS.map((era) => {
+    const list = EVENTS.filter((e) => e.era === era.id)
+      .slice()
+      .sort((a, b) => a.year - b.year)
+      .map((e) => `<li><a href="${eventPath(e)}">${esc(e.title)}</a></li>`)
+      .join("\n          ");
+    const count = EVENTS.filter((e) => e.era === era.id).length;
+    return `      <section class="event-era" id="obdobje-${era.id}" style="--ev-era: ${esc(era.color)}">
+        <h2>${esc(`${era.code}. ${era.name}`)} <span class="event-era-range">${esc(era.rangeText)} · ${count} dogodkov</span></h2>
+        <ol class="event-index">
+          ${list}
+        </ol>
+      </section>`;
+  }).join("\n");
+  const body = `      <p class="doc-eyebrow">Dogodki</p>
+      <h1>${EVENTS.length} dogodkov slovenske zgodovine</h1>
+      <p class="doc-lead">Vsi dogodki, ki se pojavljajo v Časolovu, od rimske Emone do danes, razvrščeni po petih obdobjih in v časovnem zaporedju.</p>
+      <p>Na strani vsakega dogodka je opis in namig, letnica pa je skrita, da lahko najprej ugibaš. <a href="/">Preizkusi se v igri →</a></p>
+      <nav class="event-era-nav" aria-label="Obdobja">${ERAS.map((e) => `<a href="#obdobje-${e.id}">${esc(e.code)}. ${esc(e.rangeText)}</a>`).join("")}</nav>
+${sections}
+      <a class="doc-cta" href="/">Igraj današnji izziv →</a>`;
+  return html(
+    layout({
+      title: "Dogodki slovenske zgodovine",
+      description: `Kazalo ${EVENTS.length} dogodkov slovenske zgodovine od antike do danes, z opisi, namigi in letnicami.`,
+      path: "/dogodki",
+      body,
+      current: "/dogodki"
+    })
+  );
+}
+
+export function eventPage(Core, slug) {
+  const e = EVENT_BY_SLUG.get(slug);
+  if (!e) {
+    const body = `      <p class="doc-eyebrow"><a href="/dogodki" style="text-decoration:none">Dogodki</a></p>
+      <h1>Tega dogodka ni</h1>
+      <p class="doc-lead">Morda je naslov napačno zapisan.</p>
+      <a class="doc-cta" href="/dogodki">Na vse dogodke →</a>`;
+    return html(layout({ title: "Dogodka ni", description: "Tega dogodka ni.", path: `/dogodki/${slug}`, body, current: "/dogodki", noindex: true }), 404);
+  }
+  const era = ERAS.find((x) => x.id === e.era);
+  const path = eventPath(e);
+  const hidden = hiddenToday(Core).has(e.id);
+
+  const sameEra = EVENTS.filter((x) => x.era === e.era).slice().sort((a, b) => a.year - b.year);
+  const i = sameEra.indexOf(e);
+  const prev = sameEra[i - 1];
+  const next = sameEra[i + 1];
+  const related = [];
+  for (let k = 1; related.length < 6 && k < sameEra.length; k++) {
+    for (const x of [sameEra[i - k], sameEra[i + k]]) if (x && related.length < 6) related.push(x);
+  }
+
+  const answer = hidden
+    ? `<div class="event-answer event-answer-locked"><p>🔒 Ta dogodek je v današnjem ali jutrišnjem dnevnem izzivu, zato letnice tu še ne razkrijemo. <a href="/">Odigraj izziv →</a></p></div>`
+    : `<details class="event-answer">
+          <summary>Pokaži letnico</summary>
+          <p class="event-year"><span class="archive-year">${e.year}</span></p>
+          <p class="archive-expl">${esc(e.explanation)}</p>
+        </details>`;
+
+  const body = `      <p class="doc-eyebrow"><a href="/dogodki" style="text-decoration:none">Dogodki</a> · <a href="/dogodki#obdobje-${era.id}" style="text-decoration:none">${esc(era.name)}</a></p>
+      <h1>${esc(e.title)}</h1>
+      <p class="doc-lead">Kdaj se je to zgodilo? Poskusi uganiti, preden odpreš odgovor.</p>
+      <section class="archive-event" style="--ev-era: ${esc(era.color)}">
+        <div class="archive-event-head">
+          <span class="archive-era">${esc(`${era.code}. ${era.name}`)}</span>
+          <span class="archive-range">${esc(era.rangeText)}</span>
+        </div>
+        <p>${esc(e.prompt)}</p>
+        <p class="archive-meta">${esc(e.category)} · ${esc(e.region)}</p>
+        <p class="event-hint"><strong>Namig:</strong> ${esc(e.hint)}</p>
+        ${answer}
+      </section>
+      <a class="doc-cta" href="/">Preizkusi se: ugani 5 letnic v Časolovu →</a>
+      <h2>Sorodni dogodki iz tega obdobja</h2>
+      <ul class="event-related">
+        ${related.sort((a, b) => a.year - b.year).map((x) => `<li><a href="${eventPath(x)}">${esc(x.title)}</a></li>`).join("\n        ")}
+      </ul>
+      <nav class="archive-pager" aria-label="Dogodki">${prev ? `<a href="${eventPath(prev)}">← Prejšnji dogodek</a>` : "<span></span>"}${next ? `<a href="${eventPath(next)}">Naslednji dogodek →</a>` : `<a href="/dogodki">Vsi dogodki →</a>`}</nav>`;
+
+  const jsonLd = hidden
+    ? null
+    : {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `Kdaj: ${e.title}?`,
+            acceptedAnswer: { "@type": "Answer", text: `Leta ${e.year}. ${e.explanation}` }
+          }
+        ]
+      };
+
+  return html(
+    layout({
+      title: `${e.title} – kdaj se je zgodilo?`,
+      description: `${e.prompt}`.slice(0, 155),
+      path,
+      body,
+      current: "/dogodki",
+      jsonLd
+    })
+  );
 }

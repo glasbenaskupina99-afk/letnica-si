@@ -7,7 +7,7 @@
 
 import "../public/events.js";
 import "../public/core.js";
-import { archiveIndex, archiveDay, sitemap } from "./pages.js";
+import { archiveIndex, archiveDay, sitemap, eventsIndex, eventPage } from "./pages.js";
 import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
 import { pushRoute, sendReminders } from "./push.js";
 import { supportRoute, isSupporter } from "./support.js";
@@ -466,6 +466,9 @@ export default {
       const day = path.match(/^\/arhiv\/(\d{1,5})$/);
       if (day) return archiveDay(Core, Number(day[1]));
       if (path === "/sitemap.xml") return sitemap(Core);
+      if (path === "/dogodki") return eventsIndex();
+      const ev = path.match(/^\/dogodki\/([a-z0-9-]{1,100})$/);
+      if (ev) return eventPage(Core, ev[1]);
       if (path === "/statistika") {
         try {
           return await statsRoute(request, env, url, Core, HttpError);
