@@ -357,7 +357,7 @@ async function statsPage(env, url, Core) {
        FROM plays`
   ).first();
 
-  // Najtežji in najlažji dogodki (zadnjih 30 dni, vsaj 3 odgovori)
+  // Najtežji in najlažji dogodki (zadnjih 30 dni, vsaj 5 odgovorov)
   const rows = (await env.DB.prepare("SELECT answers FROM plays WHERE day >= ?").bind(from).all()).results;
   const agg = new Map();
   for (const r of rows) {
@@ -379,7 +379,7 @@ async function statsPage(env, url, Core) {
     }
   }
   const evRows = [...agg.entries()]
-    .filter(([, s]) => s.n >= 3 && s.n > s.timeouts)
+    .filter(([, s]) => s.n >= 5 && s.n > s.timeouts)
     .map(([id, s]) => ({ id, ev: EVENTS_BY_ID.get(id), n: s.n, avg: s.sum / (s.n - s.timeouts), exactPct: Math.round((s.exact / s.n) * 100) }))
     .filter((r) => r.ev);
   const hardest = [...evRows].sort((a, b) => b.avg - a.avg).slice(0, 10);
