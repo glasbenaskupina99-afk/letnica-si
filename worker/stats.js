@@ -383,6 +383,17 @@ async function statsPage(env, url, Core) {
     .map(([id, s]) => ({ id, ev: EVENTS_BY_ID.get(id), n: s.n, avg: s.sum / (s.n - s.timeouts), exactPct: Math.round((s.exact / s.n) * 100) }))
     .filter((r) => r.ev);
   const hardest = [...evRows].sort((a, b) => b.avg - a.avg).slice(0, 10);
+
+  // Najboljša povprečja igralcev s profilom (vsaj 5 dnevnih izzivov, ves čas)
+  const bestPlayers = (
+    await env.DB.prepare(
+      `SELECT p.name, COUNT(*) AS games, AVG(r.points) AS avg_points, AVG(r.reached_year) AS avg_year,
+              SUM(r.exact_count) AS exact, MAX(r.points) AS best
+         FROM results r JOIN players p ON p.id = r.player_id
+        GROUP BY r.player_id HAVING COUNT(*) >= 5
+        ORDER BY avg_points DESC LIMIT 20`
+    ).all()
+  ).results;
   const easiest = [...evRows].sort((a, b) => a.avg - b.avg).slice(0, 10);
 
   const fmt = (k) => {
@@ -512,6 +523,16 @@ async function statsPage(env, url, Core) {
 
   <h2>Najlažji dogodki (zadnjih 30 dni)</h2>
   <div class="scroll">${evTable(easiest)}</div>
+
+  <h2>Najboljša povprečja igralcev (vsaj 5 dnevnih izzivov)</h2>
+  <p class="muted">Le igralci s profilom (sobe, podporniki, prenos profila), ker so anonimne igre med dnevi nepovezljive.</p>
+  <div class="scroll">${
+    bestPlayers.length
+      ? `<table><thead><tr><th>#</th><th>Igralec</th><th class="r">Izzivov</th><th class="r">Povp. točk</th><th class="r">Povp. leto</th><th class="r">Zlatih</th><th class="r">Najboljši</th></tr></thead><tbody>${bestPlayers
+          .map((b, i) => `<tr><td>${i + 1}</td><td>${attr(b.name)}</td><td class="r">${b.games}</td><td class="r"><b>${Math.round(b.avg_points)}</b></td><td class="r">${Math.round(b.avg_year)}</td><td class="r">${b.exact}</td><td class="r">${b.best}</td></tr>`)
+          .join("")}</tbody></table>`
+      : '<p class="muted">Še ni igralca s profilom in vsaj 5 dnevnimi izzivi.</p>'
+  }</div>
 </main></body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
