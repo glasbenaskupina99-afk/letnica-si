@@ -15,7 +15,8 @@
   background: radial-gradient(90% 60% at 50% 0, rgba(245, 185, 66, 0.3), transparent 75%), #0b1222; box-shadow: var(--shadow-lg);
 }
 [data-theme="light"] .np-cover { background: radial-gradient(90% 60% at 50% 0, rgba(245, 185, 66, 0.35), transparent 75%), #d8c9a9; }
-.np-left-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.np-left-col { align-self: stretch; min-width: 0; }
+.np-stick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .np-sheet { position: relative; }
 .np-sheet.turn { animation: npTurn 0.45s var(--ease-out); transform-origin: left center; }
 @keyframes npTurn { from { opacity: 0; transform: translateY(var(--y, 0)) perspective(1400px) rotateY(-28deg); } }
@@ -124,7 +125,8 @@
 [data-theme="light"] .np-tabs .room-tab.active { color: #fff; }
 /* Na računalniku časopis ostane v pogledu, ko se seznam namigov podaljša */
 @media (min-width: 761px) {
-  .np-left-col { position: sticky; top: 80px; }
+  /* Lepi se notranji ovoj, da se ustavi na koncu svoje vrstice in ne zdrsne čez zanimivosti */
+  .np-stick { position: sticky; top: 80px; }
   .np-cover { height: clamp(360px, calc(100dvh - 240px), 620px); }
   .np-panel .np-hints img { max-height: 210px; }
 }
