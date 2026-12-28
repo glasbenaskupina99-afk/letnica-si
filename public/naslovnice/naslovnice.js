@@ -426,7 +426,7 @@
   };
   $("share").onclick = async () => {
     const s = today(), h = s.h;
-    const text = `Časolov · Naslovnica #${N.dayNumber(day)}\n${$("emo").textContent} ${won() ? s.g.length : "X"}/${MAX}${h ? ` · ${h} ${form(h, ["namig", "namiga", "namigi", "namigov"])}` : ""}\nhttps://casolov.si/naslovnice`;
+    const text = `Časopisni Časolov #${N.dayNumber(day)}\n${$("emo").textContent} ${won() ? s.g.length : "X"}/${MAX}${h ? ` · ${h} ${form(h, ["namig", "namiga", "namigi", "namigov"])}` : ""}\nhttps://casolov.si/naslovnice`;
     const label = $("share-t");
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {

@@ -156,3 +156,9 @@
   .np-hero .hero-shade { background: linear-gradient(0deg, rgba(4, 7, 16, 0.97) 45%, rgba(4, 7, 16, 0.75) 62%, transparent 82%); }
 }
 @media (prefers-reduced-motion: reduce) { .np-fan, .np-fan img { animation: none; } }
+
+/* Ime v glavi: na telefonu je »Časopisni« nad »Časolov« */
+.np-brand i { font-style: italic; font-weight: 700; }
+@media (max-width: 760px) {
+  .np-brand i { display: block; margin-bottom: 2px; font-size: 13px; letter-spacing: 0; }
+}

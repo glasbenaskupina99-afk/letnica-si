@@ -534,7 +534,7 @@ const CasolovRooms = (() => {
 
       <div class="room-tabs room-games" role="group" aria-label="Igra">
         <button type="button" class="room-tab${cover ? "" : " active"}" data-game="izziv" aria-pressed="${!cover}">Dnevni izziv</button>
-        <button type="button" class="room-tab${cover ? " active" : ""}" data-game="naslovnica" aria-pressed="${cover}">Naslovnica dneva</button>
+        <button type="button" class="room-tab${cover ? " active" : ""}" data-game="naslovnica" aria-pressed="${cover}">Časopisni Časolov</button>
       </div>
 
       <section class="panel room-day">
