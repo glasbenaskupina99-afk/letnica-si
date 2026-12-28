@@ -39,7 +39,7 @@
   const over = (id, g) => g.includes(page(id).year) || g.length >= MAX;
   const won = () => G().g.includes(cur().year);
   const done = () => over(cur().id, G().g);
-  const pts = () => N.points(won(), G().g.length, G().h);
+  const pts = () => N.points(cur().year, G().g, G().h);
   const lim = () => {
     const y = cur().year;
     return [Math.max(A, ...G().g.filter((g) => g < y).map((g) => g + 1)), Math.min(B, ...G().g.filter((g) => g > y).map((g) => g - 1))];
@@ -255,7 +255,7 @@
     $("verdict").className = "verdict " + (w ? (s.g.length === 1 ? "v-gold" : "v-hot") : "v-timeout");
     $("tag").textContent = w ? `Zadetek v ${s.g.length}. poskusu` : "Tokrat ni šlo. Pravilna letnica je";
     $("ans").textContent = c.year;
-    $("res").textContent = `${c.date} · ${pt(pts())}`;
+    $("res").textContent = `${c.date} · ${pt(pts())}${!w && pts() ? " za bližino" : ""}`;
     $("total").textContent = last ? `Končni rezultat: ${t} od ${100 * S.ids.length}${t > S.best ? ", nov rekord!" : ""}` : "";
     $("about").textContent = c.about;
     $("story").textContent = c.story;

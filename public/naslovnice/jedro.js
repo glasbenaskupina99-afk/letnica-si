@@ -31,7 +31,11 @@
     return ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length];
   };
 
-  const points = (won, guesses, hints) => (won ? Math.max(10, 120 - 20 * guesses - 10 * hints) : 0);
+  // Zadetek prinese vsaj 10 točk; brez zadetka šteje najbližji poskus (leto mimo 9 … deset let ali več 0)
+  const points = (year, guesses, hints) =>
+    guesses.includes(year)
+      ? Math.max(10, 120 - 20 * guesses.length - 10 * hints)
+      : guesses.length ? Math.max(0, 10 - Math.min(...guesses.map((g) => Math.abs(g - year)))) : 0;
   const emojis = (year, guesses) => guesses.map((g) => (g === year ? "✅" : g < year ? "⬆️" : "⬇️")).join("") + (guesses.includes(year) ? "" : "❌");
 
   // Preveri in točkuje končano igro; ob neveljavnih podatkih vrne null
@@ -42,7 +46,7 @@
     const hit = guesses.indexOf(year);
     if (hit === -1 ? guesses.length !== MAX : hit !== guesses.length - 1) return null;
     const won = hit !== -1;
-    return { won, points: points(won, guesses.length, hints), emojis: emojis(year, guesses) };
+    return { won, points: points(year, guesses, hints), emojis: emojis(year, guesses) };
   }
 
   function read() {
