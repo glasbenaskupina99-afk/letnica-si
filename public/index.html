@@ -83,10 +83,15 @@
         </div>
       </div>
 
+      <nav class="game-switch" aria-label="Izberi igro">
+        <a href="/" aria-current="page">Časolov</a>
+        <a href="/naslovnice">Časopisni</a>
+      </nav>
+
       <nav class="nav-actions">
         <button type="button" class="icon-btn" id="btn-back-menu" title="Vstopni meni" aria-label="Vstopni meni">
           <svg class="ic"><use href="#i-home" /></svg>
-          <span class="hide-sm">Meni</span>
+          <span class="hide-sm hide-md">Meni</span>
         </button>
         <button type="button" class="icon-btn streak-badge" id="btn-streak" title="Dnevni niz" aria-label="Dnevni niz — odpri statistiko">
           <svg class="ic"><use href="#i-flame" /></svg>
@@ -94,7 +99,7 @@
         </button>
         <button type="button" class="icon-btn" id="btn-open-stats" title="Statistika" aria-label="Statistika">
           <svg class="ic"><use href="#i-chart" /></svg>
-          <span class="hide-sm">Statistika</span>
+          <span class="hide-sm hide-md">Statistika</span>
         </button>
         <button type="button" class="icon-btn support-top" id="btn-top-support" data-support hidden title="Podpri Časolov · 5 € enkratno" aria-label="Podpri Časolov">
           <span aria-hidden="true">⭐</span>
@@ -798,6 +803,29 @@
           <div><strong>Niz, proste igre in sobe.</strong> Igraj vsak dan za dnevni niz, za vajo imaš eno prosto igro na dan, v sobah pa se lahko vsak dan pomeriš s prijatelji.</div>
         </li>
       </ul>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NOVOST (enkratno vabilo v Časopisni Časolov) ==================== -->
+  <div class="modal-backdrop" id="modal-news" role="dialog" aria-modal="true" aria-labelledby="news-title" aria-describedby="news-text">
+    <div class="modal-card news-card">
+      <button type="button" class="btn-close-modal" data-close="modal-news" aria-label="Zapri">
+        <svg class="ic"><use href="#i-close" /></svg>
+      </button>
+      <div class="news-art" aria-hidden="true">
+        <img src="naslovnice/uvod/edinost.webp" alt="" loading="lazy" width="420" height="560" />
+        <img src="naslovnice/uvod/slovenka.webp" alt="" loading="lazy" width="420" height="560" />
+        <img src="naslovnice/uvod/novice.webp" alt="" loading="lazy" width="420" height="560" />
+        <img src="naslovnice/uvod/brencelj.webp" alt="" loading="lazy" width="420" height="560" />
+        <img src="naslovnice/uvod/stajerc.webp" alt="" loading="lazy" width="420" height="560" />
+      </div>
+      <div class="news-body">
+        <span class="news-tag">Novo na Časolovu</span>
+        <h3 id="news-title"><i>Časopisni</i> Časo<span>lov</span></h3>
+        <p id="news-text">Katerega leta je izšel ta časopis? Vsak dan te čaka nova naslovnica starega slovenskega časopisa z zakritim datumom. Letnico ugani v petih poskusih.</p>
+        <a class="news-go" href="/naslovnice">Preizkusi novo igro</a>
+        <button type="button" class="news-stay" id="news-stay">Ostani v Časolovu</button>
+      </div>
     </div>
   </div>
 

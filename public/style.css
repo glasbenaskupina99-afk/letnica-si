@@ -5773,3 +5773,118 @@ html.touch .hint-touch { display: inline; }
 /* Poziv k deljenju rezultata (nad seznamom krogov) */
 .summary-share-hint { margin: 2px 0 8px; font: 600 13px/1.4 var(--font-ui); color: var(--text-2); text-align: center; }
 .summary-share-hint + .summary-actions { margin-bottom: 18px; }
+
+/* ==================== PREKLOP MED IGRAMA ==================== */
+.game-switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.game-switch a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.game-switch a:hover { color: var(--text); }
+.game-switch a[aria-current] { background: #f5b942; color: #1a1203; }
+/* V meniju gumb za vrnitev v meni nima pomena */
+body:has(#menu-view.visible) #btn-back-menu { display: none; }
+/* Med igro (teče čas) preklopa ni */
+body:has(#game-view.visible) .game-switch { display: none; }
+body:not(:has(#game-view.visible)) .hide-md { display: none; }
+@media (max-width: 860px) {
+  .topbar-inner { flex-wrap: wrap; row-gap: 9px; }
+  .game-switch { order: 3; flex: 1 0 100%; }
+  body:has(#game:not([hidden])) .game-switch { display: none; }
+}
+
+/* ==================== NOVOST ==================== */
+.news-card {
+  position: relative;
+  max-width: 440px;
+  padding: 0;
+  text-align: center;
+}
+.news-card .btn-close-modal {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background: rgba(6, 10, 20, 0.7);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.news-art {
+  position: relative;
+  height: 236px;
+  overflow: hidden;
+  background: radial-gradient(70% 95% at 50% 45%, #4a3518, #0b1020 85%);
+}
+.news-art img {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  width: 150px;
+  height: 200px;
+  margin-left: -75px;
+  border-radius: 4px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  transform-origin: 50% 130%;
+}
+.news-art img:nth-child(1) { transform: rotate(-24deg); }
+.news-art img:nth-child(2) { transform: rotate(24deg); }
+.news-art img:nth-child(3) { transform: rotate(-12deg); }
+.news-art img:nth-child(4) { transform: rotate(12deg); }
+.news-body { padding: 20px 24px 14px; }
+.news-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #f5b942;
+  color: #1a1203;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.news-body h3 {
+  margin: 12px 0 8px;
+  font: 900 31px/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.news-body h3 i { font-weight: 700; }
+.news-body h3 span { color: var(--gold); }
+.news-body p { color: var(--text-2); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.news-go {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fde68a 0%, #f5b942 45%, #e0901a 100%);
+  color: #1a1203;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.news-stay {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: 700 14px var(--font-ui);
+  cursor: pointer;
+}
+.news-stay:hover { color: var(--text); }

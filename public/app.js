@@ -2746,8 +2746,36 @@ document.addEventListener("DOMContentLoaded", () => {
     history.replaceState(null, "", location.pathname + location.hash);
     if (key <= formatDateKey(new Date())) startDailyGame(key);
     // zaklenjen izziv: startDailyGame pokaže obvestilo in koledar
+  } else {
+    announceNaslovnice();
   }
 });
+
+// Novost: vabilo v Časopisni Časolov se pokaže enkrat, prvih 30 dni po začetku.
+// Ne moti povezav v sobe, vrnitve s plačila in igralcev, ki igro že poznajo.
+const NEWS_KEY = "casolov_novost_casopisni";
+function announceNaslovnice() {
+  const N = window.CasolovNaslovnice;
+  const day = N.dayNumber(formatDateKey(new Date()));
+  if (day < 1 || day > 30 || location.hash || new URLSearchParams(location.search).has("podpornik")) return;
+  try {
+    if (localStorage.getItem(NEWS_KEY)) return;
+  } catch {
+    return; // brez shrambe bi se vabilo ponavljalo ob vsakem obisku
+  }
+  const { found, days } = N.read();
+  if (Object.keys(found).length || Object.keys(days).length) return;
+  document.getElementById("news-stay").addEventListener("click", () => closeModal("modal-news"));
+  setTimeout(() => {
+    if (state.view !== "menu" || document.querySelector(".modal-backdrop.visible")) return;
+    try {
+      localStorage.setItem(NEWS_KEY, "1");
+    } catch {
+      return;
+    }
+    openModal("modal-news");
+  }, 900);
+}
 
 // ============================================================================
 // PODPORNIKI: enkratno plačilo 5 € (Lemon Squeezy) odklene vse pretekle
