@@ -5,8 +5,13 @@
   // Vrstni red dnevnih naslovnic. Nove dodaj NA KONEC: pridejo na vrsto takoj, ko
   // se obstoječe iztečejo; ko zmanjka novih, se seznam začne znova.
   const ORDER = [
-    "stajerc", "brencelj", "kmetski", "slovenec-a", "soca", "ptujski", "skrat", "gospodar", "edinost",
-    "novadoba", "dom", "narod", "dolenjske", "slovenka", "murska", "novice", "naprej"
+    "stajerc", "brencelj", "kmetski", "narod89a", "naprej03b", "novice82", "dolenjske00", "ptujski21",
+    "edinost27", "novadoba", "soca88", "amer41", "list29", "poned35", "skrat", "ilustr26b",
+    "narod", "dom", "naprej10", "novice98", "dolenjske", "edinost", "slovenka99b", "ptujski",
+    "soca75", "kmetski36", "novadoba07", "amer27", "skrat84", "murska", "narod89b", "naprej",
+    "novice", "domovina21", "dolenjske14", "edinost25", "slovenka", "list30", "soca", "slovenec-a",
+    "ptujski19", "gospodar", "skrat85", "kmetski27", "narod39", "naprej03a", "novice55", "novadoba08",
+    "dolenjske17", "edinost10", "slovenka99a", "ilustr26a", "soca09", "domovina20", "poned38"
   ];
   const MAX = 5; // poskusov
   const HINTS = 3;

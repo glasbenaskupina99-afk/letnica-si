@@ -1,59 +1,64 @@
 [
  {
-  "id": "slovenec-a",
-  "paper": "Slovenec",
-  "year": 1873,
-  "date": "14. oktober 1873",
+  "id": "novice55",
+  "paper": "Novice",
+  "year": 1855,
+  "date": "5. september 1855",
   "hints": [
    {
-    "img": "naslovnice/namigi/slovenec-a-1.jpg",
-    "w": 819,
-    "h": 522,
-    "page": 4,
-    "text": "Premog prodajajo na cente. Metrske mere v Avstriji še niso obvezne.",
+    "img": "naslovnice/namigi/novice55-1.jpg",
+    "w": 1000,
+    "h": 371,
+    "page": 3,
+    "text": "Anton Martin Slomšek je še živ. Uredništvo zbira prispevke za njegove Drobtinice.",
     "box": [
-     66.11,
-     83.61,
-     30.33,
-     12.78
+     47.58,
+     82.45,
+     46.06,
+     12.21
     ]
    },
    {
-    "img": "naslovnice/namigi/slovenec-a-2.jpg",
-    "w": 837,
-    "h": 492,
+    "img": "naslovnice/namigi/novice55-2.jpg",
+    "w": 1000,
+    "h": 809,
     "page": 4,
-    "text": "»Z današnjim dnevom« začenja izhajati nov list. Njegov tekmec, Slovenski narod, izhaja že nekaj let.",
+    "text": "V Ljubljani se poslavlja kolera. Je med najhujšimi boleznimi svojega časa.",
     "box": [
-     66.11,
-     21.45,
-     31.0,
-     12.05
+     5.15,
+     61.6,
+     46.21,
+     26.88
     ]
    },
    {
-    "img": "naslovnice/namigi/slovenec-a-3.jpg",
-    "w": 834,
-    "h": 297,
+    "img": "naslovnice/namigi/novice55-3.jpg",
+    "w": 1000,
+    "h": 662,
     "page": 4,
-    "text": "Zakonca praznujeta šestdesetletnico, piše pa tudi, kdaj sta se poročila. Zdaj moraš samo še seštevati.",
+    "text": "Vojna na Krimu še traja. Angleška kraljica Viktorija je obiskala zaveznika Napoleona III.",
     "box": [
-     4.22,
-     81.26,
-     30.89,
-     7.27
+     52.42,
+     43.32,
+     45.3,
+     21.55
     ]
    }
   ],
-  "src": "naslovnice/img/slovenec-a.jpg",
-  "about": "Slovenec je nastal kot katoliški odgovor na liberalni Slovenski narod. Julija 1883 je postal dnevnik, leta 1945 pa ga je nova oblast ukinila. To je njegova prva številka, »List na ogled«.",
-  "story": "V podlistku beremo o ponarejevalcih desetakov pri Litiji. Na sled so jim prišli, ko je neka ženska s ponarejenim denarjem hotela plačati davek. Jože Veber, ki je bankovce tiskal, je dobil 15 let težke ječe.",
-  "mini": "naslovnice/mini/slovenec-a.jpg",
+  "src": "naslovnice/img/novice55.jpg",
+  "about": "Novice je urejal živinozdravnik Janez Bleiweis. Izhajale so dvakrat na teden in so bile eden redkih časopisov v slovenščini.",
+  "story": "Glavni nasvet je globoko oranje, drugi pa dvojna okna. Pisec izračuna, da družina z njimi na dan prihrani deset funtov drv.",
+  "mini": "naslovnice/mini/novice55.jpg",
   "pages": [
    {
+    "n": 3,
+    "img": "naslovnice/strani/novice55-3.webp",
+    "mini": "naslovnice/strani/novice55-3-m.webp"
+   },
+   {
     "n": 4,
-    "img": "naslovnice/strani/slovenec-a-4.webp",
-    "mini": "naslovnice/strani/slovenec-a-4-m.webp"
+    "img": "naslovnice/strani/novice55-4.webp",
+    "mini": "naslovnice/strani/novice55-4-m.webp"
    }
   ]
  },
@@ -179,6 +184,127 @@
   ]
  },
  {
+  "id": "slovenec-a",
+  "paper": "Slovenec",
+  "year": 1873,
+  "date": "14. oktober 1873",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/slovenec-a-1.jpg",
+    "w": 819,
+    "h": 522,
+    "page": 4,
+    "text": "Premog prodajajo na cente. Metrske mere v Avstriji še niso obvezne.",
+    "box": [
+     66.11,
+     83.61,
+     30.33,
+     12.78
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenec-a-2.jpg",
+    "w": 837,
+    "h": 492,
+    "page": 4,
+    "text": "»Z današnjim dnevom« začenja izhajati nov list. Njegov tekmec, Slovenski narod, izhaja že nekaj let.",
+    "box": [
+     66.11,
+     21.45,
+     31.0,
+     12.05
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenec-a-3.jpg",
+    "w": 834,
+    "h": 297,
+    "page": 4,
+    "text": "Zakonca praznujeta šestdesetletnico, piše pa tudi, kdaj sta se poročila. Zdaj moraš samo še seštevati.",
+    "box": [
+     4.22,
+     81.26,
+     30.89,
+     7.27
+    ]
+   }
+  ],
+  "src": "naslovnice/img/slovenec-a.jpg",
+  "about": "Slovenec je nastal kot katoliški odgovor na liberalni Slovenski narod. Julija 1883 je postal dnevnik, leta 1945 pa ga je nova oblast ukinila. To je njegova prva številka, »List na ogled«.",
+  "story": "V podlistku beremo o ponarejevalcih desetakov pri Litiji. Na sled so jim prišli, ko je neka ženska s ponarejenim denarjem hotela plačati davek. Jože Veber, ki je bankovce tiskal, je dobil 15 let težke ječe.",
+  "mini": "naslovnice/mini/slovenec-a.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/slovenec-a-4.webp",
+    "mini": "naslovnice/strani/slovenec-a-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "soca75",
+  "paper": "Soča",
+  "year": 1875,
+  "date": "11. november 1875",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/soca75-1.jpg",
+    "w": 735,
+    "h": 633,
+    "page": 4,
+    "text": "V Idriji prodajajo hišo s 13 sobami za 2500 goldinarjev.",
+    "box": [
+     67.58,
+     22.36,
+     30.61,
+     17.84
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca75-2.jpg",
+    "w": 745,
+    "h": 975,
+    "page": 3,
+    "text": "Bosna in Hercegovina sta še pod Turki. Kristjani so se jim uprli.",
+    "box": [
+     36.06,
+     67.53,
+     31.06,
+     27.51
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca75-3.jpg",
+    "w": 753,
+    "h": 305,
+    "page": 4,
+    "text": "Giuseppe Garibaldi je še živ. V pismu spodbuja vstajnike v Hercegovini.",
+    "box": [
+     3.48,
+     67.27,
+     31.36,
+     8.61
+    ]
+   }
+  ],
+  "src": "naslovnice/img/soca75.jpg",
+  "about": "Soča je začela izhajati leta 1871 v Gorici. Bila je glasilo slovenskega političnega društva goriškega »za brambo narodnih pravic«.",
+  "story": "Uvodnik kritizira okrajna glavarstva, ker po več mesecev odlašajo z rešitvijo pritožb na občinske volitve. Za primer vzame Šempas in Kal.",
+  "mini": "naslovnice/mini/soca75.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/soca75-3.webp",
+    "mini": "naslovnice/strani/soca75-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/soca75-4.webp",
+    "mini": "naslovnice/strani/soca75-4-m.webp"
+   }
+  ]
+ },
+ {
   "id": "edinost",
   "paper": "Edinost",
   "year": 1882,
@@ -238,6 +364,127 @@
     "n": 4,
     "img": "naslovnice/strani/edinost-4.webp",
     "mini": "naslovnice/strani/edinost-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "novice82",
+  "paper": "Novice",
+  "year": 1882,
+  "date": "10. maj 1882",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/novice82-1.jpg",
+    "w": 1000,
+    "h": 370,
+    "page": 8,
+    "text": "Žito že merijo v hektolitrih in kilogramih, plačujejo pa v goldinarjih in krajcarjih.",
+    "box": [
+     54.24,
+     79.64,
+     45.0,
+     12.0
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novice82-2.jpg",
+    "w": 1000,
+    "h": 397,
+    "page": 8,
+    "text": "V Dublinu so umorili lorda Cavendisha, novega ministra za Irsko. Britansko vlado vodi Gladstone.",
+    "box": [
+     54.24,
+     21.49,
+     45.0,
+     12.87
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novice82-3.jpg",
+    "w": 1000,
+    "h": 232,
+    "page": 8,
+    "text": "Dunajski Ringtheater je že pogorel. Župan je bil v pravdi zaradi nesreče oproščen.",
+    "box": [
+     54.24,
+     71.57,
+     45.0,
+     7.53
+    ]
+   }
+  ],
+  "src": "naslovnice/img/novice82.jpg",
+  "about": "Novice so malo pred tem ostale brez dolgoletnega urednika. Janez Bleiweis, ki so ga klicali »oče naroda«, je umrl novembra 1881.",
+  "story": "Naslovnica se sprašuje, ali naj kmetijo podeduje samo en otrok. Obljublja tudi nasvete, kako pregnati poljske miši in polže.",
+  "mini": "naslovnice/mini/novice82.jpg",
+  "pages": [
+   {
+    "n": 8,
+    "img": "naslovnice/strani/novice82-8.webp",
+    "mini": "naslovnice/strani/novice82-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "skrat84",
+  "paper": "Škrat",
+  "year": 1884,
+  "date": "25. avgust 1884",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/skrat84-1.jpg",
+    "w": 1000,
+    "h": 77,
+    "page": 4,
+    "text": "Naročnina je v goldinarjih in krajcarjih. Kron še ni.",
+    "box": [
+     3.33,
+     90.99,
+     95.76,
+     5.48
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/skrat84-2.jpg",
+    "w": 1000,
+    "h": 588,
+    "page": 3,
+    "text": "Gospod Detter po Slovenskem prodaja šivalne stroje. Škrat mu očita žaljive besede o strankah.",
+    "box": [
+     3.33,
+     76.88,
+     45.91,
+     19.89
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/skrat84-3.jpg",
+    "w": 1000,
+    "h": 542,
+    "page": 4,
+    "text": "Lord Beaconsfield, bolj znan kot Disraeli, je že mrtev. Gladstone je še v politiki.",
+    "box": [
+     3.33,
+     35.88,
+     46.06,
+     18.44
+    ]
+   }
+  ],
+  "src": "naslovnice/img/skrat84.jpg",
+  "about": "Škrat je izhajal v Narodni tiskarni v Ljubljani. Na zadnji strani te številke se opravičuje, ker mu je državno pravdništvo zaplenilo kar dve prejšnji.",
+  "story": "Ena od zgodb je »Rokovica«. Lepa in bogata gospica dobi dišeče pisemce, v katerem jo neznani oboževalec prosi za »rendez-vous«.",
+  "mini": "naslovnice/mini/skrat84.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/skrat84-3.webp",
+    "mini": "naslovnice/strani/skrat84-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/skrat84-4.webp",
+    "mini": "naslovnice/strani/skrat84-4-m.webp"
    }
   ]
  },
@@ -305,6 +552,74 @@
   ]
  },
  {
+  "id": "skrat85",
+  "paper": "Škrat",
+  "year": 1885,
+  "date": "1. september 1885",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/skrat85-1.jpg",
+    "w": 567,
+    "h": 1721,
+    "page": 4,
+    "text": "Dame nosijo obleke z močno poudarjenim zadnjim delom. Ta kroj je ravno na višku.",
+    "box": [
+     71.52,
+     40.55,
+     23.64,
+     52.84
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/skrat85-2.jpg",
+    "w": 738,
+    "h": 662,
+    "page": 3,
+    "text": "Rusija še nima državnega zbora. Avstrijsko vlado vodi grof Taaffe.",
+    "box": [
+     4.09,
+     35.53,
+     30.76,
+     20.33
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/skrat85-3.jpg",
+    "w": 713,
+    "h": 1040,
+    "page": 2,
+    "text": "Dolenjska železnica je še vedno samo pogovor med politiki. Vlaka v Novo mesto še ni.",
+    "box": [
+     65.45,
+     64.57,
+     29.7,
+     31.95
+    ]
+   }
+  ],
+  "src": "naslovnice/img/skrat85.jpg",
+  "about": "V zadnjem letu izhajanja je Škrat dobil razkošnejše risbe čez vso stran. Izdajal in urejal ga je Srečko Magolič, ki je bil tudi slikar.",
+  "story": "V zgodbi »Usodepolna zmota« Janko Abič napiše dve pismi, ljubezensko in poslovno. Zamenja naslova in nevesto izgubi.",
+  "mini": "naslovnice/mini/skrat85.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/skrat85-2.webp",
+    "mini": "naslovnice/strani/skrat85-2-m.webp"
+   },
+   {
+    "n": 3,
+    "img": "naslovnice/strani/skrat85-3.webp",
+    "mini": "naslovnice/strani/skrat85-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/skrat85-4.webp",
+    "mini": "naslovnice/strani/skrat85-4-m.webp"
+   }
+  ]
+ },
+ {
   "id": "novice",
   "paper": "Novice",
   "year": 1888,
@@ -359,6 +674,190 @@
     "n": 8,
     "img": "naslovnice/strani/novice-8.webp",
     "mini": "naslovnice/strani/novice-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "soca88",
+  "paper": "Soča",
+  "year": 1888,
+  "date": "26. oktober 1888",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/soca88-1.jpg",
+    "w": 749,
+    "h": 367,
+    "page": 3,
+    "text": "V Ajdovščino želijo speljati parno železnico. Za zdaj je to samo načrt.",
+    "box": [
+     33.64,
+     45.57,
+     31.21,
+     9.96
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca88-2.jpg",
+    "w": 756,
+    "h": 760,
+    "page": 3,
+    "text": "Nemški cesar Viljem se je vrnil z obiskov na Dunaju in v Rimu. Na prestolu je šele nekaj mesecev.",
+    "box": [
+     2.42,
+     19.33,
+     31.52,
+     20.61
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca88-3.jpg",
+    "w": 756,
+    "h": 342,
+    "page": 3,
+    "text": "V Gorici pripravljajo slavje: cesar Franc Jožef vlada že štirideset let.",
+    "box": [
+     2.42,
+     79.1,
+     31.52,
+     9.27
+    ]
+   }
+  ],
+  "src": "naslovnice/img/soca88.jpg",
+  "about": "Soča je bila v tem času tednik in je izhajala ob petkih. Tiskala jo je Hilarijanska tiskarna v Gorici.",
+  "story": "Uvodnik razpravlja, čigavo mesto je Gorica: po legi in zgodovini naj bi bila »glavno mesto slovenskega dela goriške dežele«.",
+  "mini": "naslovnice/mini/soca88.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/soca88-3.webp",
+    "mini": "naslovnice/strani/soca88-3-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "narod89a",
+  "paper": "Slovenski narod",
+  "year": 1889,
+  "date": "17. maj 1889",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/narod89a-1.jpg",
+    "w": 665,
+    "h": 284,
+    "page": 4,
+    "text": "Ljubljanski zvon že izhaja. Naročnina je v goldinarjih.",
+    "box": [
+     6.97,
+     34.84,
+     27.73,
+     8.94
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod89a-2.jpg",
+    "w": 684,
+    "h": 174,
+    "page": 3,
+    "text": "Iz Varšave v Pariz potuje kolesar. Do svetovne razstave naj bi prišel v šestnajstih dneh.",
+    "box": [
+     63.79,
+     28.55,
+     28.48,
+     5.48
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod89a-3.jpg",
+    "w": 680,
+    "h": 98,
+    "page": 3,
+    "text": "Eifflov stolp so pravkar odprli za obiskovalce.",
+    "box": [
+     35.3,
+     85.2,
+     28.33,
+     3.08
+    ]
+   }
+  ],
+  "src": "naslovnice/img/narod89a.jpg",
+  "about": "Slovenski narod je bil tedaj glavni slovenski liberalni dnevnik. Za list je odgovarjal Dragotin Hribar, ki je pozneje postal tovarnar.",
+  "story": "Naslovnica povzema govor rabina Blocha v dunajskem državnem zboru. Omenjen je tudi dunajski tramvaj.",
+  "mini": "naslovnice/mini/narod89a.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/narod89a-3.webp",
+    "mini": "naslovnice/strani/narod89a-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/narod89a-4.webp",
+    "mini": "naslovnice/strani/narod89a-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "narod89b",
+  "paper": "Slovenski narod",
+  "year": 1889,
+  "date": "19. avgust 1889",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/narod89b-1.jpg",
+    "w": 1000,
+    "h": 670,
+    "page": 4,
+    "text": "Radenska slatina se že prodaja v steklenicah.",
+    "box": [
+     6.97,
+     71.91,
+     41.82,
+     21.12
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod89b-2.jpg",
+    "w": 683,
+    "h": 448,
+    "page": 2,
+    "text": "Dopisnik iz Pariza opisuje srbski paviljon na svetovni razstavi.",
+    "box": [
+     64.22,
+     21.89,
+     28.44,
+     14.04
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod89b-3.jpg",
+    "w": 683,
+    "h": 168,
+    "page": 2,
+    "text": "Francosko sodišče je obsodilo generala Boulangerja. Mnogi so se bali, da bo prevzel oblast.",
+    "box": [
+     64.22,
+     8.94,
+     28.44,
+     5.26
+    ]
+   }
+  ],
+  "src": "naslovnice/img/narod89b.jpg",
+  "about": "Slovenski narod je izhajal vsak večer razen ob nedeljah in praznikih. Naročnik v Ljubljani je zanj plačal 13 goldinarjev na leto.",
+  "story": "V Velikih Laščah so slavili pisatelja Frana Levstika. Časopis objavlja prispele brzojavke, eno v verzih je poslal Josip Stritar.",
+  "mini": "naslovnice/mini/narod89b.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/narod89b-2.webp",
+    "mini": "naslovnice/strani/narod89b-2-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/narod89b-4.webp",
+    "mini": "naslovnice/strani/narod89b-4-m.webp"
    }
   ]
  },
@@ -426,6 +925,263 @@
   ]
  },
  {
+  "id": "novice98",
+  "paper": "Novice",
+  "year": 1898,
+  "date": "11. avgust 1898",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/novice98-1.jpg",
+    "w": 1000,
+    "h": 842,
+    "page": 10,
+    "text": "Pomado za lase plačaš v krajcarjih. Krone so že uvedene, stari denar pa je še v rabi.",
+    "box": [
+     5.61,
+     65.75,
+     43.48,
+     27.15
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novice98-2.jpg",
+    "w": 1000,
+    "h": 566,
+    "page": 9,
+    "text": "Izšle so jubilejne knjižice o cesarju Francu Jožefu. Letos praznuje pol stoletja na prestolu.",
+    "box": [
+     3.33,
+     36.48,
+     45.45,
+     18.35
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novice98-3.jpg",
+    "w": 1000,
+    "h": 943,
+    "page": 9,
+    "text": "Nemški nacionalisti žalujejo za Bismarckom. Umrl je pred nekaj dnevi.",
+    "box": [
+     49.09,
+     11.66,
+     45.45,
+     30.55
+    ]
+   }
+  ],
+  "src": "naslovnice/img/novice98.jpg",
+  "about": "Novice so imele za sabo že več kot petdeset letnikov. Izhajale so še do leta 1902.",
+  "story": "Uvodnik »Madjari in Nemci« piše, da so Madžari Nemce v avstrijskem sporu pustili na cedilu. V parlamentu so tedaj nemški poslanci z obstrukcijo ustavljali delo.",
+  "mini": "naslovnice/mini/novice98.jpg",
+  "pages": [
+   {
+    "n": 9,
+    "img": "naslovnice/strani/novice98-9.webp",
+    "mini": "naslovnice/strani/novice98-9-m.webp"
+   },
+   {
+    "n": 10,
+    "img": "naslovnice/strani/novice98-10.webp",
+    "mini": "naslovnice/strani/novice98-10-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "slovenka99a",
+  "paper": "Slovenka",
+  "year": 1899,
+  "date": "november 1899, 22. zvezek",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/slovenka99a-1.jpg",
+    "w": 1000,
+    "h": 227,
+    "page": 25,
+    "text": "Shakespearov Hamlet je izšel v prevodu mladega Ivana Cankarja.",
+    "box": [
+     10.61,
+     78.16,
+     86.21,
+     11.71
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenka99a-2.jpg",
+    "w": 1000,
+    "h": 311,
+    "page": 26,
+    "text": "Pisatelj Josip Stritar je še živ. V Ljubljani so uprizorili njegovo igro.",
+    "box": [
+     4.09,
+     14.99,
+     86.52,
+     16.08
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenka99a-3.jpg",
+    "w": 1000,
+    "h": 151,
+    "page": 26,
+    "text": "Pisateljica Zofka Kveder se je vpisala na univerzo v Bernu. Stara je komaj enaindvajset let.",
+    "box": [
+     4.09,
+     82.92,
+     87.12,
+     7.86
+    ]
+   }
+  ],
+  "src": "naslovnice/img/slovenka99a.jpg",
+  "about": "Slovenka je najprej izhajala kot priloga Edinosti v Trstu, potem pa samostojno. Prva urednica Marica Nadlišek se je poslovila konec tega leta.",
+  "story": "Naslovnica je brez člankov, samo okvir iz cvetov in vitic. V tej obliki je bila Slovenka bolj knjižica kot časopis.",
+  "mini": "naslovnice/mini/slovenka99a.jpg",
+  "pages": [
+   {
+    "n": 25,
+    "img": "naslovnice/strani/slovenka99a-25.webp",
+    "mini": "naslovnice/strani/slovenka99a-25-m.webp"
+   },
+   {
+    "n": 26,
+    "img": "naslovnice/strani/slovenka99a-26.webp",
+    "mini": "naslovnice/strani/slovenka99a-26-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "slovenka99b",
+  "paper": "Slovenka",
+  "year": 1899,
+  "date": "november 1899, 23. zvezek",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/slovenka99b-1.jpg",
+    "w": 1000,
+    "h": 238,
+    "page": 27,
+    "text": "Bolniške sobe ponoči razsvetljujejo s svečo. Petrolejka se za to ne obnese.",
+    "box": [
+     10.61,
+     27.59,
+     84.7,
+     12.19
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenka99b-2.jpg",
+    "w": 1000,
+    "h": 160,
+    "page": 26,
+    "text": "Univerza v Strasbourgu je pravkar odprla vrata ženskam. Strasbourg je takrat v Nemčiji.",
+    "box": [
+     3.79,
+     66.2,
+     85.0,
+     8.23
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/slovenka99b-3.jpg",
+    "w": 1000,
+    "h": 388,
+    "page": 25,
+    "text": "Izšel je prvi zvezek pesmi Etbina Kristana. Cena je še v goldinarjih in novčičih.",
+    "box": [
+     7.88,
+     62.09,
+     87.42,
+     19.98
+    ]
+   }
+  ],
+  "src": "naslovnice/img/slovenka99b.jpg",
+  "about": "V Slovenki so pisale Zofka Kveder, Vida Jeraj in Kristina Šuler. Uredništvo je v tej številki naročnice milo prosilo, naj poravnajo dolg.",
+  "story": "Pod okrašeno naslovnico se skriva članek »Ali škoduje emancipacija bistvu ženstva?«. Avtorica Danica opisuje življenje študentk v Cambridgeu.",
+  "mini": "naslovnice/mini/slovenka99b.jpg",
+  "pages": [
+   {
+    "n": 25,
+    "img": "naslovnice/strani/slovenka99b-25.webp",
+    "mini": "naslovnice/strani/slovenka99b-25-m.webp"
+   },
+   {
+    "n": 26,
+    "img": "naslovnice/strani/slovenka99b-26.webp",
+    "mini": "naslovnice/strani/slovenka99b-26-m.webp"
+   },
+   {
+    "n": 27,
+    "img": "naslovnice/strani/slovenka99b-27.webp",
+    "mini": "naslovnice/strani/slovenka99b-27-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "dolenjske00",
+  "paper": "Dolenjske novice",
+  "year": 1900,
+  "date": "15. april 1900",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/dolenjske00-1.jpg",
+    "w": 1000,
+    "h": 1071,
+    "page": 9,
+    "text": "Šivalni stroj na nožni pogon je velika želja. Trgovec v Metliki jih prodaja kot zastopnik ljubljanske zaloge.",
+    "box": [
+     48.79,
+     4.56,
+     44.24,
+     33.16
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske00-2.jpg",
+    "w": 1000,
+    "h": 265,
+    "page": 9,
+    "text": "Do Trebnjega vlak že vozi. Do premogovnika v Št. Janžu proge še ni, zato iščejo voznike za premog.",
+    "box": [
+     48.03,
+     51.49,
+     45.0,
+     8.37
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske00-3.jpg",
+    "w": 1000,
+    "h": 431,
+    "page": 8,
+    "text": "Proračun za gradnjo je še v goldinarjih, čeprav na isti strani darove že štejejo v kronah.",
+    "box": [
+     49.55,
+     18.62,
+     45.61,
+     13.99
+    ]
+   }
+  ],
+  "src": "naslovnice/img/dolenjske00.jpg",
+  "about": "Dolenjske novice so izhajale dvakrat na mesec v Novem mestu. Tiskal in izdajal jih je Krajec, čigar tiskarna je znana tudi po knjigah.",
+  "story": "Glavna tema so prašiči. Pisec toži, da je prašičja kuga prizadela dolenjsko trgovino in da je dobrih plemenskih živali premalo.",
+  "mini": "naslovnice/mini/dolenjske00.jpg",
+  "pages": [
+   {
+    "n": 8,
+    "img": "naslovnice/strani/dolenjske00-8.webp",
+    "mini": "naslovnice/strani/dolenjske00-8-m.webp"
+   },
+   {
+    "n": 9,
+    "img": "naslovnice/strani/dolenjske00-9.webp",
+    "mini": "naslovnice/strani/dolenjske00-9-m.webp"
+   }
+  ]
+ },
+ {
   "id": "naprej",
   "paper": "Naprej!",
   "year": 1903,
@@ -485,6 +1241,132 @@
     "n": 7,
     "img": "naslovnice/strani/naprej-7.webp",
     "mini": "naslovnice/strani/naprej-7-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "naprej03a",
+  "paper": "Naprej!",
+  "year": 1903,
+  "date": "18. avgust 1903",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/naprej03a-1.jpg",
+    "w": 917,
+    "h": 931,
+    "page": 7,
+    "text": "Iz Idrije v Logatec vozi poštni voz. Na strehi so prepeljali celo ranjenega voznika.",
+    "box": [
+     50.45,
+     38.7,
+     38.18,
+     27.22
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej03a-2.jpg",
+    "w": 924,
+    "h": 756,
+    "page": 8,
+    "text": "Pri tovarnarju elektrike iščejo delo celo enajstletni fantje. Dogaja se v Idriji.",
+    "box": [
+     51.82,
+     24.23,
+     38.48,
+     22.1
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej03a-3.jpg",
+    "w": 927,
+    "h": 855,
+    "page": 8,
+    "text": "Zvonovi so pravkar zvonili za umrlim papežem. To je bil Leon XIII.",
+    "box": [
+     11.52,
+     57.7,
+     38.64,
+     24.97
+    ]
+   }
+  ],
+  "src": "naslovnice/img/naprej03a.jpg",
+  "about": "Naprej! je bil list idrijskih socialnih demokratov. Izhajal je dvakrat na mesec, ustanovili pa so ga istega leta.",
+  "story": "Uvodnik »Slab sistem – drago plačan« je napisal angleški socialist Robert Blatchford. Dokazuje, da delavca najbolj drago stane prav slaba ureditev družbe.",
+  "mini": "naslovnice/mini/naprej03a.jpg",
+  "pages": [
+   {
+    "n": 7,
+    "img": "naslovnice/strani/naprej03a-7.webp",
+    "mini": "naslovnice/strani/naprej03a-7-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/naprej03a-8.webp",
+    "mini": "naslovnice/strani/naprej03a-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "naprej03b",
+  "paper": "Naprej!",
+  "year": 1903,
+  "date": "4. oktober 1903",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/naprej03b-1.jpg",
+    "w": 938,
+    "h": 906,
+    "page": 6,
+    "text": "Idrijski rudnik je cesarski. Rudarji zahtevajo vsaj brezplačno svetilo.",
+    "box": [
+     51.06,
+     66.35,
+     39.09,
+     25.77
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej03b-2.jpg",
+    "w": 930,
+    "h": 356,
+    "page": 8,
+    "text": "Katoliški dom v Ljubljani gre na dražbo. Vrednost je že v kronah.",
+    "box": [
+     9.55,
+     56.22,
+     38.79,
+     10.15
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej03b-3.jpg",
+    "w": 930,
+    "h": 210,
+    "page": 8,
+    "text": "Idrija že ima realko. To je prva slovenska srednja šola te vrste, stara komaj nekaj let.",
+    "box": [
+     9.55,
+     9.94,
+     38.79,
+     6.01
+    ]
+   }
+  ],
+  "src": "naslovnice/img/naprej03b.jpg",
+  "about": "Za Naprej! je odgovarjal Anton Kristan, pozneje znan organizator zadrug. List je bil idrijski, tiskali pa so ga v Postojni.",
+  "story": "Uvodnik začne mračno: »Žalostno sliko nam proža dvajseto stoletje.« Nemec zatira Poljaka, Anglež Bura, rešitev pa je pobratimstvo narodov.",
+  "mini": "naslovnice/mini/naprej03b.jpg",
+  "pages": [
+   {
+    "n": 6,
+    "img": "naslovnice/strani/naprej03b-6.webp",
+    "mini": "naslovnice/strani/naprej03b-6-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/naprej03b-8.webp",
+    "mini": "naslovnice/strani/naprej03b-8-m.webp"
    }
   ]
  },
@@ -741,6 +1623,326 @@
   ]
  },
  {
+  "id": "novadoba07",
+  "paper": "Nova doba",
+  "year": 1907,
+  "date": "2. marec 1907",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/novadoba07-1.jpg",
+    "w": 734,
+    "h": 382,
+    "page": 6,
+    "text": "Telefona do Trbiža in Celovca še ni. O omrežju na Gorenjskem se šele pogovarjajo.",
+    "box": [
+     4.09,
+     22.09,
+     30.61,
+     10.74
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novadoba07-2.jpg",
+    "w": 734,
+    "h": 287,
+    "page": 6,
+    "text": "Bohinjska proga že vozi. Zdaj raziskujejo, ali bi vlake lahko poganjala Soča.",
+    "box": [
+     4.09,
+     46.54,
+     30.61,
+     8.08
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novadoba07-3.jpg",
+    "w": 742,
+    "h": 484,
+    "page": 4,
+    "text": "List piše o Cankarjevem Martinu Kačurju. Povest je izšla pred kratkim.",
+    "box": [
+     65.3,
+     19.43,
+     30.91,
+     13.6
+    ]
+   }
+  ],
+  "src": "naslovnice/img/novadoba07.jpg",
+  "about": "Nova doba je bila glasilo Slovenske gospodarske stranke. To je šele njena peta številka.",
+  "story": "Uvodnik utemeljuje, zakaj Slovenci potrebujejo novo stranko in ne le prenovljenih liberalcev. Dva meseca pozneje so moški prvič volili po splošni in enaki volilni pravici.",
+  "mini": "naslovnice/mini/novadoba07.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/novadoba07-4.webp",
+    "mini": "naslovnice/strani/novadoba07-4-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/novadoba07-6.webp",
+    "mini": "naslovnice/strani/novadoba07-6-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "novadoba08",
+  "paper": "Nova doba",
+  "year": 1908,
+  "date": "2. maj 1908",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/novadoba08-1.jpg",
+    "w": 698,
+    "h": 589,
+    "page": 6,
+    "text": "Pleskarja imata telefon in delavnico z električnim pogonom.",
+    "box": [
+     66.97,
+     8.8,
+     29.09,
+     16.57
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novadoba08-2.jpg",
+    "w": 716,
+    "h": 1226,
+    "page": 4,
+    "text": "Ljubljanski župan je Ivan Hribar. Nemške liste jezi, da je v mestu gostil Bavarce.",
+    "box": [
+     35.76,
+     24.86,
+     29.85,
+     34.47
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/novadoba08-3.jpg",
+    "w": 724,
+    "h": 320,
+    "page": 4,
+    "text": "Razglednice slavijo 150-letnico Vodnikovega in 100-letnico Bleiweisovega rojstva. Zdaj moraš samo še seštevati.",
+    "box": [
+     5.45,
+     6.96,
+     30.15,
+     9.0
+    ]
+   }
+  ],
+  "src": "naslovnice/img/novadoba08.jpg",
+  "about": "Nova doba je v drugem letu izhajala le še ob sobotah, naročnina pa se je znižala z osmih na šest kron.",
+  "story": "Uvodnik »Sprava« opisuje dogovor strank v kranjskem deželnem zboru. Sprli so se bili zaradi volilne reforme, zdaj pa jo bo pripravil stalni odbor.",
+  "mini": "naslovnice/mini/novadoba08.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/novadoba08-4.webp",
+    "mini": "naslovnice/strani/novadoba08-4-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/novadoba08-6.webp",
+    "mini": "naslovnice/strani/novadoba08-6-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "soca09",
+  "paper": "Soča",
+  "year": 1909,
+  "date": "11. september 1909",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/soca09-1.jpg",
+    "w": 571,
+    "h": 819,
+    "page": 4,
+    "text": "Prodajalec šivalnih strojev ponuja godbeni avtomat na kovance. Cene so v kronah in vinarjih.",
+    "box": [
+     28.64,
+     21.82,
+     23.79,
+     22.01
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca09-2.jpg",
+    "w": 560,
+    "h": 226,
+    "page": 3,
+    "text": "Cook in Peary se prepirata, kdo je prvi dosegel severni tečaj.",
+    "box": [
+     47.73,
+     37.11,
+     23.33,
+     6.05
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/soca09-3.jpg",
+    "w": 557,
+    "h": 138,
+    "page": 2,
+    "text": "Rojak Rusjan je na letalski tekmi v Brescii. Njegov prvi polet nad domačo Gorico ga šele čaka.",
+    "box": [
+     76.82,
+     76.07,
+     23.18,
+     3.72
+    ]
+   }
+  ],
+  "src": "naslovnice/img/soca09.jpg",
+  "about": "Soča je tedaj izhajala trikrat na teden. Tiskal jo je Andrej Gabršček, najpomembnejši goriški založnik svojega časa.",
+  "story": "Uredništvo je preštelo uradnike v goriški deželni upravi. Tabela kaže, da imajo Slovenci precej manj mest in nižje plače od Italijanov, čeprav jih je v deželi več.",
+  "mini": "naslovnice/mini/soca09.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/soca09-2.webp",
+    "mini": "naslovnice/strani/soca09-2-m.webp"
+   },
+   {
+    "n": 3,
+    "img": "naslovnice/strani/soca09-3.webp",
+    "mini": "naslovnice/strani/soca09-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/soca09-4.webp",
+    "mini": "naslovnice/strani/soca09-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "edinost10",
+  "paper": "Edinost",
+  "year": 1910,
+  "date": "17. januar 1910",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/edinost10-1.jpg",
+    "w": 1000,
+    "h": 452,
+    "page": 4,
+    "text": "Prevozno podjetje v Trstu preproge čisti s sesalnikom. Zanj uporabi kar angleško besedo.",
+    "box": [
+     52.12,
+     82.3,
+     46.21,
+     14.06
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost10-2.jpg",
+    "w": 560,
+    "h": 454,
+    "page": 3,
+    "text": "Nikola Tesla v Ameriki obljublja brezžično električno luč.",
+    "box": [
+     2.42,
+     85.36,
+     23.33,
+     12.73
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost10-3.jpg",
+    "w": 575,
+    "h": 145,
+    "page": 3,
+    "text": "V Rimu bodo praznovali sto let od rojstva papeža Leona XIII. Ta je umrl pred nekaj leti.",
+    "box": [
+     25.45,
+     51.13,
+     23.94,
+     4.07
+    ]
+   }
+  ],
+  "src": "naslovnice/img/edinost10.jpg",
+  "about": "Edinost je bila tedaj dnevnik in je izhajala tudi ob nedeljah. Uredništvo je imela v tržaškem Narodnem domu, ki so ga fašisti požgali leta 1920.",
+  "story": "Politično društvo Edinost je dan prej zborovalo v gledališki dvorani Narodnega doma. Govorniki so se pritoževali, da oblast ne varuje pravic Slovencev v Trstu.",
+  "mini": "naslovnice/mini/edinost10.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/edinost10-3.webp",
+    "mini": "naslovnice/strani/edinost10-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/edinost10-4.webp",
+    "mini": "naslovnice/strani/edinost10-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "naprej10",
+  "paper": "Naprej!",
+  "year": 1910,
+  "date": "18. oktober 1910",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/naprej10-1.jpg",
+    "w": 1000,
+    "h": 1031,
+    "page": 9,
+    "text": "Avstrijski poslanci dobijo 20 kron na dan. Smo še v habsburški monarhiji.",
+    "box": [
+     4.55,
+     22.14,
+     44.7,
+     33.0
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej10-2.jpg",
+    "w": 1000,
+    "h": 412,
+    "page": 12,
+    "text": "Parnik iz Trsta v Ameriko ima električno razsvetljavo in celo brezžični brzojav.",
+    "box": [
+     6.06,
+     66.21,
+     90.0,
+     26.59
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/naprej10-3.jpg",
+    "w": 1000,
+    "h": 623,
+    "page": 9,
+    "text": "Na Portugalskem so čez noč odstavili kralja in razglasili republiko.",
+    "box": [
+     50.45,
+     60.03,
+     44.24,
+     19.76
+    ]
+   }
+  ],
+  "src": "naslovnice/img/naprej10.jpg",
+  "about": "Naprej! se je iz Idrije preselil v Ljubljano. Geslo v glavi se glasi »Vse za napredek slovenskega ljudstva!«",
+  "story": "Glavna tema je draginja. List krivi visoke carine in zaprte meje, zanje pa vse meščanske stranke.",
+  "mini": "naslovnice/mini/naprej10.jpg",
+  "pages": [
+   {
+    "n": 9,
+    "img": "naslovnice/strani/naprej10-9.webp",
+    "mini": "naslovnice/strani/naprej10-9-m.webp"
+   },
+   {
+    "n": 12,
+    "img": "naslovnice/strani/naprej10-12.webp",
+    "mini": "naslovnice/strani/naprej10-12-m.webp"
+   }
+  ]
+ },
+ {
   "id": "gospodar",
   "paper": "Slovenski gospodar",
   "year": 1913,
@@ -809,6 +2011,132 @@
   ]
  },
  {
+  "id": "dolenjske14",
+  "paper": "Dolenjske novice",
+  "year": 1914,
+  "date": "8. maj 1914",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/dolenjske14-1.jpg",
+    "w": 552,
+    "h": 1171,
+    "page": 4,
+    "text": "Novomeški trgovec je pocenil klobuke. Cene so v kronah.",
+    "box": [
+     75.3,
+     26.13,
+     23.03,
+     35.35
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske14-2.jpg",
+    "w": 546,
+    "h": 1248,
+    "page": 4,
+    "text": "Rubrika »Ameriški novičar« poroča o Slovencih v tovarnah in rudnikih. Izseljevanje je še v polnem teku.",
+    "box": [
+     28.03,
+     54.13,
+     22.73,
+     37.66
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske14-3.jpg",
+    "w": 553,
+    "h": 680,
+    "page": 3,
+    "text": "Belokranjsko železnico bodo odprli ta mesec. Mir ne bo več trajal dolgo.",
+    "box": [
+     26.06,
+     15.64,
+     23.03,
+     20.45
+    ]
+   }
+  ],
+  "src": "naslovnice/img/dolenjske14.jpg",
+  "about": "Dolenjske novice so izhajale od leta 1885 do 1919. Bralce so imele tudi med izseljenci, zato je v glavi zapisana posebna naročnina za Ameriko.",
+  "story": "Članek o Nemčiji in Franciji svari pred upadanjem rojstev in ga pripisuje brezverstvu. Slabe tri mesece pozneje sta bili državi v vojni.",
+  "mini": "naslovnice/mini/dolenjske14.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/dolenjske14-3.webp",
+    "mini": "naslovnice/strani/dolenjske14-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/dolenjske14-4.webp",
+    "mini": "naslovnice/strani/dolenjske14-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "dolenjske17",
+  "paper": "Dolenjske novice",
+  "year": 1917,
+  "date": "6. september 1917",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/dolenjske17-1.jpg",
+    "w": 564,
+    "h": 706,
+    "page": 6,
+    "text": "Petrolej za razsvetljavo delijo po nakazilih. Blaga močno primanjkuje.",
+    "box": [
+     2.58,
+     2.86,
+     23.48,
+     21.35
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske17-2.jpg",
+    "w": 614,
+    "h": 600,
+    "page": 3,
+    "text": "Na zahodnem bojišču se bojujejo pri Verdunu, na strani pa je polno novic o padlih.",
+    "box": [
+     0.3,
+     7.13,
+     25.61,
+     18.11
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske17-3.jpg",
+    "w": 614,
+    "h": 156,
+    "page": 3,
+    "text": "Nemci so pravkar vzeli Rigo. V Rusiji vlada zmešnjava, carja ni več.",
+    "box": [
+     0.3,
+     2.85,
+     25.61,
+     4.72
+    ]
+   }
+  ],
+  "src": "naslovnice/img/dolenjske17.jpg",
+  "about": "Med vojno so Dolenjske novice poleg domačih novic objavljale tudi vesti o padlih in odlikovanih vojakih. Izhajale so ob četrtkih.",
+  "story": "Na naslovnici je predstavljena nova avstrijska vlada, ki jo je sestavil Ernst Seidler. Tik ob njej je nasvet, kako bolje čebelariti: v izrednih razmerah naj gospodar izkoristi prav vse.",
+  "mini": "naslovnice/mini/dolenjske17.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/dolenjske17-3.webp",
+    "mini": "naslovnice/strani/dolenjske17-3-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/dolenjske17-6.webp",
+    "mini": "naslovnice/strani/dolenjske17-6-m.webp"
+   }
+  ]
+ },
+ {
   "id": "ptujski",
   "paper": "Ptujski list",
   "year": 1919,
@@ -868,6 +2196,69 @@
     "n": 6,
     "img": "naslovnice/strani/ptujski-6.webp",
     "mini": "naslovnice/strani/ptujski-6-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "ptujski19",
+  "paper": "Ptujski list",
+  "year": 1919,
+  "date": "6. april 1919",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/ptujski19-1.jpg",
+    "w": 749,
+    "h": 305,
+    "page": 3,
+    "text": "Na Koroškem se še bojujejo z nemškimi enotami. Meja ni določena.",
+    "box": [
+     34.09,
+     15.19,
+     31.21,
+     8.45
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ptujski19-2.jpg",
+    "w": 756,
+    "h": 328,
+    "page": 4,
+    "text": "Ameriški predsednik Wilson je v Parizu. Svet čaka na mirovno pogodbo.",
+    "box": [
+     2.88,
+     3.12,
+     31.52,
+     9.07
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ptujski19-3.jpg",
+    "w": 756,
+    "h": 774,
+    "page": 4,
+    "text": "Bivši cesar Karel mora zapustiti Avstrijo, če se ne odpove prestolu.",
+    "box": [
+     2.88,
+     11.89,
+     31.52,
+     21.46
+    ]
+   }
+  ],
+  "src": "naslovnice/img/ptujski19.jpg",
+  "about": "To je prva številka Ptujskega lista. Ptuj je bil pred vojno pretežno nemški, zdaj pa je mesto dobilo svoj slovenski tednik.",
+  "story": "Uvodnik opisuje negotovost po vojni in si izposodi Hamletov stavek »Biti ali ne biti«. O meji takrat odločajo v Parizu.",
+  "mini": "naslovnice/mini/ptujski19.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/ptujski19-3.webp",
+    "mini": "naslovnice/strani/ptujski19-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/ptujski19-4.webp",
+    "mini": "naslovnice/strani/ptujski19-4-m.webp"
    }
   ]
  },
@@ -935,6 +2326,190 @@
   ]
  },
  {
+  "id": "domovina20",
+  "paper": "Domovina",
+  "year": 1920,
+  "date": "15. november 1920",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/domovina20-1.jpg",
+    "w": 1000,
+    "h": 257,
+    "page": 8,
+    "text": "List tiskajo v Budimpešti. Naročnina je 40 kron, za Ameriko pa en dolar.",
+    "box": [
+     23.33,
+     85.33,
+     73.03,
+     13.63
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/domovina20-2.jpg",
+    "w": 1000,
+    "h": 1257,
+    "page": 7,
+    "text": "V Jugoslaviji se pripravljajo na prve volitve v novi državi.",
+    "box": [
+     1.52,
+     4.66,
+     48.18,
+     43.32
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/domovina20-3.jpg",
+    "w": 1000,
+    "h": 928,
+    "page": 8,
+    "text": "Koroški Slovenci so se na plebiscitu že odločili. List to s pridom uporabi proti Jugoslaviji.",
+    "box": [
+     50.0,
+     28.15,
+     46.36,
+     31.23
+    ]
+   }
+  ],
+  "src": "naslovnice/img/domovina20.jpg",
+  "about": "Domovina je bila mesečnik v prekmurskem jeziku in madžarskem črkopisu. Urejal jo je Sándor Mikola, fizik prekmurskega rodu. Zagovarjala je vrnitev Prekmurja k Madžarski.",
+  "story": "To je prva številka. Uvodnik »Nasa domovina« primerja Madžarsko z dobro materjo, Jugoslavijo pa z mačeho.",
+  "mini": "naslovnice/mini/domovina20.jpg",
+  "pages": [
+   {
+    "n": 7,
+    "img": "naslovnice/strani/domovina20-7.webp",
+    "mini": "naslovnice/strani/domovina20-7-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/domovina20-8.webp",
+    "mini": "naslovnice/strani/domovina20-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "domovina21",
+  "paper": "Domovina",
+  "year": 1921,
+  "date": "15. junij 1921",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/domovina21-1.jpg",
+    "w": 1000,
+    "h": 779,
+    "page": 8,
+    "text": "Prekmurje je že v Jugoslaviji. List se pritožuje čez davke in kolke, ki jih plačujejo v dinarjih.",
+    "box": [
+     50.0,
+     12.98,
+     47.58,
+     26.94
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/domovina21-2.jpg",
+    "w": 1000,
+    "h": 605,
+    "page": 8,
+    "text": "Boljševiki v Budimpešti so že izgubili oblast. Vladali so komaj nekaj mesecev.",
+    "box": [
+     50.0,
+     45.74,
+     47.58,
+     20.89
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/domovina21-3.jpg",
+    "w": 1000,
+    "h": 635,
+    "page": 8,
+    "text": "V Sloveniji so bile občinske volitve. Uspeh so imeli klerikalci, socialisti in celo komunisti.",
+    "box": [
+     2.88,
+     17.15,
+     46.21,
+     21.33
+    ]
+   }
+  ],
+  "src": "naslovnice/img/domovina21.jpg",
+  "about": "Domovina je pisala v prekmurščini, zato črki »sz« bereš kot s, »cs« pa kot č. Za naročnino je skrbel knjigovez v Monoštru.",
+  "story": "Naslovnica zavrača govorice, da bodo Jugoslovani zasedli še ozemlje do Rabe. Meja je bila takrat že določena s trianonsko pogodbo.",
+  "mini": "naslovnice/mini/domovina21.jpg",
+  "pages": [
+   {
+    "n": 8,
+    "img": "naslovnice/strani/domovina21-8.webp",
+    "mini": "naslovnice/strani/domovina21-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "ptujski21",
+  "paper": "Ptujski list",
+  "year": 1921,
+  "date": "3. april 1921",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/ptujski21-1.jpg",
+    "w": 742,
+    "h": 633,
+    "page": 4,
+    "text": "Po novem popisu je Subotica večja od Beograda in Zagreba. Ljubljana ima 53.000 prebivalcev.",
+    "box": [
+     3.64,
+     16.13,
+     30.91,
+     17.44
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ptujski21-2.jpg",
+    "w": 738,
+    "h": 160,
+    "page": 3,
+    "text": "Dobili bodo nov bankovec po eno krono. Vreden bo četrt dinarja.",
+    "box": [
+     65.15,
+     36.14,
+     30.76,
+     4.41
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ptujski21-3.jpg",
+    "w": 738,
+    "h": 390,
+    "page": 3,
+    "text": "Karel Habsburški se je nenadoma prikazal v Budimpešti in zahteval prestol.",
+    "box": [
+     65.15,
+     14.32,
+     30.76,
+     10.71
+    ]
+   }
+  ],
+  "src": "naslovnice/img/ptujski21.jpg",
+  "about": "Ptujski list se je v glavi imenoval »politično gospodarski tednik«. V tretjem letniku je bila letna naročnina 40 kron, v prvem samo 15.",
+  "story": "Uvodnik pred občinskimi volitvami napada socialne demokrate, ker bi zvišali davke. Volitve so bile konec istega meseca.",
+  "mini": "naslovnice/mini/ptujski21.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/ptujski21-3.webp",
+    "mini": "naslovnice/strani/ptujski21-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/ptujski21-4.webp",
+    "mini": "naslovnice/strani/ptujski21-4-m.webp"
+   }
+  ]
+ },
+ {
   "id": "kmetski",
   "paper": "Kmetski list",
   "year": 1925,
@@ -994,6 +2569,510 @@
     "n": 6,
     "img": "naslovnice/strani/kmetski-6.webp",
     "mini": "naslovnice/strani/kmetski-6-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "edinost25",
+  "paper": "Edinost",
+  "year": 1925,
+  "date": "20. november 1925",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/edinost25-1.jpg",
+    "w": 895,
+    "h": 1407,
+    "page": 2,
+    "text": "V Trstu plačujejo v lirah, korzo pa nosi ime po italijanskem kralju Viktorju Emanuelu III.",
+    "box": [
+     60.91,
+     31.65,
+     37.27,
+     44.86
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost25-2.jpg",
+    "w": 447,
+    "h": 262,
+    "page": 2,
+    "text": "Zlatar odkupuje stare krone. Avstro-Ogrske ni več že nekaj let.",
+    "box": [
+     79.55,
+     23.3,
+     18.64,
+     8.35
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost25-3.jpg",
+    "w": 462,
+    "h": 582,
+    "page": 2,
+    "text": "Na Češkoslovaškem so se pravkar končale volitve. Slovenski list v Trstu pod fašizmom še izhaja, a ne več dolgo.",
+    "box": [
+     3.64,
+     52.16,
+     19.24,
+     18.55
+    ]
+   }
+  ],
+  "src": "naslovnice/img/edinost25.jpg",
+  "about": "Edinost je pod fašizmom izhajala čedalje težje. Številke so ji plenili, leta 1928 pa je morala nehati izhajati.",
+  "story": "Uvodnik razlaga nov fašistični zakon: župane, ki so jih ljudje volili, bo zamenjal načelnik, ki ga imenuje vlada. Pod njim beremo, da so komunistične poslance nagnali iz zbornice.",
+  "mini": "naslovnice/mini/edinost25.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/edinost25-2.webp",
+    "mini": "naslovnice/strani/edinost25-2-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "ilustr26a",
+  "paper": "Ilustrirani Slovenec",
+  "year": 1926,
+  "date": "27. junij 1926",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/ilustr26a-1.jpg",
+    "w": 1000,
+    "h": 657,
+    "page": 25,
+    "text": "Karikatura kaže gospodarstvenike s ščitom ljubljanskega velesejma. Borijo se proti davkom, rubežem in stečajem.",
+    "box": [
+     5.91,
+     4.29,
+     92.88,
+     43.24
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ilustr26a-2.jpg",
+    "w": 837,
+    "h": 1134,
+    "page": 24,
+    "text": "Radgona je ostala v Avstriji, meja pa teče po Muri. Ta je še precej nova.",
+    "box": [
+     60.45,
+     7.0,
+     34.85,
+     33.1
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ilustr26a-3.jpg",
+    "w": 1000,
+    "h": 475,
+    "page": 23,
+    "text": "Razstava spominja na petnajsto obletnico smrti Ivana Groharja. Zdaj moraš samo še seštevati.",
+    "box": [
+     4.39,
+     5.7,
+     92.42,
+     31.21
+    ]
+   }
+  ],
+  "src": "naslovnice/img/ilustr26a.jpg",
+  "about": "Ilustrirani Slovenec je bil tedenska slikovna priloga dnevnika Slovenec. Tiskali so ga v bakrotisku, zato so fotografije izjemno ostre.",
+  "story": "Današnji Prešernov trg se je takrat imenoval Marijin trg. Podpis pravi, da ima Ljubljana do 70.000 prebivalcev, besedilo pa je tudi v francoščini.",
+  "mini": "naslovnice/mini/ilustr26a.jpg",
+  "pages": [
+   {
+    "n": 23,
+    "img": "naslovnice/strani/ilustr26a-23.webp",
+    "mini": "naslovnice/strani/ilustr26a-23-m.webp"
+   },
+   {
+    "n": 24,
+    "img": "naslovnice/strani/ilustr26a-24.webp",
+    "mini": "naslovnice/strani/ilustr26a-24-m.webp"
+   },
+   {
+    "n": 25,
+    "img": "naslovnice/strani/ilustr26a-25.webp",
+    "mini": "naslovnice/strani/ilustr26a-25-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "ilustr26b",
+  "paper": "Ilustrirani Slovenec",
+  "year": 1926,
+  "date": "12. september 1926",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/ilustr26b-1.jpg",
+    "w": 557,
+    "h": 498,
+    "page": 4,
+    "text": "Na sejmu v Ljubljani že razstavljajo avtomobile.",
+    "box": [
+     51.82,
+     37.19,
+     23.18,
+     29.8
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ilustr26b-2.jpg",
+    "w": 1000,
+    "h": 696,
+    "page": 6,
+    "text": "Športni klub Mladika je še mlad. Pod sliko piše, kdaj je nastal.",
+    "box": [
+     2.12,
+     38.76,
+     60.3,
+     29.57
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/ilustr26b-3.jpg",
+    "w": 1000,
+    "h": 966,
+    "page": 7,
+    "text": "Karikatura zbada Stjepana Radića, ker se poteguje za Prekmurje. Hrvaški politik je še živ.",
+    "box": [
+     3.03,
+     6.22,
+     54.85,
+     37.53
+    ]
+   }
+  ],
+  "src": "naslovnice/img/ilustr26b.jpg",
+  "about": "Ilustrirani Slovenec je začel izhajati leta 1925. Uredništvo je bralce prosilo, naj slike dogodkov pošljejo v 48 urah, starih ne objavljajo.",
+  "story": "Na sliki je ljubljanska mestna hiša z Robbovim vodnjakom. Žica čez sliko spominja, da je mimo vozil tramvaj.",
+  "mini": "naslovnice/mini/ilustr26b.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/ilustr26b-4.webp",
+    "mini": "naslovnice/strani/ilustr26b-4-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/ilustr26b-6.webp",
+    "mini": "naslovnice/strani/ilustr26b-6-m.webp"
+   },
+   {
+    "n": 7,
+    "img": "naslovnice/strani/ilustr26b-7.webp",
+    "mini": "naslovnice/strani/ilustr26b-7-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "amer27",
+  "paper": "Amerikanski Slovenec",
+  "year": 1927,
+  "date": "7. april 1927",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/amer27-1.jpg",
+    "w": 637,
+    "h": 734,
+    "page": 4,
+    "text": "Rojakom v Ameriki ponujajo slovenske gramofonske plošče po 75 centov.",
+    "box": [
+     43.48,
+     4.64,
+     26.52,
+     24.68
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/amer27-2.jpg",
+    "w": 753,
+    "h": 611,
+    "page": 2,
+    "text": "Mussolini že vlada v Italiji in se prepira z Jugoslavijo zaradi Albanije.",
+    "box": [
+     0.3,
+     25.66,
+     31.36,
+     20.53
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/amer27-3.jpg",
+    "w": 760,
+    "h": 454,
+    "page": 2,
+    "text": "Nemčija je republika. Po zadnjem ljudskem štetju naj bi Slovanov v njej ostalo precej manj. Štetje je staro komaj nekaj let.",
+    "box": [
+     0.0,
+     65.13,
+     31.67,
+     15.27
+    ]
+   }
+  ],
+  "src": "naslovnice/img/amer27.jpg",
+  "about": "Amerikanski Slovenec je začel izhajati leta 1891 v Chicagu in velja za prvi slovenski časopis v Ameriki. Ta številka je izšla prav tam.",
+  "story": "Glavni naslov govori o ameriških zahtevah v Kitajski, kjer so v Nankingu napadli tujce. Tik ob njem piše, da je Italija sklenila pakt z Ogrsko, sosedo Jugoslavije.",
+  "mini": "naslovnice/mini/amer27.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/amer27-2.webp",
+    "mini": "naslovnice/strani/amer27-2-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/amer27-4.webp",
+    "mini": "naslovnice/strani/amer27-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "edinost27",
+  "paper": "Edinost",
+  "year": 1927,
+  "date": "29. julij 1927",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/edinost27-1.jpg",
+    "w": 571,
+    "h": 535,
+    "page": 2,
+    "text": "V podlistku izhaja povest Franceta Bevka. Trst je že pod Italijo.",
+    "box": [
+     4.09,
+     81.05,
+     23.79,
+     16.71
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost27-2.jpg",
+    "w": 480,
+    "h": 192,
+    "page": 2,
+    "text": "Avtomobilov je že toliko, da morajo lastniki zamenjati tablice. Zamudnike čaka kazen.",
+    "box": [
+     51.33,
+     9.84,
+     20.0,
+     6.0
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/edinost27-3.jpg",
+    "w": 363,
+    "h": 498,
+    "page": 2,
+    "text": "Fašistična oblast razpušča slovenska društva. Na vrsti je Dijaška matica.",
+    "box": [
+     4.09,
+     64.34,
+     15.15,
+     15.57
+    ]
+   }
+  ],
+  "src": "naslovnice/img/edinost27.jpg",
+  "about": "Edinost je bila tedaj med zadnjimi slovenskimi časopisi v Italiji. Leto pozneje je tudi zanjo prišel konec.",
+  "story": "Uvodnik »Pijančevanje« svari pred alkoholom na vasi. Drugje na strani avstrijski kancler Seipel razlaga krvave nemire na Dunaju, ko je pogorela sodna palača.",
+  "mini": "naslovnice/mini/edinost27.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/edinost27-2.webp",
+    "mini": "naslovnice/strani/edinost27-2-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "kmetski27",
+  "paper": "Kmetski list",
+  "year": 1927,
+  "date": "23. februar 1927",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/kmetski27-1.jpg",
+    "w": 999,
+    "h": 407,
+    "page": 8,
+    "text": "Gasilska društva že kupujejo motorne brizgalne.",
+    "box": [
+     58.33,
+     43.82,
+     41.67,
+     12.09
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/kmetski27-2.jpg",
+    "w": 593,
+    "h": 465,
+    "page": 8,
+    "text": "Cene živine so v dinarjih. Za kilogram vola dobiš okoli osem dinarjev.",
+    "box": [
+     51.52,
+     4.32,
+     24.7,
+     13.82
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/kmetski27-3.jpg",
+    "w": 586,
+    "h": 371,
+    "page": 5,
+    "text": "Jugoslavija še nima odnosov s Sovjetsko Rusijo. Poslanik v Berlinu se šele pogaja.",
+    "box": [
+     0.91,
+     39.16,
+     24.39,
+     11.0
+    ]
+   }
+  ],
+  "src": "naslovnice/img/kmetski27.jpg",
+  "about": "Kmetski list je bil glasilo Slovenske kmetske stranke. List je pozival k povezovanju slovenskih, hrvaških in srbskih kmetov.",
+  "story": "Uvodnik sprašuje, kaj je kmečka politika. Začne kar pri dr. Šibeniku: ta je pravnik, spada torej »nekako med gospodo«.",
+  "mini": "naslovnice/mini/kmetski27.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/kmetski27-5.webp",
+    "mini": "naslovnice/strani/kmetski27-5-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/kmetski27-8.webp",
+    "mini": "naslovnice/strani/kmetski27-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "list29",
+  "paper": "Slovenski list",
+  "year": 1929,
+  "date": "28. oktober 1929",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/list29-1.jpg",
+    "w": 1000,
+    "h": 857,
+    "page": 3,
+    "text": "Radio Ljubljana že oddaja, v Mariboru pa odpira prodajalno sprejemnikov.",
+    "box": [
+     25.91,
+     36.12,
+     46.82,
+     25.87
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/list29-2.jpg",
+    "w": 560,
+    "h": 792,
+    "page": 4,
+    "text": "Pripravljajo slovesnost za vojake, ustreljene v Judenburgu. Od tega je minilo dobro desetletje.",
+    "box": [
+     28.18,
+     40.81,
+     23.33,
+     21.28
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/list29-3.jpg",
+    "w": 545,
+    "h": 1015,
+    "page": 4,
+    "text": "Radio Ljubljana praznuje šele prvo obletnico.",
+    "box": [
+     5.0,
+     40.61,
+     22.73,
+     27.24
+    ]
+   }
+  ],
+  "src": "naslovnice/img/list29.jpg",
+  "about": "Slovenski list je izhajal samo ob ponedeljkih zjutraj, ko Slovenca ni bilo. Pozneje se je preimenoval v Ponedeljskega Slovenca, letnike pa je štel naprej.",
+  "story": "Češkoslovaška je volila, v Franciji pa Daladier sestavlja vlado. Naslednji dan po tej številki je bil v New Yorku črni torek, ko se je borza dokončno zlomila.",
+  "mini": "naslovnice/mini/list29.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/list29-3.webp",
+    "mini": "naslovnice/strani/list29-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/list29-4.webp",
+    "mini": "naslovnice/strani/list29-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "list30",
+  "paper": "Slovenski list",
+  "year": 1930,
+  "date": "24. november 1930",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/list30-1.jpg",
+    "w": 1000,
+    "h": 530,
+    "page": 3,
+    "text": "V Italiji rešujejo gospodarsko krizo. Že nekaj časa pretresa ves svet.",
+    "box": [
+     25.0,
+     5.27,
+     46.82,
+     16.0
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/list30-2.jpg",
+    "w": 571,
+    "h": 505,
+    "page": 3,
+    "text": "Od prvega poskusa poleta čez Atlantik z zrakoplovom je minilo dvajset let. Lindberghu je z letalom že uspelo.",
+    "box": [
+     71.97,
+     5.27,
+     23.79,
+     13.56
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/list30-3.jpg",
+    "w": 593,
+    "h": 520,
+    "page": 4,
+    "text": "Film praznuje petintrideset let. V članku piše, kdaj je bila prva predstava v Berlinu.",
+    "box": [
+     74.24,
+     55.95,
+     24.7,
+     13.96
+    ]
+   }
+  ],
+  "src": "naslovnice/img/list30.jpg",
+  "about": "Slovenski list je bil ponedeljkova izdaja kroga okoli Slovenca. Zato sta bila uredništvo in uprava v isti hiši v Kopitarjevi ulici.",
+  "story": "Naslov miri bralce: »Revolucije v Rusiji ni.« V Berlinu so se razširile govorice, da je Stalin umorjen in da se je uprla rdeča armada. Vladal je še več kot dvajset let.",
+  "mini": "naslovnice/mini/list30.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/list30-3.webp",
+    "mini": "naslovnice/strani/list30-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/list30-4.webp",
+    "mini": "naslovnice/strani/list30-4-m.webp"
    }
   ]
  },
@@ -1062,6 +3141,316 @@
     "n": 8,
     "img": "naslovnice/strani/dom-8.webp",
     "mini": "naslovnice/strani/dom-8-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "poned35",
+  "paper": "Ponedeljski Slovenec",
+  "year": 1935,
+  "date": "21. oktober 1935",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/poned35-1.jpg",
+    "w": 1000,
+    "h": 675,
+    "page": 2,
+    "text": "Ljubljančanke na zborovanju zahtevajo volilno pravico. V Jugoslaviji je ženske še nimajo.",
+    "box": [
+     51.52,
+     77.07,
+     48.48,
+     20.86
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/poned35-2.jpg",
+    "w": 1000,
+    "h": 739,
+    "page": 2,
+    "text": "Italija se vojskuje v Abesiniji. Druge države ji grozijo s sankcijami.",
+    "box": [
+     1.52,
+     5.41,
+     72.12,
+     34.0
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/poned35-3.jpg",
+    "w": 1000,
+    "h": 974,
+    "page": 3,
+    "text": "Od koroškega plebiscita je minilo petnajst let. Zdaj moraš samo še seštevati.",
+    "box": [
+     50.0,
+     14.77,
+     48.48,
+     30.13
+    ]
+   }
+  ],
+  "src": "naslovnice/img/poned35.jpg",
+  "about": "Slovenec ob ponedeljkih ni izšel, zato so bralci dobili Ponedeljskega Slovenca. V njem je bilo veliko prostora za nedeljski šport.",
+  "story": "Senat in skupščina sta izbrala novi vodstvi. »Petomajski desperadi« so poslanci, izvoljeni na majskih volitvah, ki se niso sprijaznili z novo vlado Milana Stojadinovića.",
+  "mini": "naslovnice/mini/poned35.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/poned35-2.webp",
+    "mini": "naslovnice/strani/poned35-2-m.webp"
+   },
+   {
+    "n": 3,
+    "img": "naslovnice/strani/poned35-3.webp",
+    "mini": "naslovnice/strani/poned35-3-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "kmetski36",
+  "paper": "Kmetski list",
+  "year": 1936,
+  "date": "3. januar 1936",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/kmetski36-1.jpg",
+    "w": 753,
+    "h": 266,
+    "page": 5,
+    "text": "Nov radijski aparat je tako zaželen, da ga goljuf izvabi pod lažnim imenom.",
+    "box": [
+     2.58,
+     14.77,
+     31.36,
+     8.11
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/kmetski36-2.jpg",
+    "w": 742,
+    "h": 309,
+    "page": 7,
+    "text": "Abesinci v cerkvah molijo za zmago. Njihovo deželo je napadla Italija.",
+    "box": [
+     2.42,
+     46.67,
+     30.91,
+     9.47
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/kmetski36-3.jpg",
+    "w": 749,
+    "h": 455,
+    "page": 7,
+    "text": "Letalec Ellsworth je poskusil preleteti Južni tečaj. Že skoraj dva dni ni glasu o njem.",
+    "box": [
+     64.7,
+     70.5,
+     31.21,
+     13.92
+    ]
+   }
+  ],
+  "src": "naslovnice/img/kmetski36.jpg",
+  "about": "Na risbi v glavi kmetje poslušajo govornika. List je izhajal ob sredah in stal 30 dinarjev na leto.",
+  "story": "Uvodnik toži nad kopico novih listov: po številu časopisov naj bi bili drugi na svetu, »ko kmetski človek marsikje nima niti za sol«. Pogrešanega letalca Ellswortha so kmalu po izidu našli živega.",
+  "mini": "naslovnice/mini/kmetski36.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/kmetski36-5.webp",
+    "mini": "naslovnice/strani/kmetski36-5-m.webp"
+   },
+   {
+    "n": 7,
+    "img": "naslovnice/strani/kmetski36-7.webp",
+    "mini": "naslovnice/strani/kmetski36-7-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "poned38",
+  "paper": "Ponedeljski Slovenec",
+  "year": 1938,
+  "date": "21. februar 1938",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/poned38-1.jpg",
+    "w": 1000,
+    "h": 200,
+    "page": 4,
+    "text": "V kinu Sloga nastopa Deanna Durbin. Zvočni film je že nekaj običajnega.",
+    "box": [
+     50.0,
+     4.44,
+     48.48,
+     6.18
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/poned38-2.jpg",
+    "w": 1000,
+    "h": 597,
+    "page": 3,
+    "text": "V Beogradu razpravljajo o Slovencih na Koroškem. Ta je še del samostojne Avstrije.",
+    "box": [
+     28.48,
+     38.26,
+     46.06,
+     17.58
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/poned38-3.jpg",
+    "w": 570,
+    "h": 218,
+    "page": 4,
+    "text": "Svetovni prvak v drsanju je Avstrijec. Čez nekaj tednov njegove države ne bo več.",
+    "box": [
+     75.0,
+     55.81,
+     23.79,
+     5.79
+    ]
+   }
+  ],
+  "src": "naslovnice/img/poned38.jpg",
+  "about": "Ponedeljski Slovenec je bil namenjen hitremu branju: na eni strani politika čez konec tedna, na drugi rezultati tekem.",
+  "story": "Hitler je v Berlinu govoril tri ure. Manj kot tri tedne pozneje je njegova vojska vkorakala v Avstrijo, v Londonu pa je ravno odstopal zunanji minister Eden.",
+  "mini": "naslovnice/mini/poned38.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/poned38-3.webp",
+    "mini": "naslovnice/strani/poned38-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/poned38-4.webp",
+    "mini": "naslovnice/strani/poned38-4-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "narod39",
+  "paper": "Slovenski narod",
+  "year": 1939,
+  "date": "27. januar 1939",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/narod39-1.jpg",
+    "w": 1000,
+    "h": 485,
+    "page": 2,
+    "text": "Mariborska občina sprejema proračun. Računajo v milijonih dinarjev.",
+    "box": [
+     1.82,
+     2.82,
+     56.82,
+     19.77
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod39-2.jpg",
+    "w": 880,
+    "h": 592,
+    "page": 2,
+    "text": "Po cestah že vozijo tovornjaki. Eden je zdrsnil v potok.",
+    "box": [
+     21.82,
+     78.53,
+     36.67,
+     17.7
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/narod39-3.jpg",
+    "w": 872,
+    "h": 599,
+    "page": 2,
+    "text": "List se spominja dogodkov v Mariboru, ko je tam poveljeval Maister. Od takrat sta minili dve desetletji.",
+    "box": [
+     58.64,
+     51.37,
+     36.36,
+     17.92
+    ]
+   }
+  ],
+  "src": "naslovnice/img/narod39.jpg",
+  "about": "Slovenski narod je bil pred vojno popoldanski časopis za en dinar. Izhajal je vsak dan razen ob nedeljah in praznikih.",
+  "story": "Barcelona je padla, španska državljanska vojna se bliža koncu. Francija zatrjuje, da se ne bo vmešala. Ob strani so še potres v Čilu in znižane cene na newyorški borzi.",
+  "mini": "naslovnice/mini/narod39.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/narod39-2.webp",
+    "mini": "naslovnice/strani/narod39-2-m.webp"
+   }
+  ]
+ },
+ {
+  "id": "amer41",
+  "paper": "Amerikanski Slovenec",
+  "year": 1941,
+  "date": "18. september 1941",
+  "hints": [
+   {
+    "img": "naslovnice/namigi/amer41-1.jpg",
+    "w": 945,
+    "h": 909,
+    "page": 3,
+    "text": "Slovenke v Chicagu zbirajo pomoč za Rdeči križ. V Evropi že divja vojna.",
+    "box": [
+     29.09,
+     3.45,
+     39.39,
+     30.85
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/amer41-2.jpg",
+    "w": 309,
+    "h": 826,
+    "page": 3,
+    "text": "Ameriška vlada prodaja obrambne obveznice. Država uradno še ni v vojni.",
+    "box": [
+     55.61,
+     71.94,
+     12.88,
+     28.01
+    ]
+   },
+   {
+    "img": "naslovnice/namigi/amer41-3.jpg",
+    "w": 330,
+    "h": 240,
+    "page": 4,
+    "text": "Jugoslavija je že razkosana. Okupator je Slovence množično izgnal v Srbijo.",
+    "box": [
+     57.33,
+     39.81,
+     13.78,
+     8.14
+    ]
+   }
+  ],
+  "src": "naslovnice/img/amer41.jpg",
+  "about": "Amerikanski Slovenec je to leto praznoval petdesetletnico, zato je v glavi številka 50. V domovini je takrat večina slovenskih časopisov že utihnila.",
+  "story": "Glavni naslov sprašuje, ali bodo ZDA odpravile zakon o nevtralnosti. Mornarica že sme streljati na ladje sil osi, tri mesece pozneje pa je Japonska napadla Pearl Harbor.",
+  "mini": "naslovnice/mini/amer41.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/amer41-3.webp",
+    "mini": "naslovnice/strani/amer41-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/amer41-4.webp",
+    "mini": "naslovnice/strani/amer41-4-m.webp"
    }
   ]
  }
