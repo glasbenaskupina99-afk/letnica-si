@@ -7,12 +7,15 @@
 
 import "../public/events.js";
 import "../public/core.js";
+import "../public/naslovnice/jedro.js";
+import NASLOVNICE from "../public/naslovnice/pages.json";
 import { archiveIndex, archiveDay, sitemap, eventsIndex, eventPage } from "./pages.js";
 import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
 import { pushRoute, sendReminders } from "./push.js";
 import { supportRoute, isSupporter } from "./support.js";
 
 const Core = globalThis.CasolovCore;
+const Naslovnice = globalThis.CasolovNaslovnice;
 
 const LIMITS = {
   nameMax: 24,
@@ -92,6 +95,10 @@ function isValidDateKey(key) {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+function todayLjubljana() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
 // Dovoljeni so dnevi od začetka igre do jutri po UTC (za igralce vzhodno od UTC)
 function assertPlayableDate(key, supporter = false) {
   if (!isValidDateKey(key)) throw new HttpError(400, "Datum mora biti v obliki LLLL-MM-DD.");
@@ -99,7 +106,7 @@ function assertPlayableDate(key, supporter = false) {
   const tomorrow = new Date(Date.now() + 14 * 3600 * 1000).toISOString().slice(0, 10);
   if (key < epochKey || key > tomorrow) throw new HttpError(400, "Za ta dan dnevni izziv ne obstaja.");
   // Zamujeni izzivi: le zadnji dnevi (en dan rezerve za časovne pasove in igre čez polnoč)
-  const ljToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const ljToday = todayLjubljana();
   if (!supporter && key < shiftDateKey(ljToday, -(Core.PLAYABLE_PAST_DAYS + 1))) throw new HttpError(400, "Ta izziv je zaklenjen.");
 }
 
@@ -427,6 +434,121 @@ async function submitResult(request, env) {
 }
 
 // ----------------------------------------------------------------------------
+// Naslovnica dneva: rezultat in lestvica sobe
+// ----------------------------------------------------------------------------
+const naslovnicaYear = (date) => NASLOVNICE.find((p) => p.id === Naslovnice.dailyId(date)).year;
+
+async function submitNaslovnica(request, env) {
+  const player = await getPlayer(request, env);
+  const body = await readJson(request);
+  const date = String(body.date || "");
+  const today = todayLjubljana();
+  // En dan rezerve za časovne pasove in igre čez polnoč
+  if (!isValidDateKey(date) || date < Naslovnice.EPOCH || date < shiftDateKey(today, -1) || date > shiftDateKey(today, 1)) {
+    throw new HttpError(400, "Ta naslovnica ni več na voljo.");
+  }
+  const scored = Naslovnice.score(naslovnicaYear(date), body.guesses, body.hints);
+  if (!scored) throw new HttpError(400, "Igra ni veljavno končana.");
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO naslovnice_results (player_id, date_key, guesses, hints, won, points, created_at, on_time)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  )
+    .bind(player.id, date, JSON.stringify(body.guesses), body.hints, scored.won ? 1 : 0, scored.points, Date.now(), Date.now() < onTimeDeadline(date) ? 1 : 0)
+    .run();
+  // Prvi oddani rezultat dneva velja
+  const saved = await env.DB.prepare("SELECT won, points FROM naslovnice_results WHERE player_id = ? AND date_key = ?").bind(player.id, date).first();
+  return json({ result: { date, won: !!saved.won, points: saved.points } });
+}
+
+async function naslovnicaTotals(env, code, from, to) {
+  const rows = await env.DB.prepare(
+    `SELECT r.player_id, COUNT(*) AS days, SUM(r.points) AS points, 0 AS years, SUM(r.won) AS landings
+       FROM naslovnice_results r JOIN room_members m ON m.player_id = r.player_id AND m.room_code = ?
+      WHERE r.date_key BETWEEN ? AND ? AND r.on_time = 1
+      GROUP BY r.player_id`
+  )
+    .bind(code, from, to)
+    .all();
+  return new Map(rows.results.map((r) => [r.player_id, r]));
+}
+
+// Enaka oblika kot roomBoard. Rezultati dneva so skriti, dokler gledalec ne
+// odigra sam; ko dan mine, jih vidijo vsi (za nazaj se naslovnice ne igra).
+async function roomNaslovnica(request, env, code, url) {
+  const player = await getPlayer(request, env);
+  const room = await findRoom(env, code);
+  const member = await env.DB.prepare("SELECT 1 FROM room_members WHERE room_code = ? AND player_id = ?").bind(code, player.id).first();
+  if (!member) throw new HttpError(403, "Nisi član te sobe. Vstopi s povezavo za povabilo.");
+  const date = url.searchParams.get("date") || todayLjubljana();
+  if (!isValidDateKey(date) || date < Naslovnice.EPOCH) throw new HttpError(400, "Za ta dan naslovnice ni.");
+
+  const members = (
+    await env.DB.prepare(
+      `SELECT p.id, p.name, EXISTS(SELECT 1 FROM supporters s WHERE s.player_id = p.id) AS supporter
+         FROM room_members m JOIN players p ON p.id = m.player_id
+        WHERE m.room_code = ? ORDER BY m.joined_at`
+    )
+      .bind(code)
+      .all()
+  ).results;
+  const rows = (
+    await env.DB.prepare(
+      `SELECT r.player_id, r.guesses, r.hints, r.won, r.points, r.on_time
+         FROM naslovnice_results r JOIN room_members m ON m.player_id = r.player_id AND m.room_code = ?
+        WHERE r.date_key = ?`
+    )
+      .bind(code, date)
+      .all()
+  ).results;
+  const byDay = new Map(rows.map((r) => [r.player_id, r]));
+  const viewerPlayed = byDay.has(player.id) || date < shiftDateKey(todayLjubljana(), -1);
+  const standingsTo = viewerPlayed ? date : shiftDateKey(date, -1);
+
+  const weekFrom = weekStartKey(date);
+  const monthFrom = monthStartKey(date);
+  const prevWeekTo = shiftDateKey(weekFrom, -1);
+  const prevWeekFrom = weekStartKey(prevWeekTo);
+  const prevMonthTo = shiftDateKey(monthFrom, -1);
+  const prevMonthFrom = monthStartKey(prevMonthTo);
+  const [week, month, prevWeek, prevMonth] = (
+    await Promise.all([
+      naslovnicaTotals(env, code, weekFrom, standingsTo),
+      naslovnicaTotals(env, code, monthFrom, standingsTo),
+      naslovnicaTotals(env, code, prevWeekFrom, prevWeekTo),
+      naslovnicaTotals(env, code, prevMonthFrom, prevMonthTo)
+    ])
+  ).map((t) => standings(members, t, player.id));
+
+  const year = naslovnicaYear(date);
+  const day = members
+    .map((m) => {
+      const r = byDay.get(m.id);
+      const base = { id: m.id, name: m.name, supporter: !!m.supporter, isYou: m.id === player.id, played: !!r, late: !!r && !r.on_time };
+      if (!r || !viewerPlayed) return base;
+      const guesses = JSON.parse(r.guesses);
+      return { ...base, tries: r.won ? guesses.length : null, hints: r.hints, points: r.points, emojis: Naslovnice.emojis(year, guesses) };
+    })
+    .sort((a, b) => {
+      if (a.played !== b.played) return a.played ? -1 : 1;
+      if (a.late !== b.late) return a.late ? 1 : -1;
+      return (b.points ?? 0) - (a.points ?? 0) || a.name.localeCompare(b.name, "sl");
+    });
+
+  return json({
+    room: { code: room.code, name: room.name, isOwner: room.owner_id === player.id },
+    date,
+    weekFrom,
+    monthFrom,
+    standingsTo,
+    viewerPlayed,
+    day,
+    week,
+    month,
+    winners: { week: periodWinner(prevWeek, prevWeekFrom, prevWeekTo), month: periodWinner(prevMonth, prevMonthFrom, prevMonthTo) }
+  });
+}
+
+// ----------------------------------------------------------------------------
 // Usmerjanje
 // ----------------------------------------------------------------------------
 async function handleApi(request, env, url) {
@@ -440,6 +562,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/me" && method === "PATCH") return renameMe(request, env);
   if (path === "/api/rooms" && method === "POST") return createRoom(request, env);
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
+  if (path === "/api/naslovnica" && method === "POST") return submitNaslovnica(request, env);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
   if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
   if (path.startsWith("/api/support/")) return supportRoute(request, env, path, method, json, HttpError, isStatsOwner);
@@ -452,6 +575,7 @@ async function handleApi(request, env, url) {
     if (action === "/preview" && method === "GET") return previewRoom(env, code);
     if (action === "/join" && method === "POST") return joinRoom(request, env, code);
     if (action === "/leave" && method === "POST") return leaveRoom(request, env, code);
+    if (action === "/naslovnica" && method === "GET") return roomNaslovnica(request, env, code, url);
     if (action === "" && method === "GET") return roomBoard(request, env, code, url);
   }
   throw new HttpError(404, "Ta pot ne obstaja.");

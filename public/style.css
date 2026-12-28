@@ -3088,6 +3088,12 @@ button {
   color: var(--gold-ink);
 }
 
+.room-games {
+  justify-self: start;
+  width: fit-content;
+  margin: 14px 0;
+}
+
 .room-range {
   font-size: 12.5px;
   color: var(--text-3);
@@ -3520,6 +3526,31 @@ button {
   display: block;
   width: 100%;
   aspect-ratio: 220 / 120;
+}
+
+/* Naslovnice v zbirki */
+.coll-photo {
+  object-fit: cover;
+  object-position: top;
+}
+
+div.coll-photo {
+  display: grid;
+  place-items: center;
+  font: 900 30px var(--font-display);
+  color: var(--text-3);
+  background: var(--surface-3);
+}
+
+.coll-h {
+  margin: 22px 0 10px;
+  font: 800 18px var(--font-display);
+}
+
+.coll-h a {
+  margin-left: 8px;
+  font: 700 13.5px var(--font-ui);
+  color: var(--gold);
 }
 
 .coll-body {

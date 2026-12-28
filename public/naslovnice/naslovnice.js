@@ -1,69 +1,400 @@
-// Naslovnice: ugibanje letnice stare naslovnice v petih poskusih
-{
-const $=i=>document.getElementById(i),MAX=5,N=5,KEY='letnica-v1';
-const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-let P=[],A,B,S;
-const form=(n,a)=>a[n%100===1?0:n%100===2?1:n%100===3||n%100===4?2:3];
-const tr=n=>n+' '+form(n,['poskus','poskusa','poskusi','poskusov']);
-const pt=n=>n+' '+form(n,['točka','točki','točke','točk']);
-const cur=()=>P.find(p=>p.id===S.ids[S.r]);
-const won=()=>S.g.includes(cur().year),done=()=>won()||S.g.length>=MAX;
-const pts=()=>won()?Math.max(10,120-20*S.g.length-10*S.h):0;
-const lim=()=>{const y=cur().year;return[Math.max(A,...S.g.filter(g=>g<y).map(g=>g+1)),Math.min(B,...S.g.filter(g=>g>y).map(g=>g-1))]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function fresh(o={}){let seen=o.seen||[];let pool=P.filter(p=>!seen.includes(p.id));if(pool.length<N){seen=[];pool=P.filter(p=>!(o.ids||[]).includes(p.id));if(pool.length<N)pool=[...P]}
- const ys=[],pick=mix([...pool]).filter(p=>!ys.includes(p.year)&&ys.push(p.year));const ids=pick.slice(0,N).map(p=>p.id); // v eni igri se letnica ne ponovi
- return{ids,seen:[...seen,...ids],log:[],r:0,g:[],h:0,sum:0,best:o.best||0,v:null}}
-function setY(v){v=Math.min(B,Math.max(A,Math.round(v)||A));$('y').value=$('sl').value=S.v=v}
-function draw(){const c=cur(),d=done(),[lo,hi]=lim(),pc=v=>(v-A)/(B-A)*100+'%';
- $('stat').textContent=pt(S.sum+(d?pts():0))+(S.best?` · rekord ${S.best}`:'');
- const log=[...(S.log||[])];if(d)log[S.r]=won();
- $('dots').innerHTML=S.ids.map((_,i)=>`<div class="round-dot ${log[i]===true?'ok':log[i]===false?'no':''} ${i===S.r?'current':''}">${i+1}</div>`).join('');
- $('dots').setAttribute('aria-label',`Naslovnica ${S.r+1} od ${S.ids.length}`);
- if($('pic').getAttribute('src')!==c.src)$('pic').src=$('big').src=c.src;
- $('paper').textContent=c.paper;const n=MAX-S.g.length;
- $('left').textContent=d?'':`Katerega leta je izšel? Še ${tr(n)}.`;
- $('tries').innerHTML=Array.from({length:MAX},(_,i)=>{const g=S.g[i];if(g==null)return d?'':`<li class="${i===S.g.length?'next':'no'}">${i+1}. poskus</li>`;
-  if(g===c.year)return`<li class="ok">${ic('check')}<b>${g}</b>Zadetek</li>`;const near=Math.abs(g-c.year)<=3?', čisto blizu':'';
-  return`<li class="${g<c.year?'up':'down'}">${ic(g<c.year?'up':'down')}<b>${g}</b>${g<c.year?'Letnica je višja':'Letnica je nižja'}${near}</li>`}).join('');
- $('f').hidden=d;$('hb').hidden=d&&!S.h;$('hint').hidden=d;$('end').hidden=$('facts').hidden=!d;
- $('lo').textContent=A;$('hi').textContent=B;$('mid').textContent=`Možno: ${lo}–${hi}`;$('span').style.left=pc(lo);$('span').style.width=(hi-lo)/(B-A)*100+'%';
- $('marks').innerHTML=S.g.map(g=>`<i style="left:${pc(g)}"></i>`).join('');
- $('hints').replaceChildren(...c.hints.slice(0,S.h).map(t=>{const l=document.createElement('li');l.textContent=t;return l}));
- const k=c.hints.length-S.h;$('hint').disabled=!k;$('hint').textContent=k?`Namig (−10 točk, še ${k})`:'Ni več namigov';
- if(S.v==null)setY((A+B)/2);else setY(S.v);
- if(d){const last=S.r===S.ids.length-1,t=S.sum+pts(),w=won();
-  $('verdict').className='verdict '+(w?S.g.length===1?'v-gold':'v-hot':'v-timeout');
-  $('tag').textContent=w?`Zadetek v ${S.g.length}. poskusu`:'Tokrat ni šlo. Pravilna letnica je';
-  $('ans').textContent=c.year;$('res').textContent=`${c.date} · ${pt(pts())}`;
-  $('total').textContent=last?`Končni rezultat: ${t} od ${100*S.ids.length}${t>S.best?', nov rekord!':''}`:'';
-  $('about').textContent=c.about;$('story').textContent=c.story;$('next').textContent=last?'Nova igra':'Naslednja naslovnica'}
- save()}
-const say=t=>$('msg').textContent=t;
-$('f').onsubmit=e=>{e.preventDefault();if(done())return;const v=+$('y').value,[lo,hi]=lim();
- if(!Number.isInteger(v)||v<A||v>B)return say(`Vpiši letnico med ${A} in ${B}.`);
- if(v<lo||v>hi)return say(`To je že izključeno. Letnica je med ${lo} in ${hi}.`);
- S.g.push(v);const y=cur().year;if(!done()){const[a,b]=lim();setY(v<y?Math.min(b,Math.max(a,v+5)):Math.max(a,Math.min(b,v-5)));say(v<y?'Višje. Časopis je novejši.':'Nižje. Časopis je starejši.')}else say('');
- draw();if(done())$('facts').scrollIntoView({block:innerWidth<=760?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
-$('hint').onclick=()=>{S.h++;draw()};
-$('next').onclick=()=>{const t=S.sum+pts();if(S.r===S.ids.length-1){S.best=Math.max(S.best,t);S=fresh(S)}else Object.assign(S,{log:[...(S.log||[]).slice(0,S.r),won()],sum:t,r:S.r+1,g:[],h:0,v:null});say('');draw();scrollTo(0,0);$('win').focus({preventScroll:true})};
-$('sl').oninput=e=>setY(e.target.value);
-$('y').oninput=e=>{const v=+e.target.value;if(v>=A&&v<=B){$('sl').value=S.v=v}};
-$('minus').onclick=()=>setY(+$('y').value-1);$('plus').onclick=()=>setY(+$('y').value+1);
-let z=1;const pan=$('pan');
-function zoom(n){n=Math.min(4,Math.max(1,n));const cx=(pan.scrollLeft+pan.clientWidth/2)/pan.scrollWidth,cy=(pan.scrollTop+pan.clientHeight/2)/pan.scrollHeight;z=n;$('big').style.width=Math.min(pan.clientWidth,900)*z+'px';pan.scrollLeft=cx*pan.scrollWidth-pan.clientWidth/2;pan.scrollTop=cy*pan.scrollHeight-pan.clientHeight/2}
-$('win').onclick=()=>{if(!P.length)return;$('dlg').showModal();z=1;zoom(innerWidth<680?2:1);pan.scrollTo(0,0)};
-$('zi').onclick=()=>zoom(z*1.4);$('zo').onclick=()=>zoom(z/1.4);$('zc').onclick=()=>$('dlg').close();
-let dr;pan.onpointerdown=e=>{if(e.pointerType==='mouse'){dr=[e.clientX+pan.scrollLeft,e.clientY+pan.scrollTop];pan.setPointerCapture(e.pointerId);e.preventDefault()}};
-pan.onpointermove=e=>{if(dr)pan.scrollTo(dr[0]-e.clientX,dr[1]-e.clientY)};pan.onpointerup=pan.onpointercancel=()=>dr=0;
-// Tema je skupna z glavno igro; shranimo jo le v že obstoječe stanje
-$('theme').onclick=()=>{const l=document.documentElement.dataset.theme!=='light';if(l)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;
- try{const k='letnica_si_state_v2',o=JSON.parse(localStorage.getItem(k));if(o){o.theme=l?'light':'dark';localStorage.setItem(k,JSON.stringify(o))}}catch{}};
-const start=async d=>{try{P=await(await fetch('naslovnice/pages.json')).json()}catch{$('paper').textContent='Časopisov ni bilo mogoče naložiti. Osveži stran.';return}
- A=Math.min(1840,...P.map(p=>p.year));B=Math.max(1950,...P.map(p=>p.year));
- for(const i of['y','sl']){$(i).min=A;$(i).max=B}
- S=d?.ids?d:null;if(!S)try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(!S?.ids?.every(i=>P.some(p=>p.id===i))||S.ids.length<Math.min(N,P.length))S=fresh(S||{});draw()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
-}
+// Naslovnice: dnevna naslovnica in prosta igra (ugibanje letnice v petih poskusih)
+(() => {
+  const N = globalThis.CasolovNaslovnice;
+  const $ = (i) => document.getElementById(i);
+  const { MAX, MIN_YEAR: A, MAX_YEAR: B } = N;
+  const ROUNDS = 5;
+  const KEY = "letnica-v1"; // prosta igra
+  const MAIN = "letnica_si_state_v2"; // stanje glavne igre: tema in dnevni niz
+  const ic = (n) => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const form = (n, a) => a[n % 100 === 1 ? 0 : n % 100 === 2 ? 1 : n % 100 === 3 || n % 100 === 4 ? 2 : 3];
+  const pt = (n) => `${n} ${form(n, ["točka", "točki", "točke", "točk"])}`;
+  const load = (k) => {
+    try {
+      return JSON.parse(localStorage.getItem(k));
+    } catch {
+      return null;
+    }
+  };
+  const store = (k, v) => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch {
+      /* zasebni način: igra deluje do osvežitve */
+    }
+  };
+
+  let P = []; // naslovnice
+  let S = null; // prosta igra
+  let D = N.read(); // dnevne igre in zbirka
+  let day = N.dateKey();
+  let mode = "d"; // "d" = naslovnica dneva, "f" = prosta igra
+
+  const today = () => D.days[day];
+  const G = () => (mode === "d" ? today() : S); // trenutna igra: g = poskusi, h = namigi, v = izbrana letnica
+  const page = (id) => P.find((p) => p.id === id);
+  const cur = () => page(mode === "d" ? today().id : S.ids[S.r]);
+  const over = (id, g) => g.includes(page(id).year) || g.length >= MAX;
+  const won = () => G().g.includes(cur().year);
+  const done = () => over(cur().id, G().g);
+  const pts = () => N.points(won(), G().g.length, G().h);
+  const lim = () => {
+    const y = cur().year;
+    return [Math.max(A, ...G().g.filter((g) => g < y).map((g) => g + 1)), Math.min(B, ...G().g.filter((g) => g > y).map((g) => g - 1))];
+  };
+  const save = () => {
+    store(KEY, S);
+    store(N.STORE, D);
+  };
+
+  // ------------------------------------------------------------ začetek igre
+  function openDay() {
+    day = N.dateKey();
+    if (!D.days[day] || !page(D.days[day].id)) D.days[day] = { id: N.dailyId(day), g: [], h: 0, v: null };
+  }
+  const dailyOpen = () => !over(today().id, today().g);
+
+  function mix(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  // Prosta igra ne pokaže današnje naslovnice, dokler dnevna igra ni končana
+  function fresh(o) {
+    o = o || {};
+    const all = P.filter((p) => !dailyOpen() || p.id !== today().id);
+    const old = o.seen || [];
+    const unseen = all.filter((p) => !old.includes(p.id));
+    const rest = all.filter((p) => old.includes(p.id) && !(o.ids || []).includes(p.id));
+    const years = [];
+    const ids = [...mix(unseen), ...mix(rest)] // najprej še nevidene
+      .filter((p) => !years.includes(p.year) && years.push(p.year)) // v eni igri se letnica ne ponovi
+      .slice(0, ROUNDS)
+      .map((p) => p.id);
+    const seen = unseen.every((p) => ids.includes(p.id)) ? [] : old; // vse videne: nov krog
+    return { ids, seen: [...seen, ...ids], log: [], r: 0, g: [], h: 0, sum: 0, best: o.best || 0, v: null };
+  }
+
+  // ------------------------------------------------------------------- izris
+  function setY(v) {
+    v = Math.min(B, Math.max(A, Math.round(v) || A));
+    $("y").value = $("sl").value = G().v = v;
+  }
+
+  function hintItem(h, i) {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" aria-label="Povečaj izrezek"><img alt="Izrezek iz časopisa, stran ${h.page}" width="${h.w}" height="${h.h}" /></button><p></p>`;
+    li.querySelector("img").src = h.img;
+    li.querySelector("p").textContent = h.text;
+    li.querySelector("button").onclick = () => zoomOpen(h.img, Math.min(1.6, 900 / h.w + 0.4));
+    li.dataset.n = i + 1;
+    return li;
+  }
+
+  function streak() {
+    const m = load(MAIN) || {};
+    return m.lastCompletedDate === day || m.lastCompletedDate === N.shiftKey(day, -1) ? m.streak || 0 : 0;
+  }
+
+  function draw() {
+    const c = cur(), s = G(), d = done(), daily = mode === "d", [lo, hi] = lim();
+    const pc = (v) => ((v - A) / (B - A)) * 100 + "%";
+    for (const [id, on] of [["tab-d", daily], ["tab-f", !daily]]) {
+      $(id).classList.toggle("active", on);
+      $(id).setAttribute("aria-pressed", on);
+    }
+
+    $("dots").hidden = daily;
+    if (daily) {
+      const n = streak();
+      $("stat").textContent = `Naslovnica #${N.dayNumber(day)}` + (n ? ` · niz ${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}` : "");
+    } else {
+      $("stat").textContent = pt(S.sum + (d ? pts() : 0)) + (S.best ? ` · rekord ${S.best}` : "");
+      const log = [...S.log];
+      if (d) log[S.r] = won();
+      $("dots").innerHTML = S.ids.map((_, i) => `<div class="round-dot ${log[i] === true ? "ok" : log[i] === false ? "no" : ""} ${i === S.r ? "current" : ""}">${i + 1}</div>`).join("");
+      $("dots").setAttribute("aria-label", `Naslovnica ${S.r + 1} od ${S.ids.length}`);
+    }
+
+    if ($("pic").getAttribute("src") !== c.src) $("pic").src = c.src;
+    $("paper").textContent = c.paper;
+    const n = MAX - s.g.length;
+    $("left").textContent = d ? "" : `Katerega leta je izšel? Še ${n} ${form(n, ["poskus", "poskusa", "poskusi", "poskusov"])}.`;
+    $("tries").innerHTML = Array.from({ length: MAX }, (_, i) => {
+      const g = s.g[i];
+      if (g == null) return d ? "" : `<li class="${i === s.g.length ? "next" : "no"}">${i + 1}. poskus</li>`;
+      if (g === c.year) return `<li class="ok">${ic("check")}<b>${g}</b>Zadetek</li>`;
+      const up = g < c.year;
+      return `<li class="${up ? "up" : "down"}">${ic(up ? "up" : "down")}<b>${g}</b>Letnica je ${up ? "višja" : "nižja"}${Math.abs(g - c.year) <= 3 ? ", čisto blizu" : ""}</li>`;
+    }).join("");
+
+    $("f").hidden = d;
+    $("end").hidden = $("facts").hidden = !d;
+    $("lo").textContent = A;
+    $("hi").textContent = B;
+    $("mid").textContent = `Možno: ${lo}–${hi}`;
+    $("span").style.left = pc(lo);
+    $("span").style.width = ((hi - lo) / (B - A)) * 100 + "%";
+    $("marks").innerHTML = s.g.map((g) => `<i style="left:${pc(g)}"></i>`).join("");
+
+    // Po koncu se pokažejo vsi izrezki, tudi neuporabljeni
+    const shown = d ? N.HINTS : s.h;
+    const box = $("hints");
+    if (box.dataset.k !== c.id || box.children.length > shown) {
+      box.replaceChildren();
+      box.dataset.k = c.id;
+    }
+    for (let i = box.children.length; i < shown; i++) box.append(hintItem(c.hints[i], i));
+    $("hints-t").hidden = !d;
+    if (d) $("facts").append($("clips"));
+    else $("hintbox").prepend($("clips"));
+    $("hintbox").hidden = d;
+    const k = N.HINTS - s.h;
+    $("hint").hidden = d;
+    $("hint").disabled = !k;
+    $("hint").textContent = k ? `Pokaži izrezek iz časopisa (−10 točk, še ${k})` : "Ni več namigov";
+
+    setY(s.v == null ? (A + B) / 2 : s.v);
+    if (d) drawEnd(c, s, daily);
+    drawCollection();
+    save();
+  }
+
+  function drawEnd(c, s, daily) {
+    const w = won(), last = !daily && S.r === S.ids.length - 1, t = daily ? 0 : S.sum + pts();
+    $("verdict").className = "verdict " + (w ? (s.g.length === 1 ? "v-gold" : "v-hot") : "v-timeout");
+    $("tag").textContent = w ? `Zadetek v ${s.g.length}. poskusu` : "Tokrat ni šlo. Pravilna letnica je";
+    $("ans").textContent = c.year;
+    $("res").textContent = `${c.date} · ${pt(pts())}`;
+    $("total").textContent = last ? `Končni rezultat: ${t} od ${100 * S.ids.length}${t > S.best ? ", nov rekord!" : ""}` : "";
+    $("about").textContent = c.about;
+    $("story").textContent = c.story;
+    $("daily-end").hidden = !daily;
+    $("next").textContent = daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
+    $("next").className = daily ? "btn-secondary-action" : "btn-next-round";
+    if (daily) {
+      $("emo").textContent = N.emojis(c.year, s.g);
+      tick();
+      drawRooms();
+    }
+  }
+
+  function drawCollection() {
+    const n = P.filter((p) => D.found[p.id]).length;
+    $("coll-n").textContent = `${n} od ${P.length}`;
+    const key = Object.keys(D.found).join();
+    if ($("coll").dataset.k !== key) {
+      $("coll").innerHTML = N.cards(P, D.found);
+      $("coll").dataset.k = key;
+    }
+  }
+
+  // -------------------------------------------------------- povezava s Časolovom
+  function finished() {
+    const c = cur();
+    if (won()) D.found[c.id] = D.found[c.id] || N.dateKey();
+    if (mode !== "d") return;
+    Object.assign(today(), { p: pts(), w: won() });
+    // Naslovnica dneva podaljša isti niz kot dnevni izziv; dan šteje le enkrat
+    if (day === N.dateKey()) {
+      const m = load(MAIN) || {};
+      if (m.lastCompletedDate !== day) {
+        m.streak = m.lastCompletedDate === N.shiftKey(day, -1) ? (m.streak || 0) + 1 : 1;
+        m.lastCompletedDate = day;
+        store(MAIN, m);
+      }
+    }
+    save();
+    sendResults();
+  }
+
+  let sending = false;
+  async function sendResults() {
+    const player = load("casolov_player");
+    if (!player || !player.token || sending) return;
+    sending = true;
+    for (const key of [N.shiftKey(N.dateKey(), -1), N.dateKey()]) {
+      const r = D.days[key];
+      if (!r || r.sent || !page(r.id) || !over(r.id, r.g)) continue;
+      try {
+        const res = await fetch("/api/naslovnica", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-casolov-player": player.token },
+          body: JSON.stringify({ date: key, guesses: r.g, hints: r.h })
+        });
+        if (res.ok && (await res.json()).result) {
+          r.sent = true;
+          store(N.STORE, D);
+        }
+      } catch {
+        /* poskusimo ob naslednjem obisku */
+      }
+    }
+    sending = false;
+    if (mode === "d" && done()) drawRooms();
+  }
+
+  function drawRooms() {
+    const player = load("casolov_player");
+    const room = load("casolov_last_room");
+    $("rooms").href = player && room ? `/#soba-${room}` : "/#sobe";
+    $("rooms").textContent = today().sent ? "Rezultat je v tvojih sobah. Primerjaj se s prijatelji" : "Tekmuj s prijatelji v zasebni sobi";
+  }
+
+  function tick() {
+    const now = new Date();
+    const min = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 60000);
+    $("timer").textContent = `Nova naslovnica čez ${min >= 60 ? `${Math.floor(min / 60)} h ` : ""}${min % 60} min`;
+  }
+  function dayCheck() {
+    if (!P.length) return;
+    if (N.dateKey() !== day && (mode === "f" || done() || !today().g.length)) {
+      openDay();
+      if (S.ids.slice(S.r).includes(today().id) && dailyOpen()) S = fresh(S);
+      say("");
+      draw();
+    } else if (mode === "d" && done()) tick();
+  }
+  setInterval(dayCheck, 30000);
+  document.addEventListener("visibilitychange", () => document.hidden || dayCheck());
+
+  // ------------------------------------------------------------------ dejanja
+  const say = (t) => ($("msg").textContent = t);
+  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  $("f").onsubmit = (e) => {
+    e.preventDefault();
+    if (done()) return;
+    const v = +$("y").value, [lo, hi] = lim(), y = cur().year;
+    if (!Number.isInteger(v) || v < A || v > B) return say(`Vpiši letnico med ${A} in ${B}.`);
+    if (v < lo || v > hi) return say(`To je že izključeno. Letnica je med ${lo} in ${hi}.`);
+    G().g.push(v);
+    if (!done()) {
+      const [a, b] = lim();
+      setY(v < y ? Math.min(b, Math.max(a, v + 5)) : Math.max(a, Math.min(b, v - 5)));
+      say(v < y ? "Višje. Časopis je novejši." : "Nižje. Časopis je starejši.");
+    } else {
+      say("");
+      finished();
+    }
+    draw();
+    if (done()) $("end").scrollIntoView({ block: innerWidth <= 760 ? "start" : "nearest", behavior: calm() ? "auto" : "smooth" });
+  };
+  $("hint").onclick = () => {
+    if (G().h >= N.HINTS || done()) return;
+    G().h++;
+    draw();
+    $("hints").lastElementChild.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+  };
+  function show(m) {
+    mode = m;
+    say("");
+    draw();
+    scrollTo(0, 0);
+  }
+  $("tab-d").onclick = () => show("d");
+  $("tab-f").onclick = () => show("f");
+  $("next").onclick = () => {
+    if (mode === "f") {
+      const t = S.sum + pts();
+      if (S.r === S.ids.length - 1) {
+        S.best = Math.max(S.best, t);
+        S = fresh(S);
+      } else Object.assign(S, { log: [...S.log.slice(0, S.r), won()], sum: t, r: S.r + 1, g: [], h: 0, v: null });
+    }
+    show("f");
+    $("win").focus({ preventScroll: true });
+  };
+  $("share").onclick = async () => {
+    const s = today(), h = s.h;
+    const text = `Časolov · Naslovnica #${N.dayNumber(day)}\n${$("emo").textContent} ${won() ? s.g.length : "X"}/${MAX}${h ? ` · ${h} ${form(h, ["namig", "namiga", "namigi", "namigov"])}` : ""}\nhttps://casolov.si/naslovnice`;
+    const label = $("share-t");
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try {
+        return await navigator.share({ text });
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      label.textContent = "Skopirano, prilepi prijateljem";
+    } catch {
+      label.textContent = "Kopiranje ni uspelo";
+    }
+    setTimeout(() => (label.textContent = "Deli rezultat"), 2500);
+  };
+  $("sl").oninput = (e) => setY(e.target.value);
+  $("y").oninput = (e) => {
+    const v = +e.target.value;
+    if (v >= A && v <= B) $("sl").value = G().v = v;
+  };
+  $("minus").onclick = () => setY(+$("y").value - 1);
+  $("plus").onclick = () => setY(+$("y").value + 1);
+
+  // ------------------------------------------------------------------- povečava
+  let z = 1, drag = null;
+  const pan = $("pan");
+  function zoom(n) {
+    n = Math.min(4, Math.max(0.6, n));
+    const cx = (pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth, cy = (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight;
+    z = n;
+    $("big").style.width = Math.min(pan.clientWidth, 900) * z + "px";
+    pan.scrollLeft = cx * pan.scrollWidth - pan.clientWidth / 2;
+    pan.scrollTop = cy * pan.scrollHeight - pan.clientHeight / 2;
+  }
+  function zoomOpen(src, level) {
+    $("big").src = src;
+    $("dlg").showModal();
+    zoom(level);
+    pan.scrollTo(0, 0);
+  }
+  $("win").onclick = () => P.length && zoomOpen(cur().src, innerWidth < 680 ? 2 : 1);
+  $("zi").onclick = () => zoom(z * 1.4);
+  $("zo").onclick = () => zoom(z / 1.4);
+  $("zc").onclick = () => $("dlg").close();
+  pan.onpointerdown = (e) => {
+    if (e.pointerType !== "mouse") return;
+    drag = [e.clientX + pan.scrollLeft, e.clientY + pan.scrollTop];
+    pan.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  pan.onpointermove = (e) => drag && pan.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY);
+  pan.onpointerup = pan.onpointercancel = () => (drag = null);
+
+  // Tema je skupna z glavno igro
+  $("theme").onclick = () => {
+    const root = document.documentElement, light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light";
+    else delete root.dataset.theme;
+    store(MAIN, { ...(load(MAIN) || {}), theme: light ? "light" : "dark" });
+  };
+
+  async function start(kept) {
+    try {
+      P = await (await fetch("naslovnice/pages.json")).json();
+    } catch {
+      $("paper").textContent = "Časopisov ni bilo mogoče naložiti. Osveži stran.";
+      return;
+    }
+    for (const i of ["y", "sl"]) {
+      $(i).min = A;
+      $(i).max = B;
+    }
+    if (kept && kept.D) {
+      D = kept.D;
+      mode = kept.mode;
+    }
+    openDay();
+    S = (kept && kept.S) || load(KEY);
+    if (!S || !Array.isArray(S.ids) || S.ids.length !== ROUNDS || !S.ids.every(page) || !S.log || (dailyOpen() && S.ids.slice(S.r).includes(today().id))) S = fresh(S);
+    draw();
+    sendResults();
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode }));
+  if (hot && hot.ready) hot.ready(start);
+  else start(hot && hot.data);
+})();

@@ -1,0 +1,68 @@
+// Naslovnice: skupna pravila za stran /naslovnice, glavno igro in strežnik (worker)
+(() => {
+  // Dan, ko izide naslovnica #1
+  const EPOCH = "2026-12-28";
+  // Vrstni red dnevnih naslovnic. Nove dodaj NA KONEC: pridejo na vrsto takoj, ko
+  // se obstoječe iztečejo; ko zmanjka novih, se seznam začne znova.
+  const ORDER = [
+    "stajerc", "brencelj", "kmetski", "slovenec-a", "soca", "ptujski", "skrat", "gospodar", "edinost",
+    "novadoba", "dom", "narod", "dolenjske", "slovenka", "murska", "novice", "naprej"
+  ];
+  const MAX = 5; // poskusov
+  const HINTS = 3;
+  const MIN_YEAR = 1840;
+  const MAX_YEAR = 1950;
+  const STORE = "casolov_naslovnice"; // { days: { datum: { id, g, h, p, w, sent } }, found: { id: datum } }
+
+  const utc = (key) => {
+    const [y, m, d] = key.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const shiftKey = (key, days) => new Date(utc(key) + days * 86400000).toISOString().slice(0, 10);
+  const dayNumber = (key) => Math.round((utc(key) - utc(EPOCH)) / 86400000) + 1;
+  const dailyId = (key) => {
+    const n = dayNumber(key) - 1;
+    return ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length];
+  };
+
+  const points = (won, guesses, hints) => (won ? Math.max(10, 120 - 20 * guesses - 10 * hints) : 0);
+  const emojis = (year, guesses) => guesses.map((g) => (g === year ? "✅" : g < year ? "⬆️" : "⬇️")).join("") + (guesses.includes(year) ? "" : "❌");
+
+  // Preveri in točkuje končano igro; ob neveljavnih podatkih vrne null
+  function score(year, guesses, hints) {
+    if (!Array.isArray(guesses) || guesses.length < 1 || guesses.length > MAX) return null;
+    if (!Number.isInteger(hints) || hints < 0 || hints > HINTS) return null;
+    if (guesses.some((g) => !Number.isInteger(g) || g < MIN_YEAR || g > MAX_YEAR)) return null;
+    const hit = guesses.indexOf(year);
+    if (hit === -1 ? guesses.length !== MAX : hit !== guesses.length - 1) return null;
+    const won = hit !== -1;
+    return { won, points: points(won, guesses.length, hints), emojis: emojis(year, guesses) };
+  }
+
+  function read() {
+    let o = null;
+    try {
+      o = JSON.parse(localStorage.getItem(STORE));
+    } catch {
+      /* zasebni način */
+    }
+    return { days: (o && o.days) || {}, found: (o && o.found) || {} };
+  }
+
+  // Kartice zbirke (stran Naslovnice in okno Zbirka v glavni igri)
+  // Neodkritih ne naštejemo, ker bi mesto med letnicami izdajalo odgovor
+  function cards(pages, found) {
+    const have = pages.filter((p) => found[p.id]).sort((a, b) => a.year - b.year);
+    const left = pages.length - have.length;
+    const word = left % 100 === 1 ? "neodkrit časopis" : left % 100 === 2 ? "neodkrita časopisa" : left % 100 === 3 || left % 100 === 4 ? "neodkriti časopisi" : "neodkritih časopisov";
+    return (
+      have
+        .map((p) => `<article class="coll-card"><img class="coll-thumb coll-photo" src="/${p.mini}" alt="" loading="lazy" /><div class="coll-body"><div class="coll-year">${p.year}</div><div class="coll-name">${p.paper}</div></div></article>`)
+        .join("") +
+      (left ? `<article class="coll-card locked"><div class="coll-thumb coll-photo" aria-hidden="true">?</div><div class="coll-body"><div class="coll-year">še ${left}</div><div class="coll-name">${word}</div></div></article>` : "")
+    );
+  }
+
+  globalThis.CasolovNaslovnice = { EPOCH, ORDER, MAX, HINTS, MIN_YEAR, MAX_YEAR, STORE, dateKey, shiftKey, dayNumber, dailyId, points, emojis, score, read, cards };
+})();

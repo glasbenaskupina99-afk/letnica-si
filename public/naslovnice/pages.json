@@ -5,27 +5,32 @@
   "year": 1873,
   "date": "14. oktober 1873",
   "hints": [
-   "Cene so v goldinarjih in krajcarjih. Krona ju je v Avstro-Ogrski začela nadomeščati leta 1892.",
-   "Uvodnik kritizira Slovenski narod, ki je takrat izhajal že nekaj let. Ustanovljen je bil leta 1868.",
-   "Istega leta je bila na Dunaju svetovna razstava, maja pa je tam počil borzni balon."
+   {
+    "img": "naslovnice/namigi/slovenec-a-1.jpg",
+    "w": 819,
+    "h": 522,
+    "page": 4,
+    "text": "Premog prodajajo na cente. Metrske mere so v Avstriji obvezne od leta 1876."
+   },
+   {
+    "img": "naslovnice/namigi/slovenec-a-2.jpg",
+    "w": 837,
+    "h": 492,
+    "page": 4,
+    "text": "»Z današnjim dnevom« začenja izhajati nov list. Njegov tekmec, Slovenski narod, izhaja od leta 1868."
+   },
+   {
+    "img": "naslovnice/namigi/slovenec-a-3.jpg",
+    "w": 834,
+    "h": 297,
+    "page": 4,
+    "text": "Zakonca praznujeta šestdesetletnico, piše pa tudi, kdaj sta se poročila. Zdaj moraš samo še seštevati."
+   }
   ],
   "src": "naslovnice/img/slovenec-a.jpg",
   "about": "Slovenec je nastal kot katoliški odgovor na liberalni Slovenski narod. Julija 1883 je postal dnevnik, leta 1945 pa ga je nova oblast ukinila. To je njegova prva številka, »List na ogled«.",
-  "story": "V podlistku beremo o ponarejevalcih desetakov pri Litiji. Na sled so jim prišli, ko je neka ženska s ponarejenim denarjem hotela plačati davek. Jože Veber, ki je bankovce tiskal, je dobil 15 let težke ječe."
- },
- {
-  "id": "laibacher",
-  "paper": "Laibacher Zeitung",
-  "year": 1859,
-  "date": "5. november 1859",
-  "hints": [
-   "To je uradni list dežele Kranjske. Slovenskega dnevnika takrat še ni bilo.",
-   "Uredba uvaja potne karte za potovanja med nemškimi državami. Nemčija se je združila šele leta 1871.",
-   "Istega leta je Avstrija izgubila bitko pri Solferinu in z njo Lombardijo."
-  ],
-  "src": "naslovnice/img/laibacher.jpg",
-  "about": "Laibacher Zeitung je izhajala od leta 1784 do konca oktobra 1918. Ugasnila je skupaj z Avstro-Ogrsko.",
-  "story": "Uredba uvaja potne karte. Žene, otroci in služabniki na skupnem potovanju svoje niso potrebovali, saj je zanje veljala karta moža, staršev ali gospodarja."
+  "story": "V podlistku beremo o ponarejevalcih desetakov pri Litiji. Na sled so jim prišli, ko je neka ženska s ponarejenim denarjem hotela plačati davek. Jože Veber, ki je bankovce tiskal, je dobil 15 let težke ječe.",
+  "mini": "naslovnice/mini/slovenec-a.jpg"
  },
  {
   "id": "narod",
@@ -33,13 +38,32 @@
   "year": 1868,
   "date": "15. september 1868",
   "hints": [
-   "Časopis izhaja v Mariboru. V Ljubljano se je preselil leta 1872.",
-   "Članek omenja tabor v Ljutomeru. Bil je prvi v nizu slovenskih taborov, ki so se zvrstili do leta 1871.",
-   "Slovenski narod je začel izhajati prav tega leta."
+   {
+    "img": "naslovnice/namigi/narod-1.jpg",
+    "w": 1000,
+    "h": 186,
+    "page": 4,
+    "text": "Na borzi trgujejo s posojilom iz leta 1860, cene pa so v goldinarjih."
+   },
+   {
+    "img": "naslovnice/namigi/narod-2.jpg",
+    "w": 1000,
+    "h": 124,
+    "page": 4,
+    "text": "Garibaldi je še živ in piše volivcem. Umrl je leta 1882."
+   },
+   {
+    "img": "naslovnice/namigi/narod-3.jpg",
+    "w": 1000,
+    "h": 86,
+    "page": 4,
+    "text": "»Ko bi se primerila vojska med Prusijo in Francijo«, ugiba list. Vojna je res izbruhnila julija 1870."
+   }
   ],
   "src": "naslovnice/img/narod.jpg",
   "about": "Slovenski narod je začel izhajati v Mariboru. Leta 1872 se je preselil v Ljubljano, leto pozneje pa je postal prvi slovenski dnevnik.",
-  "story": "Uvodnik ocenjuje osnutek zakona o slovenščini v šolah in uradih na Kranjskem. Slovenščino bi v gimnazije uvajali razred za razredom, zato se pisec jezi, da bo tam v celoti »še le čez 8 let«."
+  "story": "Uvodnik ocenjuje osnutek zakona o slovenščini v šolah in uradih na Kranjskem. Slovenščino bi v gimnazije uvajali razred za razredom, zato se pisec jezi, da bo tam v celoti »še le čez 8 let«.",
+  "mini": "naslovnice/mini/narod.jpg"
  },
  {
   "id": "brencelj",
@@ -47,27 +71,32 @@
   "year": 1871,
   "date": "1871, 9. številka",
   "hints": [
-   "Cene so v goldinarjih in krajcarjih. Krona ju je v Avstro-Ogrski začela nadomeščati leta 1892.",
-   "Satirični list je leta 1869 ustanovil pisatelj Jakob Alešovec. To je eden zgodnjih letnikov.",
-   "Istega leta je bilo razglašeno Nemško cesarstvo, v Parizu pa je izbruhnila komuna."
+   {
+    "img": "naslovnice/namigi/brencelj-1.jpg",
+    "w": 1000,
+    "h": 901,
+    "page": 8,
+    "text": "Gospodinja Slovenija kaže Hohenwartu in Habietinku, kaj so ji kozli naredili z zeljem. Vlada grofa Hohenwarta je trajala manj kot leto dni."
+   },
+   {
+    "img": "naslovnice/namigi/brencelj-2.jpg",
+    "w": 1000,
+    "h": 147,
+    "page": 7,
+    "text": "Satirični abecednik pri črki N zbada Napoleona III. Prestol je izgubil septembra 1870."
+   },
+   {
+    "img": "naslovnice/namigi/brencelj-3.jpg",
+    "w": 1000,
+    "h": 376,
+    "page": 8,
+    "text": "Admiral Tegetthoff, zmagovalec pomorske bitke pri Visu leta 1866, pravkar prihaja v nebesa. Umrl je le pet let po bitki."
+   }
   ],
   "src": "naslovnice/img/brencelj.jpg",
   "about": "Brencelj je imel težave z oblastjo že v prvem letu. Številke so mu zaplenili, urednik Jakob Alešovec pa se je moral zagovarjati pred poroto.",
-  "story": "Šala se začne že v glavi časopisa. List izhaja dvakrat na mesec, »kedar ga prebere in ne konfiscira policija«. Kdor ga bere, a ga ni kupil, bo »ostro kaznovan«."
- },
- {
-  "id": "marburger",
-  "paper": "Marburger Zeitung",
-  "year": 1873,
-  "date": "8. oktober 1873",
-  "hints": [
-   "Mariborski časopis v nemščini. Začel je izhajati leta 1862, sprva pod drugim imenom.",
-   "Kot predsednik Francije je omenjen Mac Mahon. Položaj je opravljal do leta 1879.",
-   "Istega meseca so bile prve neposredne volitve v dunajski državni zbor."
-  ],
-  "src": "naslovnice/img/marburger.jpg",
-  "about": "Časopis je izhajal od leta 1862 do 1945 in večkrat zamenjal ime. V Kraljevini Jugoslaviji se je od leta 1929 imenoval Mariborer Zeitung.",
-  "story": "Dopis opisuje buren volilni shod v Mahrenbergu, današnjih Radljah ob Dravi. Prepirali so se privrženci dveh kandidatov, čeprav sta bila oba liberalca."
+  "story": "Šala se začne že v glavi časopisa. List izhaja dvakrat na mesec, »kedar ga prebere in ne konfiscira policija«. Kdor ga bere, a ga ni kupil, bo »ostro kaznovan«.",
+  "mini": "naslovnice/mini/brencelj.jpg"
  },
  {
   "id": "edinost",
@@ -75,13 +104,32 @@
   "year": 1882,
   "date": "16. september 1882",
   "hints": [
-   "Tržaški list je začel izhajati leta 1876.",
-   "Omenjena sta prestolonaslednik Rudolf in Štefanija. Poročila sta se leta 1881, Rudolf pa je umrl leta 1889.",
-   "Trst se je Habsburžanom podredil v drugi polovici 14. stoletja. Pesem slavi pet stoletij od takrat."
+   {
+    "img": "naslovnice/namigi/edinost-1.jpg",
+    "w": 828,
+    "h": 330,
+    "page": 4,
+    "text": "Električna luč na tržaški razstavi je tako nova, da inženir med popravilom ne preživi dotika obeh žic. Edison je svojo žarnico predstavil leta 1879."
+   },
+   {
+    "img": "naslovnice/namigi/edinost-2.jpg",
+    "w": 822,
+    "h": 135,
+    "page": 3,
+    "text": "Prestolonaslednik Rudolf potuje s soprogo Štefanijo. Poročila sta se maja 1881, umrl je leta 1889."
+   },
+   {
+    "img": "naslovnice/namigi/edinost-3.jpg",
+    "w": 828,
+    "h": 720,
+    "page": 3,
+    "text": "Angleži pri Tel-el-Kebiru premagajo Arabi pašo in zasedejo Egipt. Njihova vojska je tam ostala več kot sedemdeset let, vse do leta 1956."
+   }
   ],
   "src": "naslovnice/img/edinost.jpg",
   "about": "Edinost je najprej izhajala vsakih štirinajst dni, pozneje pa kot dnevnik. Bila je glas tržaških Slovencev do leta 1928, ko je pod fašizmom morala utihniti.",
-  "story": "Pesem Frana Cegnarja pozdravlja cesarja pred obiskom Trsta. Prav na dan izida so v Ronkah prijeli Guglielma Oberdanka, ki je nameraval cesarja ubiti. Decembra so ga usmrtili."
+  "story": "Pesem Frana Cegnarja pozdravlja cesarja pred obiskom Trsta. Prav na dan izida so v Ronkah prijeli Guglielma Oberdanka, ki je nameraval cesarja ubiti. Decembra so ga usmrtili.",
+  "mini": "naslovnice/mini/edinost.jpg"
  },
  {
   "id": "skrat",
@@ -89,13 +137,32 @@
   "year": 1885,
   "date": "18. julij 1885",
   "hints": [
-   "Cene so v goldinarjih in krajcarjih. Krona ju je v Avstro-Ogrski začela nadomeščati leta 1892.",
-   "Satirični list je začel izhajati leta 1883.",
-   "Istega leta je Karl Benz izdelal svoj prvi avtomobil na bencinski pogon."
+   {
+    "img": "naslovnice/namigi/skrat-1.jpg",
+    "w": 930,
+    "h": 996,
+    "page": 4,
+    "text": "Napis »C. k. pošta« pomeni, da smo v habsburški monarhiji. Škrat zaman čaka na naročnino."
+   },
+   {
+    "img": "naslovnice/namigi/skrat-2.jpg",
+    "w": 798,
+    "h": 546,
+    "page": 2,
+    "text": "List omenja »poslednje turškorusko bojišče«. Vojna med Rusijo in Turčijo se je končala leta 1878."
+   },
+   {
+    "img": "naslovnice/namigi/skrat-3.jpg",
+    "w": 798,
+    "h": 717,
+    "page": 2,
+    "text": "Vse se vrti okoli volitev profesorja Šukljeta. Državni zbor so volili v letih 1879, 1885 in 1891."
+   }
   ],
   "src": "naslovnice/img/skrat.jpg",
   "about": "Škrat je bil kratkega veka: izhajal je le od leta 1883 do 1885. Bralce je zabaval vsako prvo in tretjo soboto v mesecu.",
-  "story": "V zgodbi »Vsi ga radi pijo« prihajajo družinski člani drug za drugim v krčmo po očeta, nato pa ob žganju obsedijo še sami."
+  "story": "V zgodbi »Vsi ga radi pijo« prihajajo družinski člani drug za drugim v krčmo po očeta, nato pa ob žganju obsedijo še sami.",
+  "mini": "naslovnice/mini/skrat.jpg"
  },
  {
   "id": "novice",
@@ -103,27 +170,32 @@
   "year": 1888,
   "date": "23. maj 1888",
   "hints": [
-   "Časopis je leta 1843 začel urejati Janez Bleiweis.",
-   "Bleiweis takrat ni več živ. Umrl je leta 1881.",
-   "To je bilo leto, v katerem so se v Nemčiji zvrstili trije cesarji."
+   {
+    "img": "naslovnice/namigi/novice-1.jpg",
+    "w": 1000,
+    "h": 351,
+    "page": 8,
+    "text": "Žito merijo v hektolitrih, plačujejo pa v goldinarjih. Metrske mere so v Avstriji obvezne od leta 1876."
+   },
+   {
+    "img": "naslovnice/namigi/novice-2.jpg",
+    "w": 1000,
+    "h": 271,
+    "page": 8,
+    "text": "Papež pozdravlja odpravo suženjstva v Braziliji. Bila je zadnja država v Amerikah, ki ga je odpravila."
+   },
+   {
+    "img": "naslovnice/namigi/novice-3.jpg",
+    "w": 1000,
+    "h": 191,
+    "page": 8,
+    "text": "Hudo bolnega nemškega cesarja zdravi doktor Mackenzie. To je Friderik III., ki je vladal samo 99 dni."
+   }
   ],
   "src": "naslovnice/img/novice.jpg",
   "about": "Novice so prvi dve leti tiskali v bohoričici, od leta 1845 pa v gajici. Tako so pomagale uveljaviti pisavo, ki jo uporabljamo še danes.",
-  "story": "Glavna novica je hrošč. Žitni brzec meri 15 milimetrov, podnevi se skriva pod kamenjem, ponoči pa pleza po klasju. Kot škodljivca so ga prvič opazili leta 1812 na Nemškem."
- },
- {
-  "id": "pettauer",
-  "paper": "Pettauer Zeitung",
-  "year": 1891,
-  "date": "21. oktober 1891",
-  "hints": [
-   "Ptujski časopis v nemščini. Cene so še v goldinarjih.",
-   "Članek o plemstvu pravi, da živijo ob koncu devetnajstega stoletja.",
-   "Istega leta so začeli graditi transsibirsko železnico."
-  ],
-  "src": "naslovnice/img/pettauer.jpg",
-  "about": "Tiskar Wilhelm Blanke je leta 1889 začel z oglasnikom Pettauer Localanzeiger in ga že naslednje leto preimenoval. Leta 1894 je list postal politično glasilo ptujskih Nemcev.",
-  "story": "Uvodnik se huduje nad navado, da plemiča za kazen »degradirajo« v navadnega meščana. S tem po piščevem mnenju žalijo meščane."
+  "story": "Glavna novica je hrošč. Žitni brzec meri 15 milimetrov, podnevi se skriva pod kamenjem, ponoči pa pleza po klasju. Kot škodljivca so ga prvič opazili leta 1812 na Nemškem.",
+  "mini": "naslovnice/mini/novice.jpg"
  },
  {
   "id": "slovenka",
@@ -131,13 +203,32 @@
   "year": 1898,
   "date": "26. marec 1898",
   "hints": [
-   "To je prvi slovenski ženski časopis. Izhajal je v Trstu.",
-   "List je začel izhajati leta 1897 in ugasnil leta 1902.",
-   "Septembra istega leta je bila v Ženevi umorjena cesarica Elizabeta."
+   {
+    "img": "naslovnice/namigi/slovenka-1.jpg",
+    "w": 1000,
+    "h": 148,
+    "page": 23,
+    "text": "Uredništvu piše škof Josip Juraj Strossmayer. Živel je od leta 1815 do 1905."
+   },
+   {
+    "img": "naslovnice/namigi/slovenka-2.jpg",
+    "w": 1000,
+    "h": 153,
+    "page": 24,
+    "text": "Ženske prodirajo na univerze. Ena od predavateljic je študij v Cambridgeu končala leta 1889."
+   },
+   {
+    "img": "naslovnice/namigi/slovenka-3.jpg",
+    "w": 1000,
+    "h": 76,
+    "page": 24,
+    "text": "V Parizu je odprta že sedemnajsta razstava slikark in kipark. Prva je bila leta 1882, nato vsako leto ena."
+   }
   ],
   "src": "naslovnice/img/slovenka.jpg",
   "about": "Prva urednica Slovenke je bila tržaška učiteljica in pisateljica Marica Nadlišek, mati pisatelja Vladimirja Bartola. Za njo je list urejala Ivanka Anžič Klemenčič.",
-  "story": "Naslovnica nima nobene novice, ampak dve ljubezenski pesmi. Avtorici sta podpisani samo kot Vlasta in Kristina."
+  "story": "Naslovnica nima nobene novice, ampak dve ljubezenski pesmi. Avtorici sta podpisani samo kot Vlasta in Kristina.",
+  "mini": "naslovnice/mini/slovenka.jpg"
  },
  {
   "id": "naprej",
@@ -145,13 +236,32 @@
   "year": 1903,
   "date": "18. oktober 1903",
   "hints": [
-   "Cene so v kronah in vinarjih. To valuto je Avstro-Ogrska uvedla leta 1892.",
-   "To je glasilo socialnih demokratov iz rudarske Idrije.",
-   "Decembra istega leta sta brata Wright prvič poletela z motornim letalom."
+   {
+    "img": "naslovnice/namigi/naprej-1.jpg",
+    "w": 1000,
+    "h": 355,
+    "page": 7,
+    "text": "Delavci zahtevajo splošno in enako volilno pravico. Za državni zbor so jo moški dobili leta 1907."
+   },
+   {
+    "img": "naslovnice/namigi/naprej-2.jpg",
+    "w": 1000,
+    "h": 262,
+    "page": 7,
+    "text": "Idrija slavi: »Elektriko imamo!« Ljubljana je javno elektrarno dobila leta 1898."
+   },
+   {
+    "img": "naslovnice/namigi/naprej-3.jpg",
+    "w": 1000,
+    "h": 302,
+    "page": 6,
+    "text": "List primerja leti 1900 in 1902, nato pa vpraša: »Kako pa lani?!«"
+   }
   ],
   "src": "naslovnice/img/naprej.jpg",
   "about": "Prvo številko so julija 1903 v tisoč izvodih razdelili po Idriji in okolici. Leta 1905 je Naprej! postal uradno glasilo socialdemokratske stranke.",
-  "story": "Naslovni članek je napisal angleški socialist Robert Blatchford. Zavrača trditev, da je revščina posledica pijančevanja, in se sprašuje, zakaj so ljudje lačni, če pridelajo preveč hrane."
+  "story": "Naslovni članek je napisal angleški socialist Robert Blatchford. Zavrača trditev, da je revščina posledica pijančevanja, in se sprašuje, zakaj so ljudje lačni, če pridelajo preveč hrane.",
+  "mini": "naslovnice/mini/naprej.jpg"
  },
  {
   "id": "soca",
@@ -159,13 +269,32 @@
   "year": 1905,
   "date": "8. februar 1905",
   "hints": [
-   "Cene so navedene v kronah in hkrati še v starih goldinarjih.",
-   "Uvodnik piše o novi železnici, ki je še v gradnji. Bohinjsko progo so odprli leta 1906.",
-   "Septembra istega leta so v Ljubljani odkrili Prešernov spomenik."
+   {
+    "img": "naslovnice/namigi/soca-1.jpg",
+    "w": 1000,
+    "h": 485,
+    "page": 6,
+    "text": "Vožnja iz Ljubljane v New York stane sto goldinarjev, čeprav je uradna valuta že krona."
+   },
+   {
+    "img": "naslovnice/namigi/soca-2.jpg",
+    "w": 648,
+    "h": 702,
+    "page": 5,
+    "text": "List predstavlja Maksima Gorkega. Zadnja letnica v življenjepisu ti pove, da časopis ni starejši od tega."
+   },
+   {
+    "img": "naslovnice/namigi/soca-3.jpg",
+    "w": 1000,
+    "h": 623,
+    "page": 6,
+    "text": "Zadruga objavlja stanje denarja ob polletju. Tak podatek je bil ob izidu star le nekaj mesecev."
+   }
   ],
   "src": "naslovnice/img/soca.jpg",
   "about": "Soča je v Gorici izhajala od leta 1871 do 1915. Dolga leta jo je izdajal in tiskal Andrej Gabršček, ki je pozneje napisal zgodovino goriških Slovencev.",
-  "story": "»Še dobro leto, in zapiskala in zahropela bode« skozi bohinjsko gorovje lokomotiva, napoveduje list. Od železnice si obeta trgovino, boji pa se tujega kapitala."
+  "story": "»Še dobro leto, in zapiskala in zahropela bode« skozi bohinjsko gorovje lokomotiva, napoveduje list. Od železnice si obeta trgovino, boji pa se tujega kapitala.",
+  "mini": "naslovnice/mini/soca.jpg"
  },
  {
   "id": "dolenjske",
@@ -173,13 +302,32 @@
   "year": 1906,
   "date": "15. februar 1906",
   "hints": [
-   "Cene so v kronah in vinarjih. To valuto je Avstro-Ogrska uvedla leta 1892.",
-   "Dolenjske novice so začele izhajati leta 1885.",
-   "Aprila istega leta je San Francisco porušil potres."
+   {
+    "img": "naslovnice/namigi/dolenjske-1.jpg",
+    "w": 1000,
+    "h": 338,
+    "page": 10,
+    "text": "Kurjava stane 1,50 krone. Kronsko valuto je Avstro-Ogrska uvedla leta 1892."
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske-2.jpg",
+    "w": 1000,
+    "h": 309,
+    "page": 9,
+    "text": "Najhitrejša pot v Ameriko traja le pet do šest dni. Med parniki je Kaiser Wilhelm II., ki je začel pluti leta 1903."
+   },
+   {
+    "img": "naslovnice/namigi/dolenjske-3.jpg",
+    "w": 1000,
+    "h": 567,
+    "page": 10,
+    "text": "Sedlar pove, od kdaj že dela v mestu. Časopis je torej novejši od tega datuma."
+   }
   ],
   "src": "naslovnice/img/dolenjske.jpg",
   "about": "Dolenjske novice je v Novem mestu ustanovil tiskar Janez Krajec. Izhajale so do leta 1919, večinoma dvakrat na mesec.",
-  "story": "Na naslovnici je kmetijski nasvet: travnikov ne preoravajte, ampak jih gnojite. Dolenjcem svetuje tudi, naj se povežejo v mlekarske zadruge."
+  "story": "Na naslovnici je kmetijski nasvet: travnikov ne preoravajte, ampak jih gnojite. Dolenjcem svetuje tudi, naj se povežejo v mlekarske zadruge.",
+  "mini": "naslovnice/mini/dolenjske.jpg"
  },
  {
   "id": "stajerc",
@@ -187,27 +335,32 @@
   "year": 1906,
   "date": "30. september 1906",
   "hints": [
-   "Nemcem naklonjen list za slovenske kmete je na Ptuju začel izhajati leta 1900.",
-   "V državnem zboru razpravljajo o splošni in enaki volilni pravici. Uvedli so jo leta 1907.",
-   "Novica poroča o smrti ruskega generala Trepova, ki je zatiral revolucijo iz leta 1905."
+   {
+    "img": "naslovnice/namigi/stajerc-1.jpg",
+    "w": 756,
+    "h": 576,
+    "page": 8,
+    "text": "Kolesa Styria so izdelovali v Gradcu. Za novo je bilo treba odšteti najmanj 140 kron."
+   },
+   {
+    "img": "naslovnice/namigi/stajerc-2.jpg",
+    "w": 1000,
+    "h": 509,
+    "page": 7,
+    "text": "Na sejmu v Gradcu kažejo novosti: balon, kinematograf in tekmovanje v tipkanju."
+   },
+   {
+    "img": "naslovnice/namigi/stajerc-3.jpg",
+    "w": 828,
+    "h": 684,
+    "page": 8,
+    "text": "Čez ocean v 5 dneh, 7 urah in 38 minutah: to je rekord parnika Deutschland iz leta 1900."
+   }
   ],
   "src": "naslovnice/img/stajerc.jpg",
   "about": "Štajerc je bil pisan v slovenščini, a je nasprotoval slovenskemu narodnemu gibanju. Tako je lažje dosegel kmete, hvalil pa se je z naklado 15.000 izvodov.",
-  "story": "Uvodnik starše poziva, naj otroke vpišejo v nemške šole. Hvali se, da so prepolne: na Ptuju je bilo v razredu od 70 do 80 učencev."
- },
- {
-  "id": "wacht",
-  "paper": "Deutsche Wacht",
-  "year": 1906,
-  "date": "9. december 1906",
-  "hints": [
-   "Celjski časopis v nemščini. Cene so že v kronah.",
-   "Uvodnik napada vojnega ministra Schönaicha. Položaj je zapustil leta 1911.",
-   "Istega leta so odprli Bohinjsko progo."
-  ],
-  "src": "naslovnice/img/wacht.jpg",
-  "about": "Celjska Cillier Zeitung se je leta 1883 preimenovala v Deutsche Wacht, »Nemška straža«. Po razpadu Avstro-Ogrske je leta 1919 spet prevzela staro ime.",
-  "story": "Članek na dnu strani primerja, koliko mesa pojedo ljudje na leto: v Severni Ameriki 71 kilogramov, v Angliji 50, v Avstriji pa le 30."
+  "story": "Uvodnik starše poziva, naj otroke vpišejo v nemške šole. Hvali se, da so prepolne: na Ptuju je bilo v razredu od 70 do 80 učencev.",
+  "mini": "naslovnice/mini/stajerc.jpg"
  },
  {
   "id": "novadoba",
@@ -215,13 +368,32 @@
   "year": 1907,
   "date": "9. oktober 1907",
   "hints": [
-   "Cene so v kronah in vinarjih. To valuto je Avstro-Ogrska uvedla leta 1892.",
-   "Uvodnik napoveduje volitve v kranjski deželni zbor. Bile so leta 1908.",
-   "Maja istega leta so moški prvič volili državni zbor po splošni in enaki volilni pravici."
+   {
+    "img": "naslovnice/namigi/novadoba-1.jpg",
+    "w": 816,
+    "h": 645,
+    "page": 4,
+    "text": "Pleskarja imata telefon in električni obrat. Podjetje je bilo ustanovljeno leta 1842."
+   },
+   {
+    "img": "naslovnice/namigi/novadoba-2.jpg",
+    "w": 825,
+    "h": 435,
+    "page": 4,
+    "text": "Predsednik ZDA je Theodore Roosevelt (1901–1909), Panamski prekop pa še gradijo. Odprli so ga leta 1914."
+   },
+   {
+    "img": "naslovnice/namigi/novadoba-3.jpg",
+    "w": 834,
+    "h": 270,
+    "page": 3,
+    "text": "Norveška se je »nedavno odločila od švedskega kraljestva«. To se je zgodilo leta 1905."
+   }
   ],
   "src": "naslovnice/img/novadoba.jpg",
   "about": "Nova doba je bila glasilo nove Slovenske gospodarske stranke. Izhajala je ob sredah in sobotah.",
-  "story": "»Nečastne smrti je umrl deželni zbor kranjski,« se začne uvodnik. Stranki sta z obstrukcijo tako dolgo ovirali delo, da ga vlada sploh ni več sklicala."
+  "story": "»Nečastne smrti je umrl deželni zbor kranjski,« se začne uvodnik. Stranki sta z obstrukcijo tako dolgo ovirali delo, da ga vlada sploh ni več sklicala.",
+  "mini": "naslovnice/mini/novadoba.jpg"
  },
  {
   "id": "gospodar",
@@ -229,13 +401,32 @@
   "year": 1913,
   "date": "10. julij 1913",
   "hints": [
-   "Srbi in Bolgari, še nedavno zavezniki proti Turčiji, se zdaj bojujejo med seboj.",
-   "Prva balkanska vojna se je začela oktobra 1912. Ta članek piše že o drugi.",
-   "Do začetka prve svetovne vojne manjka približno eno leto."
+   {
+    "img": "naslovnice/namigi/gospodar-1.jpg",
+    "w": 1000,
+    "h": 687,
+    "page": 10,
+    "text": "Kosilnico še vleče konj, stroji pa so že ameriški."
+   },
+   {
+    "img": "naslovnice/namigi/gospodar-2.jpg",
+    "w": 798,
+    "h": 780,
+    "page": 8,
+    "text": "Vožnja čez ocean traja le še pet dni. Takih potovanj je bilo konec, ko se je začela prva svetovna vojna."
+   },
+   {
+    "img": "naslovnice/namigi/gospodar-3.jpg",
+    "w": 831,
+    "h": 450,
+    "page": 9,
+    "text": "Srbija je mobilizirala »lani v kratkih dneh«. To je bilo pred prvo balkansko vojno oktobra 1912."
+   }
   ],
   "src": "naslovnice/img/gospodar.jpg",
   "about": "Slovenskega gospodarja je leta 1867 v Mariboru ustanovil zdravnik Matija Prelog. Izhajal je do leta 1941, med okupacijo pa so Nemci izdajali list z imenom Štajerski gospodar.",
-  "story": "Še nedavno so Srbi in Bolgari skupaj oblegali Odrin, zdaj pa »brat kolje brata«. List poroča, da je od 15.000 mož srbske timoške divizije preživelo le 4000 vojakov in 35 častnikov."
+  "story": "Še nedavno so Srbi in Bolgari skupaj oblegali Odrin, zdaj pa »brat kolje brata«. List poroča, da je od 15.000 mož srbske timoške divizije preživelo le 4000 vojakov in 35 častnikov.",
+  "mini": "naslovnice/mini/gospodar.jpg"
  },
  {
   "id": "ptujski",
@@ -243,13 +434,32 @@
   "year": 1919,
   "date": "27. julij 1919",
   "hints": [
-   "Avstro-Ogrske ni več. Ljudje že živijo v Kraljestvu Srbov, Hrvatov in Slovencev.",
-   "Na Ogrskem še vlada Bela Kun. Njegova oblast je trajala le nekaj mesecev.",
-   "Mesec prej so v Versaillesu podpisali mirovno pogodbo z Nemčijo."
+   {
+    "img": "naslovnice/namigi/ptujski-1.jpg",
+    "w": 858,
+    "h": 504,
+    "page": 6,
+    "text": "Cene so še v kronah, čeprav Avstro-Ogrske ni več."
+   },
+   {
+    "img": "naslovnice/namigi/ptujski-2.jpg",
+    "w": 870,
+    "h": 768,
+    "page": 5,
+    "text": "Kraljevi rojstni dan je že praznik nove države. Peter I. je umrl leta 1921."
+   },
+   {
+    "img": "naslovnice/namigi/ptujski-3.jpg",
+    "w": 876,
+    "h": 474,
+    "page": 5,
+    "text": "Avstriji pravkar izročajo mirovne pogoje v Saint-Germainu. Pogodbo so podpisali 10. septembra."
+   }
   ],
   "src": "naslovnice/img/ptujski.jpg",
   "about": "Ptujski list je izhajal samo od leta 1919 do 1922. Bil je liberalen in blizu Jugoslovanski demokratski stranki.",
-  "story": "List svari pred boljševizmom z budimpeštanskimi cenami: gos naj bi tam stala 2000 kron. Pod debelim napisom »1000 K« pa ponuja nagrado za sled za tatovi, ki so oropali skladišče trgovca pri kolodvoru."
+  "story": "List svari pred boljševizmom z budimpeštanskimi cenami: gos naj bi tam stala 2000 kron. Pod debelim napisom »1000 K« pa ponuja nagrado za sled za tatovi, ki so oropali skladišče trgovca pri kolodvoru.",
+  "mini": "naslovnice/mini/ptujski.jpg"
  },
  {
   "id": "murska",
@@ -257,13 +467,32 @@
   "year": 1920,
   "date": "27. marec 1920",
   "hints": [
-   "Država se imenuje Kraljestvo Srbov, Hrvatov in Slovencev, cene pa so še v kronah.",
-   "Bela Kun ni več na oblasti. Njegova sovjetska republika na Ogrskem je padla leta 1919.",
-   "Oktobra istega leta je bil na Koroškem plebiscit."
+   {
+    "img": "naslovnice/namigi/murska-1.jpg",
+    "w": 1000,
+    "h": 637,
+    "page": 6,
+    "text": "»Zopet« prihaja blago iz tujine. Po dolgih letih vojne in pomanjkanja je bila to novica za oglas."
+   },
+   {
+    "img": "naslovnice/namigi/murska-2.jpg",
+    "w": 864,
+    "h": 720,
+    "page": 5,
+    "text": "Nova država je na stare avstro-ogrske krone lepila kolke in pri tem zadržala petino vrednosti."
+   },
+   {
+    "img": "naslovnice/namigi/murska-3.jpg",
+    "w": 852,
+    "h": 100,
+    "page": 5,
+    "text": "Na nabor kličejo rojene v letih 1899 in 1900. Naborniki so bili stari približno dvajset let."
+   }
   ],
   "src": "naslovnice/img/murska.jpg",
   "about": "Murska straža je začela izhajati aprila 1919, potem ko je deželna vlada v Radgoni prevzela tamkajšnjo tiskarno.",
-  "story": "List na cvetno nedeljo vabi na shod v Gornjo Radgono. Protestirali so, ker je pol milijona rojakov ob Jadranu ostalo zunaj nove države, pod Italijo."
+  "story": "List na cvetno nedeljo vabi na shod v Gornjo Radgono. Protestirali so, ker je pol milijona rojakov ob Jadranu ostalo zunaj nove države, pod Italijo.",
+  "mini": "naslovnice/mini/murska.jpg"
  },
  {
   "id": "kmetski",
@@ -271,13 +500,32 @@
   "year": 1925,
   "date": "9. september 1925",
   "hints": [
-   "Naročnina je v dinarjih, časopis pa piše o Jugoslaviji.",
-   "Časopis je začel izhajati leta 1919.",
-   "Istega leta je bila v Parizu razstava, po kateri je dobil ime slog art déco."
+   {
+    "img": "naslovnice/namigi/kmetski-1.jpg",
+    "w": 984,
+    "h": 447,
+    "page": 6,
+    "text": "Trgovec s šivalnimi stroji ima telefon 913. V Ljubljani so bile številke takrat še trimestne."
+   },
+   {
+    "img": "naslovnice/namigi/kmetski-2.jpg",
+    "w": 519,
+    "h": 186,
+    "page": 5,
+    "text": "V Ameriki se je ponesrečil vojaški zrakoplov »Šenandouh« (Shenandoah). Cepelin Hindenburg je zgorel šele leta 1937."
+   },
+   {
+    "img": "naslovnice/namigi/kmetski-3.jpg",
+    "w": 540,
+    "h": 312,
+    "page": 6,
+    "text": "Vino v Gradcu plačujejo v šilingih. Avstrija je z njimi zamenjala krone sredi dvajsetih let."
+   }
   ],
   "src": "naslovnice/img/kmetski.jpg",
   "about": "Kmetski list je izhajal od leta 1919 do 1941. Pozneje se je združil z Domovino v časopis Domovina in Kmetski list.",
-  "story": "Na kmetski praznik na Bledu so prišli tudi gostje s Češke in Poljske. Prejšnje dni je »lilo kakor iz škafa«, na dan praznika pa se je zjasnilo."
+  "story": "Na kmetski praznik na Bledu so prišli tudi gostje s Češke in Poljske. Prejšnje dni je »lilo kakor iz škafa«, na dan praznika pa se je zjasnilo.",
+  "mini": "naslovnice/mini/kmetski.jpg"
  },
  {
   "id": "dom",
@@ -285,12 +533,31 @@
   "year": 1932,
   "date": "24. marec 1932",
   "hints": [
-   "Časopis slovenskih izseljencev v Argentini. Izhajal je v Buenos Airesu.",
-   "Uvodnik piše o svetovni gospodarski krizi, ki se je začela leta 1929.",
-   "V Ženevi zaseda razorožitvena konferenca. Hitler še ni na oblasti, prevzel jo je januarja 1933."
+   {
+    "img": "naslovnice/namigi/dom-1.jpg",
+    "w": 1000,
+    "h": 595,
+    "page": 7,
+    "text": "Izseljenci v Argentini pošiljajo brzojavke v Jugoslavijo. Država se tako uradno imenuje od leta 1929."
+   },
+   {
+    "img": "naslovnice/namigi/dom-2.jpg",
+    "w": 1000,
+    "h": 178,
+    "page": 8,
+    "text": "Oglej si datum žrebanja: 29. februar. Leto je torej prestopno."
+   },
+   {
+    "img": "naslovnice/namigi/dom-3.jpg",
+    "w": 1000,
+    "h": 277,
+    "page": 2,
+    "text": "Nemčija voli predsednika, Hitler pa je še v opoziciji. Kancler je postal januarja 1933."
+   }
   ],
   "src": "naslovnice/img/dom.jpg",
   "about": "Slovenski dom je začel izhajati v začetku tridesetih let, ko je bilo v Argentini že več slovenskih časopisov. Prvi, Gospodarstvo, je izšel leta 1926.",
-  "story": "Švicarski lovec Rattin trdi, da je v brazilskem pragozdu srečal ujetega polkovnika Fawcetta. Britanski raziskovalec je izginil leta 1925 pri iskanju izgubljenega mesta. Našli ga niso nikoli."
+  "story": "Švicarski lovec Rattin trdi, da je v brazilskem pragozdu srečal ujetega polkovnika Fawcetta. Britanski raziskovalec je izginil leta 1925 pri iskanju izgubljenega mesta. Našli ga niso nikoli.",
+  "mini": "naslovnice/mini/dom.jpg"
  }
 ]

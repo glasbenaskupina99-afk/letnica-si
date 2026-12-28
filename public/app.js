@@ -205,12 +205,51 @@ function pruneDailyHistory() {
       }
     }
   });
-  if (state.lastCompletedDate && !state.dailyHistory[state.lastCompletedDate]) {
+  // Niz ohranja tudi odigrana naslovnica dneva (/naslovnice)
+  if (state.lastCompletedDate && !state.dailyHistory[state.lastCompletedDate] && !playedNaslovnica(state.lastCompletedDate)) {
     state.lastCompletedDate = null;
     state.streak = 0;
     changed = true;
   }
   if (changed) savePersistedState();
+}
+
+function playedNaslovnica(dateKey) {
+  const day = window.CasolovNaslovnice.read().days[dateKey];
+  return !!day && typeof day.w === "boolean";
+}
+
+// Stran /naslovnice piše niz in temo v isto shrambo: ob vrnitvi (gumb Nazaj,
+// drug zavihek) ju prevzamemo, da ju ta zavihek ne prepiše s starima.
+function syncSharedState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!stored) return;
+    if ((stored.lastCompletedDate || "") >= (state.lastCompletedDate || "") && typeof stored.streak === "number") {
+      state.lastCompletedDate = stored.lastCompletedDate || null;
+      state.streak = stored.streak;
+    }
+    if (stored.theme && stored.theme !== state.theme) {
+      state.theme = stored.theme;
+      applyTheme();
+    }
+    updateTopbarStreak();
+    if (state.view === "menu") renderMenuDashboard();
+  } catch {
+    /* brez shrambe ni česa prevzeti */
+  }
+}
+
+async function renderNaslovniceCollection() {
+  const box = document.getElementById("collection-naslovnice");
+  try {
+    const pages = await (await fetch("/naslovnice/pages.json")).json();
+    const { found } = window.CasolovNaslovnice.read();
+    document.getElementById("collection-naslovnice-n").textContent = `${pages.filter((p) => found[p.id]).length} od ${pages.length} odkritih`;
+    box.innerHTML = window.CasolovNaslovnice.cards(pages, found);
+  } catch {
+    document.getElementById("collection-naslovnice-n").textContent = "ni bilo mogoče naložiti";
+  }
 }
 
 function savePersistedState() {
@@ -2322,6 +2361,7 @@ function openCollection(focusType) {
     thumbRenderer.drawLandmarkThumb(ctx, w, h, lm, unlocked);
   });
   document.getElementById("collection-summary").textContent = `${state.unlocked.length} od ${LANDMARKS.length} mejnikov odklenjenih`;
+  renderNaslovniceCollection();
   openModal("modal-collection");
   const focus = grid.querySelector(".focus");
   if (focus) setTimeout(() => focus.scrollIntoView({ block: "nearest", behavior: "smooth" }), 250);
@@ -2460,6 +2500,8 @@ function closeModal(id) {
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
   loadPersistedState();
+  window.addEventListener("pageshow", (e) => e.persisted && syncSharedState());
+  window.addEventListener("storage", (e) => e.key === STORAGE_KEY && syncSharedState());
   reportVisitAnonymously();
   initSupport();
   document.querySelectorAll("[data-support]").forEach((el) => el.addEventListener("click", () => openSupportModal()));

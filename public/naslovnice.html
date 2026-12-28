@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070b16" />
   <title>Naslovnice — Časolov</title>
-  <meta name="description" content="Katerega leta je izšel ta časopis? Ugani letnico stare slovenske naslovnice v petih poskusih, z namigi in zanimivostmi." />
+  <meta name="description" content="Vsak dan nova naslovnica starega slovenskega časopisa. Ugani letnico v petih poskusih, z izrezki iz iste številke in zanimivostmi." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -39,6 +39,7 @@
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v7h12v-7"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
   <div class="bg-aurora" aria-hidden="true"></div>
@@ -72,6 +73,11 @@
         <div class="round-dots" id="dots" role="img"></div>
         <p id="stat"></p>
       </div>
+    </div>
+
+    <div class="room-tabs np-tabs" role="group" aria-label="Način igre">
+      <button type="button" class="room-tab" id="tab-d">Naslovnica dneva</button>
+      <button type="button" class="room-tab" id="tab-f">Prosta igra</button>
     </div>
 
     <div class="np-grid">
@@ -109,8 +115,11 @@
           <p class="np-total" id="total"></p>
         </div>
 
-        <div id="hb" hidden>
-          <ol class="np-hints" id="hints"></ol>
+        <div id="hintbox">
+          <div id="clips">
+            <h2 class="np-ht" id="hints-t" hidden>Iz iste številke</h2>
+            <ol class="np-hints" id="hints"></ol>
+          </div>
           <button type="button" class="btn-secondary-action np-hint" id="hint"></button>
         </div>
       </section>
@@ -124,10 +133,23 @@
           <h2><svg class="ic"><use href="#i-scroll" /></svg>O čem piše</h2>
           <p id="story"></p>
         </div>
+        <div class="panel np-daily" id="daily-end" hidden>
+          <div>
+            <div class="np-emo" id="emo"></div>
+            <p id="timer"></p>
+            <a id="rooms" href="/#sobe">Tekmuj s prijatelji v zasebni sobi</a>
+          </div>
+          <button type="button" class="btn-share" id="share"><svg class="ic"><use href="#i-share" /></svg><span id="share-t">Deli rezultat</span></button>
+        </div>
         <button type="button" class="btn-next-round" id="next"></button>
       </section>
     </div>
-    <p class="np-fine">V eni igri je pet naslovnic. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
+    <section class="np-coll">
+      <h2>Zbirka naslovnic <span id="coll-n"></span></h2>
+      <p>Časopis odkriješ, ko uganeš njegovo letnico.</p>
+      <div class="collection-grid" id="coll"></div>
+    </section>
+    <p class="np-fine">Vsak dan izide ena naslovnica, enaka za vse. V prosti igri jih je pet. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
   </main>
 
   <footer class="site-footer">
@@ -152,6 +174,7 @@
       <button id="zc" type="button">Zapri</button>
     </div>
   </dialog>
+  <script src="naslovnice/jedro.js"></script>
   <script src="naslovnice/naslovnice.js"></script>
 </body>
 </html>

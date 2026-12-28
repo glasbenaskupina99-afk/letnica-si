@@ -22,6 +22,7 @@ const CasolovRooms = (() => {
   let current = { code: null, date: null };
   let busy = false;
   let standingsTab = "week"; // "week" | "month"
+  let gameTab = "izziv"; // "izziv" | "naslovnica" (naslovnica dneva)
 
   // ------------------------------------------------------------------ shramba
   function readStore(key, fallback) {
@@ -415,11 +416,14 @@ const CasolovRooms = (() => {
   }
 
   async function renderRoom(root) {
-    const date = current.date || todayKey();
+    const N = window.CasolovNaslovnice;
+    let date = current.date || todayKey();
+    if (gameTab === "naslovnica" && date < N.EPOCH) date = todayKey() < N.EPOCH ? N.EPOCH : todayKey();
+    const cover = gameTab === "naslovnica";
     root.innerHTML = `<div class="panel rooms-loading">Nalagam sobo …</div>`;
     let board;
     try {
-      board = await api(`/rooms/${current.code}?date=${date}`);
+      board = await api(`/rooms/${current.code}${cover ? "/naslovnica" : ""}?date=${date}`);
     } catch (err) {
       if (!player) return render();
       root.innerHTML = `<div class="panel rooms-note"><h3>Sobe ni bilo mogoče odpreti</h3><p>${esc(err.message)}</p>
@@ -432,12 +436,13 @@ const CasolovRooms = (() => {
     }
 
     writeStore(LAST_ROOM_KEY, board.room.code);
-    const epochKey = formatDateKey(EPOCH_START);
+    const epochKey = cover ? N.EPOCH : formatDateKey(EPOCH_START);
     const canPrev = date > epochKey;
     const canNext = date < todayKey();
-    const dayNum = getDayNumberFromDateKey(date);
+    const dayNum = cover ? N.dayNumber(date) : getDayNumberFromDateKey(date);
+    const gameName = cover ? "Naslovnica" : "Izziv";
     const link = inviteLink(board.room.code);
-    const localSaved = state.dailyHistory[date];
+    const localSaved = cover ? null : state.dailyHistory[date];
 
     const dayRows = board.day
       .map((r, i) => {
@@ -445,12 +450,16 @@ const CasolovRooms = (() => {
         let detail;
         if (!r.played) detail = `<span class="rb-pending">${r.isYou ? "še nisi igral" : "še ni igral(a)"}</span>`;
         else if (!board.viewerPlayed) detail = `<span class="rb-hidden"><svg class="ic"><use href="#i-check" /></svg>odigrano</span>`;
+        else if (cover)
+          detail = `<span class="rb-emojis">${esc(r.emojis)}</span>
+            <span class="rb-year">${r.tries ?? "X"}/5</span>
+            <span class="rb-points">${r.points} tč</span>`;
         else
           detail = `<span class="rb-emojis" aria-label="${r.exactCount} zadetkov v nulo">${esc(r.emojis)}</span>
             <span class="rb-year">${r.reachedYear}</span>
             <span class="rb-points">${r.points} tč</span>`;
         if (r.late) detail += `<span class="rb-late" title="Odigrano po dnevu izziva — ne šteje na lestvicah sobe">⏪ ne šteje</span>`;
-        return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${r.reachedYear === 2026 && !r.late ? " perfect" : ""}">
+        return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${(r.reachedYear === 2026 || r.points === 100) && cover === ("tries" in r) && !r.late ? " perfect" : ""}">
             <span class="rb-rank">${rank}</span>
             <span class="rb-name">${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}${r.isYou ? " <em>(ti)</em>" : ""}</span>
             ${detail}
@@ -466,7 +475,7 @@ const CasolovRooms = (() => {
           <td>${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}${r.isYou ? " <em>(ti)</em>" : ""}</td>
           <td class="num">${r.days}</td>
           <td class="num">${r.points}</td>
-          <td class="num">${r.avgYear ?? "–"}</td>
+          ${cover ? "" : `<td class="num">${r.avgYear ?? "–"}</td>`}
           <td class="num">${r.landings}</td>
         </tr>`
         )
@@ -523,19 +532,29 @@ const CasolovRooms = (() => {
         </div>
       </section>
 
+      <div class="room-tabs room-games" role="group" aria-label="Igra">
+        <button type="button" class="room-tab${cover ? "" : " active"}" data-game="izziv" aria-pressed="${!cover}">Dnevni izziv</button>
+        <button type="button" class="room-tab${cover ? " active" : ""}" data-game="naslovnica" aria-pressed="${cover}">Naslovnica dneva</button>
+      </div>
+
       <section class="panel room-day">
         <div class="room-daynav">
           <button type="button" class="icon-btn icon-only" id="room-prev" ${canPrev ? "" : "disabled"} aria-label="Prejšnji dan"><svg class="ic flip"><use href="#i-arrow" /></svg></button>
           <div class="room-date">
             <strong>${date === todayKey() ? "Danes" : esc(prettyDate(date))}</strong>
-            <span>Izziv #${dayNum}${date === todayKey() ? " · " + esc(prettyDate(date)) : ""}</span>
+            <span>${gameName} #${dayNum}${date === todayKey() ? " · " + esc(prettyDate(date)) : ""}</span>
           </div>
           <button type="button" class="icon-btn icon-only" id="room-next" ${canNext ? "" : "disabled"} aria-label="Naslednji dan"><svg class="ic"><use href="#i-arrow" /></svg></button>
         </div>
         ${
           board.viewerPlayed
             ? ""
-            : `<div class="room-cta">
+            : cover
+              ? `<div class="room-cta">
+                <p>${date === todayKey() ? "Ugani letnico naslovnice, da vidiš, kako je šlo ostalim." : "Rezultati bodo vidni, ko se dan izteče."}</p>
+                ${date === todayKey() ? `<a class="btn-hero small" href="/naslovnice" style="text-decoration: none;"><span class="btn-hero-text"><span class="btn-hero-title">Igraj naslovnico #${dayNum}</span></span><span class="btn-hero-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span></a>` : ""}
+              </div>`
+              : `<div class="room-cta">
                 <p>${localSaved ? "Ta dan si odigral pred vstopom v sobe. Rezultat se pošilja …" : "Odigraj izziv tega dne, da vidiš, kako daleč so prileteli ostali."}</p>
                 ${localSaved ? "" : `<button type="button" class="btn-hero small" id="room-play"><span class="btn-hero-text"><span class="btn-hero-title">Igraj izziv #${dayNum}</span></span><span class="btn-hero-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span></button>`}
               </div>`
@@ -558,11 +577,11 @@ const CasolovRooms = (() => {
         </div>
         <div class="room-week-scroll">
           <table class="room-week-table">
-            <thead><tr><th class="num">#</th><th>Igralec</th><th class="num">Dni</th><th class="num">Točke</th><th class="num">Povp. leto</th><th class="num">2026</th></tr></thead>
+            <thead><tr><th class="num">#</th><th>Igralec</th><th class="num">Dni</th><th class="num">Točke</th>${cover ? `<th class="num">Uganjene</th>` : `<th class="num">Povp. leto</th><th class="num">2026</th>`}</tr></thead>
             <tbody>${tableRows(activePeriod.rows)}</tbody>
           </table>
         </div>
-        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}Šteje vsak dan, odigran na dan izziva. Zamujene izzive iz koledarja lahko nadoknadiš, a v sobi ne štejejo.</p>
+        <p class="rooms-fine">Zmaga, kdo zbere največ točk v koledarskem tednu (pon–ned) oziroma mesecu. ${board.viewerPlayed ? "" : "Izbrani dan se v lestvico prišteje, ko ga odigraš sam. "}${cover ? "Šteje vsaka naslovnica, odigrana na svoj dan." : "Šteje vsak dan, odigran na dan izziva. Zamujene izzive iz koledarja lahko nadoknadiš, a v sobi ne štejejo."}</p>
       </section>
 
       <div class="room-foot">
@@ -582,7 +601,13 @@ const CasolovRooms = (() => {
     });
     if ($("room-projector")) $("room-projector").addEventListener("click", () => openProjector(board.room.code, date));
 
-    root.querySelectorAll(".room-tab").forEach((btn) =>
+    root.querySelectorAll("[data-game]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        gameTab = btn.dataset.game;
+        render();
+      })
+    );
+    root.querySelectorAll("[data-period]").forEach((btn) =>
       btn.addEventListener("click", () => {
         standingsTab = btn.dataset.period;
         render();
@@ -766,6 +791,12 @@ const CasolovRooms = (() => {
     const t = location.hash.match(TRANSFER_RE);
     if (t) {
       pendingTransfer = t[1].toLowerCase();
+      current = { code: null, date: null };
+      show();
+      return true;
+    }
+    if (location.hash === "#sobe") {
+      history.replaceState(null, "", location.pathname + location.search);
       current = { code: null, date: null };
       show();
       return true;
