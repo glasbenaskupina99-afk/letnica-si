@@ -227,8 +227,7 @@
     const k = N.HINTS - s.h;
     $("hint").hidden = d;
     $("hint").disabled = !k;
-    const known = k && c.hints.slice(0, s.h).some((h) => h.page === c.hints[s.h].page);
-    $("hint").textContent = k ? `${known ? "Označi novo mesto na strani" : "Odkleni stran"} ${c.hints[s.h].page} (−10 točk, še ${k})` : "Ni več namigov";
+    $("hint").textContent = k ? `${s.h ? "Naslednji namig" : "Namig"} (−10 točk, še ${k})` : "Ni več namigov";
 
     setY(s.v == null ? (A + B) / 2 : s.v);
     if (d) drawEnd(c, s, daily);
