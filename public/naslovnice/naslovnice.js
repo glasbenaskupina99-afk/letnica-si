@@ -92,7 +92,7 @@
     li.querySelector("span").textContent = h.text;
     li.querySelector("button").onclick = () => {
       turn(h.page, i);
-      zoomPage();
+      phone() ? hintCard(i) : zoomPage();
     };
     return li;
   }
@@ -160,7 +160,9 @@
       $("hint").scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
       return $("hint").focus({ preventScroll: true });
     }
-    turn(n, open().findLastIndex((h) => h.page === n));
+    const k = open().findLastIndex((h) => h.page === n);
+    turn(n, k);
+    if (phone() && k >= 0) return hintCard(k);
     $("strip").querySelector(`[data-n="${n}"]`).focus({ preventScroll: true });
   };
 
@@ -245,6 +247,7 @@
     $("s-found").textContent = `${P.filter((p) => D.found[p.id]).length} od ${P.length}`;
     $("s-streak").textContent = `${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}`;
     $("s-best").textContent = pt(S.best);
+    N.gameCards(!!((load(MAIN) || {}).dailyHistory || {})[N.dateKey()]);
     const going = S.r || S.g.length || S.h;
     $("s-freebtn").textContent = going ? "Nadaljuj prosto igro" : "Začni prosto igro";
     $("s-free").textContent = going ? `Si pri ${S.r + 1}. naslovnici od ${ROUNDS}.` : `Največ ${100 * ROUNDS} točk. Današnja naslovnica se ne pojavi, dokler je ne odigraš.`;
@@ -376,15 +379,30 @@
     say("");
     turn(cur().hints[k].page, k);
     draw();
-    // Na telefonu je časopis nad obrazcem, zato stran odpremo čez cel zaslon
-    if (innerWidth <= 760) zoomPage();
+    // Na telefonu je časopis nad obrazcem, zato se izrezek in razlaga odpreta skupaj na kartici
+    if (phone()) return hintCard(k);
     const behavior = calm() ? "auto" : "smooth";
     const last = $("hints").lastElementChild;
-    if (innerWidth <= 760) return last.scrollIntoView({ block: "nearest", behavior });
     // Na računalniku pokažemo izrezek, a le toliko, da označena stran ob njem ostane vidna
     const need = Math.max(0, last.getBoundingClientRect().bottom + 16 - innerHeight);
     scrollBy({ top: Math.min(need, $("win").getBoundingClientRect().top - 80), behavior });
   };
+  // Kartica namiga (telefon): izrezek z razlago; »Cela stran« odpre stran z označenim mestom
+  const phone = () => innerWidth <= 760;
+  function hintCard(k) {
+    const h = cur().hints[k];
+    $("hc-t").textContent = `Namig ${k + 1} od ${N.HINTS}`;
+    $("hc-p").textContent = `stran ${h.page}`;
+    Object.assign($("hc-img"), { width: h.w, height: h.h, src: h.img, alt: `Izrezek iz časopisa, stran ${h.page}` });
+    $("hc-text").textContent = h.text;
+    $("hc-x").textContent = done() ? "Zapri" : "Nazaj k ugibanju";
+    if (!$("hintcard").open) $("hintcard").showModal();
+  }
+  $("hc-page").onclick = () => zoomPage();
+  $("hc-x").onclick = () => $("hintcard").close();
+  $("hintcard").onclick = (e) => e.target === $("hintcard") && e.clientY < $("hintcard").getBoundingClientRect().top && $("hintcard").close();
+  $("hintcard").onclose = () => done() || $("f").scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+
   // Zaslon je zapisan v naslovu (#dnevna, #prosta), da delujeta gumb Nazaj in osvežitev
   const HASH = { "#dnevna": "d", "#prosta": "f" };
   function setScreen(m) {
@@ -406,8 +424,8 @@
     intro();
   }
   addEventListener("popstate", () => {
-    if (!P.length || $("dlg").open) return;
-    for (const i of ["rules", "intro"]) if ($(i).open) $(i).close();
+    if (!P.length) return;
+    for (const i of ["dlg", "hintcard", "stats", "rules", "intro"]) if ($(i).open) $(i).close();
     setScreen(HASH[location.hash]);
     draw();
     scrollTo(0, 0);
@@ -509,6 +527,78 @@
   $("help").onclick = () => $("rules").showModal();
   $("rules-x").onclick = () => $("rules").close();
   $("rules").onclick = (e) => e.target === $("rules") && $("rules").close();
+
+  // -------------------------------------------------------------- statistika
+  // Štejejo končane naslovnice dneva; dosežki se izračunajo iz shranjenih iger
+  const PERIODS = [[1840, 1880], [1881, 1900], [1901, 1918], [1919, 1950]];
+  function games() {
+    return Object.entries(D.days)
+      .filter(([, x]) => page(x.id) && Array.isArray(x.g) && over(x.id, x.g))
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([key, x]) => {
+        const { year } = page(x.id);
+        return { key, year, n: x.g.length, h: x.h, won: x.g.includes(year), p: N.points(year, x.g, x.h), off: Math.abs(x.g[0] - year) };
+      });
+  }
+  function longestRun(list) {
+    let best = 0, run = 0;
+    list.forEach((x, i) => (best = Math.max(best, (run = i && N.shiftKey(x.key, -1) === list[i - 1].key ? run + 1 : 1))));
+    return best;
+  }
+  function drawStats() {
+    const L = games(), W = L.filter((x) => x.won), avg = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
+    const found = P.filter((p) => D.found[p.id]).length, run = longestRun(L);
+    $("st-top").innerHTML = [
+      [L.length, "Odigranih"],
+      [L.length ? `${Math.round((100 * W.length) / L.length)} %` : "–", "Uganjenih"],
+      [W.length ? avg(W, (x) => x.n).toFixed(1).replace(".", ",") : "–", "Povp. poskusov"],
+      [streak(), "Dnevni niz"]
+    ].map(([v, l]) => `<div class="stat-mini"><div class="stat-mini-val">${v}</div><div class="stat-mini-lbl">${l}</div></div>`).join("");
+
+    const last = L.slice(-14), top = Math.max(...last.map((x) => x.p));
+    $("st-trend").innerHTML = last.length
+      ? `<div class="trend-plot" role="list">${last
+          .map((x) => {
+            const [, m, d] = x.key.split("-").map(Number), t = `${d}. ${m}.: ${pt(x.p)}`;
+            return `<div class="trend-col" role="listitem" data-tip="${t}" aria-label="${t}"><span class="trend-val">${x.p === top ? x.p : ""}</span><span class="trend-bar${x.p === 100 ? " perfect" : ""}" style="height:${Math.max(3, x.p)}%"></span><span class="trend-x">${d}.<span class="trend-mm"> ${m}.</span></span></div>`;
+          })
+          .join("")}</div><div class="trend-axis"><span>100</span><span>50</span><span>0</span></div>`
+      : '<p class="chart-empty">Odigraj prvo naslovnico dneva, pa se bo tu izrisal tvoj napredek.</p>';
+
+    const rows = [1, 2, 3, 4, 5].map((n) => [`${n}. poskus`, W.filter((x) => x.n === n).length]);
+    rows.push(["Zgrešeno", L.length - W.length]);
+    const max = Math.max(1, ...rows.map((x) => x[1]));
+    $("st-dist").innerHTML = rows
+      .map(([l, n]) => `<div class="dist-row"><div class="dist-label">${l}</div><div class="dist-bar-wrap"><div class="dist-bar" style="width:${n ? Math.max(6, (100 * n) / max) : 0}%"></div></div><div class="dist-count">${n}</div></div>`)
+      .join("");
+
+    $("st-eras").innerHTML = L.length
+      ? PERIODS.map(([a, b]) => {
+          const x = L.filter((g) => g.year >= a && g.year <= b), p = x.length ? Math.round(avg(x, (g) => g.p)) : 0;
+          return `<div class="era-row"><span class="era-name">${a}–${b}</span><span class="era-track"><span class="era-fill" style="width:${x.length ? Math.max(2, p) : 0}%"></span></span><span class="era-val">${x.length ? `${p} tč · ±${Math.round(avg(x, (g) => g.off))}` : "ni podatkov"}</span></div>`;
+        }).join("") + '<p class="era-note">± pove, za koliko let v povprečju zgrešiš s prvim poskusom.</p>'
+      : '<p class="chart-empty">Tu se bo pokazalo, katero obdobje ti gre najbolje.</p>';
+
+    const A8 = [
+      ["🗞️", "Prvi časopis", "Odkrij prvi časopis.", found >= 1],
+      ["🎯", "Na prvi pogled", "Ugani naslovnico dneva v prvem poskusu.", W.some((x) => x.n === 1)],
+      ["🕵️", "Brez pomoči", "Ugani naslovnico dneva brez namiga.", W.some((x) => !x.h)],
+      ["😅", "Zadnji hip", "Ugani naslovnico dneva v petem poskusu.", W.some((x) => x.n === MAX)],
+      ["🔥", "Teden s časopisi", "Odigraj naslovnico dneva 7 dni zapored.", run >= 7],
+      ["🔀", "Mojster proste igre", "V prosti igri zberi vsaj 350 točk.", S.best >= 350],
+      ["📚", "Arhivar", "Odkrij 25 časopisov.", found >= 25],
+      ["🏛️", "Cela zbirka", "Odkrij vse časopise.", found === P.length]
+    ];
+    $("st-ach-n").textContent = `${A8.filter((x) => x[3]).length} / ${A8.length}`;
+    $("st-ach").innerHTML = A8.map(([i, n, d, ok]) => `<div class="ach${ok ? " done" : ""}"><span class="ach-icon" aria-hidden="true">${ok ? i : "🔒"}</span><span class="ach-text"><strong>${n}</strong><span>${d}</span></span></div>`).join("");
+  }
+  $("stats-open").onclick = () => {
+    if (!P.length) return;
+    drawStats();
+    $("stats").showModal();
+  };
+  $("stats-x").onclick = () => $("stats").close();
+  $("stats").onclick = (e) => e.target === $("stats") && $("stats").close();
 
   // Tema je skupna z glavno igro
   $("theme").onclick = () => {

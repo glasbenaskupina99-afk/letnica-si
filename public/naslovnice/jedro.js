@@ -59,6 +59,17 @@
     return { days: (o && o.days) || {}, found: (o && o.found) || {} };
   }
 
+  // Kartici za izbiro igre na telefonu: stanje današnjih iger in oznaka »Novo«
+  function gameCards(mainPlayed) {
+    const { days, found } = read(), key = dateKey(), t = days[key];
+    const played = !!(t && Object.hasOwn(t, "p"));
+    const set = (k, f) => document.querySelectorAll(`[data-game="${k}"]`).forEach(f);
+    set("casolov", (e) => (e.textContent = mainPlayed ? "Danes odigrano ✓" : "Dnevni izziv"));
+    set("casopisni", (e) => (e.textContent = played ? "Danes odigrano ✓" : `Naslovnica #${dayNumber(key)}`));
+    set("novo", (e) => (e.hidden = !!(Object.keys(days).length || Object.keys(found).length)));
+    return played;
+  }
+
   // Kartice zbirke (stran Naslovnice in okno Zbirka v glavni igri)
   // Neodkritih ne naštejemo, ker bi mesto med letnicami izdajalo odgovor
   function cards(pages, found) {
@@ -73,5 +84,5 @@
     );
   }
 
-  globalThis.CasolovNaslovnice = { EPOCH, ORDER, MAX, HINTS, MIN_YEAR, MAX_YEAR, STORE, dateKey, shiftKey, dayNumber, dailyId, points, emojis, score, read, cards };
+  globalThis.CasolovNaslovnice = { EPOCH, ORDER, MAX, HINTS, MIN_YEAR, MAX_YEAR, STORE, dateKey, shiftKey, dayNumber, dailyId, points, emojis, score, read, cards, gameCards };
 })();

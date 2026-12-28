@@ -332,6 +332,8 @@ function renderMenuDashboard() {
   const todayDayNum = getDayNumberFromDateKey(todayKey);
   const savedToday = state.dailyHistory[todayKey];
 
+  window.CasolovNaslovnice.gameCards(!!savedToday);
+
   const statusTag = document.getElementById("menu-daily-status-tag");
   const titleEl = document.getElementById("menu-daily-title");
   renderReminderCard();
@@ -1726,7 +1728,16 @@ function renderSummaryDifficulty(totalScore) {
     }`;
 }
 
+// Po dnevnem izzivu povabi k današnji naslovnici, če je igralec še ni odigral
+function renderNextGame() {
+  const N = window.CasolovNaslovnice;
+  const show = state.mode === "daily" && !N.gameCards(!!state.dailyHistory[N.dateKey()]);
+  document.getElementById("next-game").hidden = !show;
+  if (show) document.getElementById("next-game-img").src = `naslovnice/strani/${N.dailyId(N.dateKey())}-1-m.webp`;
+}
+
 function renderSummary() {
+  renderNextGame();
   document.getElementById("active-round-area").style.display = "none";
   renderReminderCard();
   const summaryPanel = document.getElementById("summary-panel");

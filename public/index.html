@@ -123,6 +123,10 @@
 
     <!-- ==================== 1. VSTOPNI MENI ==================== -->
     <section class="menu-view visible" id="menu-view">
+      <nav class="game-cards" aria-label="Izberi igro">
+        <a href="/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-calendar" /></svg><b>Časolov</b><span data-game="casolov">Dnevni izziv</span></a>
+        <a href="/naslovnice"><img src="naslovnice/uvod/stajerc.webp" alt="" width="420" height="560" /><i data-game="novo" hidden>Novo</i><b>Časopisni</b><span data-game="casopisni">Naslovnica dneva</span></a>
+      </nav>
 
       <div class="hero">
         <canvas id="menu-preview-canvas" aria-hidden="true"></canvas>
@@ -560,6 +564,14 @@
             <span class="btn-label">Pošlji prijatelju</span>
           </button>
         </div>
+        <a class="next-game" id="next-game" href="/naslovnice#dnevna" hidden>
+          <img id="next-game-img" alt="" width="130" height="197" />
+          <span>
+            <span class="ng-k">Še ena igra za danes</span>
+            <b>Iz katerega leta je ta časopis?</b>
+            <span class="ng-go">Igraj Časopisni ▸</span>
+          </span>
+        </a>
         <div class="summary-rounds-list" id="summary-rounds-list"></div>
 
         <div class="reminder-card" id="reminder-card" hidden>

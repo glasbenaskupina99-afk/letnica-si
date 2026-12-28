@@ -5803,9 +5803,7 @@ body:has(#menu-view.visible) #btn-back-menu { display: none; }
 body:has(#game-view.visible) .game-switch { display: none; }
 body:not(:has(#game-view.visible)) .hide-md { display: none; }
 @media (max-width: 860px) {
-  .topbar-inner { flex-wrap: wrap; row-gap: 9px; }
-  .game-switch { order: 3; flex: 1 0 100%; }
-  body:has(#game:not([hidden])) .game-switch { display: none; }
+  .game-switch, body:has(#game-view.visible) .game-switch { display: none; }
 }
 
 /* ==================== NOVOST ==================== */
@@ -5888,3 +5886,34 @@ body:not(:has(#game-view.visible)) .hide-md { display: none; }
   cursor: pointer;
 }
 .news-stay:hover { color: var(--text); }
+
+/* Izbira igre na telefonu: kartici na začetnem zaslonu namesto ozkega preklopa v glavi */
+.game-cards { display: none; }
+@media (max-width: 860px) {
+  .game-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+}
+.game-cards a {
+  position: relative; overflow: hidden; min-height: 98px; padding: 12px 13px; display: grid; align-content: end; gap: 2px;
+  border-radius: 18px; border: 1px solid var(--line-strong); background: var(--surface-solid); color: var(--text); text-decoration: none;
+}
+.game-cards a[aria-current] { border: 2px solid var(--gold); padding: 11px 12px; background: var(--gold-soft); }
+.game-cards a:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.game-cards .ic { position: absolute; top: 13px; right: 13px; width: 24px; height: 24px; color: var(--gold); }
+.game-cards img { position: absolute; top: -8px; right: 6px; width: 48px; height: auto; border-radius: 3px; transform: rotate(8deg); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+.game-cards b { font: 800 18px var(--font-display); }
+.game-cards span { position: relative; font-size: 12.5px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.game-cards i { position: absolute; top: 12px; left: 13px; padding: 2px 8px; border-radius: 8px; background: #f5b942; color: #1a1203; font: 800 11.5px var(--font-ui); }
+.game-cards i[hidden] { display: none; }
+
+/* Povabilo v Časopisni Časolov po koncu dnevnega izziva */
+.next-game {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0 0 18px; padding: 14px;
+  border-radius: 18px; border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--text); text-align: left; text-decoration: none;
+}
+.next-game[hidden] { display: none; }
+.next-game img { width: 92px; height: auto; border-radius: 4px; transform: rotate(-3deg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+.next-game span { display: block; }
+.next-game .ng-k { color: var(--gold); font-size: 13px; font-weight: 700; }
+.next-game b { display: block; margin: 4px 0 11px; font: 800 20px/1.2 var(--font-display); }
+.next-game .ng-go { max-width: 280px; padding: 13px 10px; border-radius: 13px; background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font: 800 14.5px var(--font-ui); text-align: center; }
+.next-game:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
