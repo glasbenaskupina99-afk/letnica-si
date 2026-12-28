@@ -41,6 +41,13 @@
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M6 12v7h12v-7"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.2-5.4.6 1.6 1.6 2.4 2.5 2.4-.4-3 .1-5.3.8-7.5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4"/><path d="M4 20 20 4"/><path d="M20 16v4h-4"/><path d="M14.5 14.5 20 20"/><path d="M4 4l5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
   <div class="bg-aurora" aria-hidden="true"></div>
@@ -64,10 +71,110 @@
     </div>
   </header>
 
-  <main class="container np">
+  <main class="container np-start" id="start">
+    <section class="menu-view visible">
+      <div class="hero np-hero">
+        <div class="np-fan" aria-hidden="true">
+            <img src="naslovnice/uvod/edinost.webp" alt="" width="420" height="560" />
+            <img src="naslovnice/uvod/slovenka.webp" alt="" width="420" height="560" />
+            <img src="naslovnice/uvod/novice.webp" alt="" width="420" height="560" />
+            <img src="naslovnice/uvod/brencelj.webp" alt="" width="420" height="560" />
+            <img src="naslovnice/uvod/stajerc.webp" alt="" width="420" height="560" />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Naslovnice · dnevna igra</div>
+          <h1 class="hero-title">Ugani <em>letnico</em> starega časopisa.</h1>
+          <p class="hero-desc">Datum je zakrit, imaš pet poskusov. Vsak ti pove, ali je časopis novejši ali starejši. <strong>Namigi odklenejo notranje strani iste številke.</strong></p>
+          <button type="button" class="btn-hero" id="go-d">
+            <span class="btn-hero-icon"><svg class="ic"><use href="#i-news" /></svg></span>
+            <span class="btn-hero-text">
+              <span class="btn-hero-tag" id="go-tag">Naslovnica dneva</span>
+              <span class="btn-hero-title" id="go-title">Igraj naslovnico dneva</span>
+            </span>
+            <span class="btn-hero-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </button>
+        </div>
+        <div class="hero-eras" aria-hidden="true">
+          <span style="--c: #3b82f6">1840</span>
+          <span style="--c: #8b5cf6">1870</span>
+          <span style="--c: #f59e0b">1900</span>
+          <span style="--c: #ef4444">1920</span>
+          <span style="--c: #10b981">1950</span>
+        </div>
+      </div>
+
+      <div class="menu-stats-strip">
+        <div class="mss-item">
+          <span class="mss-icon"><svg class="ic"><use href="#i-news" /></svg></span>
+          <span class="mss-text"><span class="mss-val" id="s-found">0</span><span class="mss-lbl">Odkritih časopisov</span></span>
+        </div>
+        <div class="mss-item">
+          <span class="mss-icon flame"><svg class="ic"><use href="#i-flame" /></svg></span>
+          <span class="mss-text"><span class="mss-val" id="s-streak">0</span><span class="mss-lbl">Dnevni niz</span></span>
+        </div>
+        <div class="mss-item">
+          <span class="mss-icon"><svg class="ic"><use href="#i-target" /></svg></span>
+          <span class="mss-text"><span class="mss-val" id="s-best">0</span><span class="mss-lbl">Rekord proste igre</span></span>
+        </div>
+      </div>
+
+      <div class="menu-actions-grid">
+        <div class="menu-main">
+          <div class="panel freeplay-menu-box">
+            <div class="panel-head">
+              <span class="panel-icon emerald"><svg class="ic"><use href="#i-shuffle" /></svg></span>
+              <div>
+                <h2 class="panel-title">Prosta igra</h2>
+                <div class="panel-sub">Pet naslovnic, brez vpliva na niz</div>
+              </div>
+            </div>
+            <div class="freeplay-info"><span id="s-free"></span></div>
+            <button type="button" class="btn btn-emerald" id="go-f"><svg class="ic"><use href="#i-play" /></svg><span id="s-freebtn">Začni prosto igro</span></button>
+          </div>
+        </div>
+        <div class="menu-side">
+          <a class="panel menu-btn-archive rooms-btn" href="/#sobe">
+            <div class="panel-head">
+              <span class="panel-icon blue"><svg class="ic"><use href="#i-users" /></svg></span>
+              <div>
+                <div class="panel-title">Sobe s prijatelji</div>
+                <div class="panel-sub">Naslovnice imajo svojo lestvico.</div>
+              </div>
+            </div>
+            <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="panel menu-btn-archive" href="/">
+            <div class="panel-head">
+              <span class="panel-icon violet"><svg class="ic"><use href="#i-calendar" /></svg></span>
+              <div>
+                <div class="panel-title">Dnevni izziv Časolova</div>
+                <div class="panel-sub">Pet dogodkov slovenske zgodovine.</div>
+              </div>
+            </div>
+            <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <ol class="how-steps">
+        <li><span class="how-num">1</span><div><strong>Oglej si naslovnico</strong><span>Pisava, oglasi, novice.</span></div></li>
+        <li><span class="how-num">2</span><div><strong>Ugibaj letnico</strong><span>Pet poskusov, višje ali nižje.</span></div></li>
+        <li><span class="how-num">3</span><div><strong>Odkrij zgodbo</strong><span>O časopisu in o čem piše.</span></div></li>
+      </ol>
+
+      <section class="np-coll">
+        <h2>Zbirka naslovnic <span id="coll-n"></span></h2>
+        <p>Časopis odkriješ, ko uganeš njegovo letnico.</p>
+        <div class="collection-grid" id="coll"></div>
+      </section>
+    </section>
+  </main>
+
+  <main class="container np" id="game" hidden>
     <div class="np-head">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Naslovnice</div>
+        <button type="button" class="np-back" id="back"><svg class="ic"><use href="#i-arrow" /></svg>Začetni zaslon</button>
         <h1>Katerega leta je izšel?</h1>
       </div>
       <div class="np-status">
@@ -148,11 +255,6 @@
         <button type="button" class="btn-next-round" id="next"></button>
       </section>
     </div>
-    <section class="np-coll">
-      <h2>Zbirka naslovnic <span id="coll-n"></span></h2>
-      <p>Časopis odkriješ, ko uganeš njegovo letnico.</p>
-      <div class="collection-grid" id="coll"></div>
-    </section>
     <p class="np-fine">Vsak dan izide ena naslovnica, enaka za vse. V prosti igri jih je pet. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Namig odklene notranjo stran iste številke in na njej označi mesto. Letnice izida so zakrite. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
   </main>
 

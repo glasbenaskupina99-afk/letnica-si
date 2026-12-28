@@ -128,3 +128,31 @@
   .np-cover { height: clamp(360px, calc(100dvh - 240px), 620px); }
   .np-panel .np-hints img { max-height: 210px; }
 }
+
+/* Začetni zaslon: gradniki so iz menija glavne igre, namesto časoplova je pahljača naslovnic */
+#start[hidden], #game[hidden] { display: none; }
+.np-start p { margin-top: 0; }
+.np-start a.panel { color: inherit; text-decoration: none; }
+.np-hero { background: radial-gradient(60% 90% at 78% 40%, #3a2a16, #0b1020 75%); }
+.np-hero .hero-shade { background: linear-gradient(90deg, rgba(4, 7, 16, 0.92) 0%, rgba(4, 7, 16, 0.7) 40%, rgba(4, 7, 16, 0) 62%), linear-gradient(0deg, rgba(4, 7, 16, 0.6) 0%, transparent 30%); }
+.np-fan { position: absolute; right: 118px; top: 56px; width: 208px; height: 277px; animation: npFloat 9s ease-in-out infinite alternate; }
+.np-fan img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); transform-origin: 50% 130%; animation: npFan 0.9s var(--ease-out) backwards; }
+.np-fan img:nth-child(1) { transform: rotate(-24deg); }
+.np-fan img:nth-child(2) { transform: rotate(24deg); }
+.np-fan img:nth-child(3) { transform: rotate(-12deg); }
+.np-fan img:nth-child(4) { transform: rotate(12deg); }
+@keyframes npFan { from { transform: none; opacity: 0; } }
+@keyframes npFloat { to { transform: translateY(-9px) rotate(1.2deg); } }
+.np-back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0; border: 0; background: none; color: var(--gold); font: 700 14px var(--font-ui); cursor: pointer; }
+.np-back .ic { transform: scaleX(-1); }
+.np-head h1 { margin-top: 2px; }
+.np-coll h2 { margin: 0; }
+.np-coll > p { color: var(--text-2); }
+@media (max-width: 760px) {
+  .np-fan { right: calc(50% - 75px); top: 30px; width: 150px; height: 200px; }
+  .np-hero .btn-hero { gap: 11px; }
+  .np-hero .btn-hero-title { font-size: 16px; white-space: nowrap; }
+  .np-hero .btn-hero-tag { letter-spacing: 0.04em; }
+  .np-hero .hero-shade { background: linear-gradient(0deg, rgba(4, 7, 16, 0.97) 45%, rgba(4, 7, 16, 0.75) 62%, transparent 82%); }
+}
+@media (prefers-reduced-motion: reduce) { .np-fan, .np-fan img { animation: none; } }

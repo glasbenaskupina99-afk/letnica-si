@@ -552,7 +552,7 @@ const CasolovRooms = (() => {
             : cover
               ? `<div class="room-cta">
                 <p>${date === todayKey() ? "Ugani letnico naslovnice, da vidiš, kako je šlo ostalim." : "Rezultati bodo vidni, ko se dan izteče."}</p>
-                ${date === todayKey() ? `<a class="btn-hero small" href="/naslovnice" style="text-decoration: none;"><span class="btn-hero-text"><span class="btn-hero-title">Igraj naslovnico #${dayNum}</span></span><span class="btn-hero-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span></a>` : ""}
+                ${date === todayKey() ? `<a class="btn-hero small" href="/naslovnice#dnevna" style="text-decoration: none;"><span class="btn-hero-text"><span class="btn-hero-title">Igraj naslovnico #${dayNum}</span></span><span class="btn-hero-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span></a>` : ""}
               </div>`
               : `<div class="room-cta">
                 <p>${localSaved ? "Ta dan si odigral pred vstopom v sobe. Rezultat se pošilja …" : "Odigraj izziv tega dne, da vidiš, kako daleč so prileteli ostali."}</p>

@@ -29,6 +29,7 @@
   let D = N.read(); // dnevne igre in zbirka
   let day = N.dateKey();
   let mode = "d"; // "d" = naslovnica dneva, "f" = prosta igra
+  let playing = false; // false = začetni zaslon
   let view = { id: null, n: 1, k: -1 }; // odprta stran časopisa in namig, označen na njej
 
   const today = () => D.days[day];
@@ -229,8 +230,24 @@
 
     setY(s.v == null ? (A + B) / 2 : s.v);
     if (d) drawEnd(c, s, daily);
+    drawStart();
     drawCollection();
     save();
+  }
+
+  function drawStart() {
+    $("start").hidden = playing;
+    $("game").hidden = !playing;
+    const t = today(), d = !dailyOpen(), won = d && t.g.includes(page(t.id).year), n = streak();
+    const [y, m, dd] = day.split("-").map(Number);
+    $("go-tag").textContent = `Naslovnica #${N.dayNumber(day)} · ${d ? `odigrano, ${won ? t.g.length : "X"}/${MAX}` : `${dd}. ${m}. ${y}`}`;
+    $("go-title").textContent = d ? "Poglej rezultat" : t.g.length || t.h ? "Nadaljuj z ugibanjem" : "Igraj naslovnico dneva";
+    $("s-found").textContent = `${P.filter((p) => D.found[p.id]).length} od ${P.length}`;
+    $("s-streak").textContent = `${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}`;
+    $("s-best").textContent = pt(S.best);
+    const going = S.r || S.g.length || S.h;
+    $("s-freebtn").textContent = going ? "Nadaljuj prosto igro" : "Začni prosto igro";
+    $("s-free").textContent = going ? `Si pri ${S.r + 1}. naslovnici od ${ROUNDS}.` : `Največ ${100 * ROUNDS} točk. Današnja naslovnica se ne pojavi, dokler je ne odigraš.`;
   }
 
   function drawEnd(c, s, daily) {
@@ -368,14 +385,34 @@
     const need = Math.max(0, last.getBoundingClientRect().bottom + 16 - innerHeight);
     scrollBy({ top: Math.min(need, $("win").getBoundingClientRect().top - 80), behavior });
   };
+  // Zaslon je zapisan v naslovu (#dnevna, #prosta), da delujeta gumb Nazaj in osvežitev
+  const HASH = { "#dnevna": "d", "#prosta": "f" };
+  function setScreen(m) {
+    playing = !!m;
+    mode = m || mode;
+  }
   function show(m) {
-    mode = m;
+    const was = playing;
+    setScreen(m);
+    try {
+      const url = m === "d" ? "#dnevna" : m === "f" ? "#prosta" : location.pathname + location.search;
+      history[was && m ? "replaceState" : "pushState"](null, "", url);
+    } catch {
+      /* okolje brez zgodovine */
+    }
     say("");
     draw();
     scrollTo(0, 0);
   }
-  $("tab-d").onclick = () => show("d");
-  $("tab-f").onclick = () => show("f");
+  addEventListener("popstate", () => {
+    if (!P.length || $("dlg").open) return;
+    setScreen(HASH[location.hash]);
+    draw();
+    scrollTo(0, 0);
+  });
+  $("tab-d").onclick = $("go-d").onclick = () => P.length && show("d");
+  $("tab-f").onclick = $("go-f").onclick = () => P.length && show("f");
+  $("back").onclick = () => show(null);
   $("next").onclick = () => {
     if (mode === "f") {
       const t = S.sum + pts();
@@ -471,7 +508,7 @@
     try {
       P = await (await fetch("naslovnice/pages.json")).json();
     } catch {
-      $("paper").textContent = "Časopisov ni bilo mogoče naložiti. Osveži stran.";
+      $("go-title").textContent = "Časopisov ni bilo mogoče naložiti. Osveži stran.";
       return;
     }
     for (const i of ["y", "sl"]) {
@@ -481,7 +518,8 @@
     if (kept && kept.D) {
       D = kept.D;
       mode = kept.mode;
-    }
+      playing = kept.playing;
+    } else setScreen(HASH[location.hash]);
     openDay();
     S = (kept && kept.S) || load(KEY);
     if (!S || !Array.isArray(S.ids) || S.ids.length !== ROUNDS || !S.ids.every(page) || !S.log || (dailyOpen() && S.ids.slice(S.r).includes(today().id))) S = fresh(S);
@@ -489,7 +527,7 @@
     sendResults();
   }
   const hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode }));
+  if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode, playing }));
   if (hot && hot.ready) hot.ready(start);
   else start(hot && hot.data);
 })();
