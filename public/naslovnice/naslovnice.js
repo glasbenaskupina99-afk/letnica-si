@@ -29,6 +29,7 @@
   let D = N.read(); // dnevne igre in zbirka
   let day = N.dateKey();
   let mode = "d"; // "d" = naslovnica dneva, "f" = prosta igra
+  let view = { id: null, n: 1, k: -1 }; // odprta stran časopisa in namig, označen na njej
 
   const today = () => D.days[day];
   const G = () => (mode === "d" ? today() : S); // trenutna igra: g = poskusi, h = namigi, v = izbrana letnica
@@ -85,13 +86,82 @@
 
   function hintItem(h, i) {
     const li = document.createElement("li");
-    li.innerHTML = `<button type="button" aria-label="Povečaj izrezek"><img alt="Izrezek iz časopisa, stran ${h.page}" width="${h.w}" height="${h.h}" /></button><p></p>`;
+    li.innerHTML = `<button type="button" aria-label="Povečaj izrezek"><img alt="Izrezek iz časopisa, stran ${h.page}" width="${h.w}" height="${h.h}" /></button><p><b>Stran ${h.page}.</b> <span></span></p>`;
     li.querySelector("img").src = h.img;
-    li.querySelector("p").textContent = h.text;
-    li.querySelector("button").onclick = () => zoomOpen(h.img, Math.min(1.6, 900 / h.w + 0.4));
-    li.dataset.n = i + 1;
+    li.querySelector("span").textContent = h.text;
+    li.querySelector("button").onclick = () => {
+      turn(h.page, i);
+      zoomPage();
+    };
     return li;
   }
+
+  // ---------------------------------------------------------- listanje po številki
+  // Odklenjeni so namigi, ki jih je igralec vzel; po koncu igre vsi
+  const open = () => cur().hints.slice(0, done() ? N.HINTS : G().h);
+  const leaf = () => cur().pages.find((p) => p.n === view.n);
+  const marks = () =>
+    open()
+      .filter((h) => h.page === view.n)
+      .map(({ box: [x, y, w, h] }) => `<div class="np-mark" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`)
+      .join("");
+  const setMarks = (sheet) => {
+    sheet.querySelectorAll(".np-mark").forEach((m) => m.remove());
+    sheet.insertAdjacentHTML("beforeend", marks());
+  };
+
+  // V oknu se vidi le del strani: premaknemo jo tako, da je označeno mesto na sredini
+  function place() {
+    const sheet = $("sheet"), h = view.k >= 0 && cur().hints[view.k];
+    const room = $("win").clientHeight - parseFloat(getComputedStyle($("win")).paddingTop);
+    const mid = h ? ((h.box[1] + h.box[3] / 2) / 100) * sheet.offsetHeight : 0;
+    const y = Math.max(0, Math.min(mid - room / 2, sheet.offsetHeight - room));
+    sheet.style.setProperty("--y", -y + "px");
+    sheet.style.transform = `translateY(${-y}px)`;
+  }
+
+  function turn(n, k = -1) {
+    const other = view.n !== n;
+    view = { id: cur().id, n, k };
+    if (other) {
+      $("sheet").classList.remove("turn");
+      void $("sheet").offsetWidth;
+      $("sheet").classList.add("turn");
+    }
+    drawPaper();
+  }
+
+  function drawPaper() {
+    const c = cur(), free = open();
+    if (view.id !== c.id || (view.n !== 1 && !free.some((h) => h.page === view.n))) view = { id: c.id, n: 1, k: -1 };
+    const src = view.n === 1 ? c.src : leaf().img;
+    if ($("pic").getAttribute("src") !== src) $("pic").src = src;
+    $("pic").alt = view.n === 1 ? "Naslovnica starega časopisa z zakritim datumom" : `Stran ${view.n} iste številke z označenim namigom`;
+    setMarks($("sheet"));
+    place();
+    const leaves = [{ n: 1, mini: `naslovnice/strani/${c.id}-1-m.webp` }, ...c.pages];
+    $("strip").innerHTML = leaves
+      .map(({ n, mini }) => {
+        const locked = n !== 1 && !free.some((h) => h.page === n);
+        const name = n === 1 ? "Prva" : `Str. ${n}`;
+        return `<button type="button" class="np-leaf${locked ? " locked" : ""}${n === view.n ? " active" : ""}" data-n="${n}" aria-pressed="${n === view.n}"${locked ? ` aria-label="Stran ${n}, zaklenjena"` : ""}><img src="${mini}" alt="" />${locked ? ic("lock") : ""}${name}</button>`;
+      })
+      .join("");
+  }
+  $("pic").onload = place;
+  addEventListener("resize", () => P.length && place());
+  $("strip").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const n = +b.dataset.n;
+    if (b.classList.contains("locked")) {
+      say(`Stran ${n} odkleneš z namigom.`);
+      $("hint").scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+      return $("hint").focus({ preventScroll: true });
+    }
+    turn(n, open().findLastIndex((h) => h.page === n));
+    $("strip").querySelector(`[data-n="${n}"]`).focus({ preventScroll: true });
+  };
 
   function streak() {
     const m = load(MAIN) || {};
@@ -118,7 +188,7 @@
       $("dots").setAttribute("aria-label", `Naslovnica ${S.r + 1} od ${S.ids.length}`);
     }
 
-    if ($("pic").getAttribute("src") !== c.src) $("pic").src = c.src;
+    drawPaper();
     $("paper").textContent = c.paper;
     const n = MAX - s.g.length;
     $("left").textContent = d ? "" : `Katerega leta je izšel? Še ${n} ${form(n, ["poskus", "poskusa", "poskusi", "poskusov"])}.`;
@@ -154,7 +224,8 @@
     const k = N.HINTS - s.h;
     $("hint").hidden = d;
     $("hint").disabled = !k;
-    $("hint").textContent = k ? `Pokaži izrezek iz časopisa (−10 točk, še ${k})` : "Ni več namigov";
+    const known = k && c.hints.slice(0, s.h).some((h) => h.page === c.hints[s.h].page);
+    $("hint").textContent = k ? `${known ? "Označi novo mesto na strani" : "Odkleni stran"} ${c.hints[s.h].page} (−10 točk, še ${k})` : "Ni več namigov";
 
     setY(s.v == null ? (A + B) / 2 : s.v);
     if (d) drawEnd(c, s, daily);
@@ -284,9 +355,18 @@
   };
   $("hint").onclick = () => {
     if (G().h >= N.HINTS || done()) return;
-    G().h++;
+    const k = G().h++;
+    say("");
+    turn(cur().hints[k].page, k);
     draw();
-    $("hints").lastElementChild.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+    // Na telefonu je časopis nad obrazcem, zato stran odpremo čez cel zaslon
+    if (innerWidth <= 760) zoomPage();
+    const behavior = calm() ? "auto" : "smooth";
+    const last = $("hints").lastElementChild;
+    if (innerWidth <= 760) return last.scrollIntoView({ block: "nearest", behavior });
+    // Na računalniku pokažemo izrezek, a le toliko, da označena stran ob njem ostane vidna
+    const need = Math.max(0, last.getBoundingClientRect().bottom + 16 - innerHeight);
+    scrollBy({ top: Math.min(need, $("win").getBoundingClientRect().top - 80), behavior });
   };
   function show(m) {
     mode = m;
@@ -341,17 +421,32 @@
     n = Math.min(4, Math.max(0.6, n));
     const cx = (pan.scrollLeft + pan.clientWidth / 2) / pan.scrollWidth, cy = (pan.scrollTop + pan.clientHeight / 2) / pan.scrollHeight;
     z = n;
-    $("big").style.width = Math.min(pan.clientWidth, 900) * z + "px";
+    $("bigsheet").style.width = Math.min(pan.clientWidth, 900) * z + "px";
     pan.scrollLeft = cx * pan.scrollWidth - pan.clientWidth / 2;
     pan.scrollTop = cy * pan.scrollHeight - pan.clientHeight / 2;
   }
-  function zoomOpen(src, level) {
-    $("big").src = src;
-    $("dlg").showModal();
-    zoom(level);
-    pan.scrollTo(0, 0);
+  // Odpre trenutno stran; če je na njej označen namig, približa nanj
+  async function zoomPage() {
+    const big = $("big"), h = view.k >= 0 && cur().hints[view.k];
+    big.src = $("pic").getAttribute("src");
+    setMarks($("bigsheet"));
+    if (!$("dlg").open) $("dlg").showModal();
+    const base = Math.min(pan.clientWidth, 900);
+    const fit = () => {
+      zoom(h ? Math.max(1, Math.min(3, (0.92 * pan.clientWidth) / ((h.box[2] / 100) * base))) : innerWidth < 680 ? 2 : 1);
+      const s = $("bigsheet");
+      if (h) pan.scrollTo(s.offsetLeft + ((h.box[0] + h.box[2] / 2) / 100) * s.offsetWidth - pan.clientWidth / 2, ((h.box[1] + h.box[3] / 2) / 100) * s.offsetHeight - pan.clientHeight / 2);
+      else pan.scrollTo(0, 0);
+    };
+    fit();
+    try {
+      await big.decode();
+    } catch {
+      /* slika se še nalaga ali je zamenjana */
+    }
+    fit();
   }
-  $("win").onclick = () => P.length && zoomOpen(cur().src, innerWidth < 680 ? 2 : 1);
+  $("win").onclick = () => P.length && zoomPage();
   $("zi").onclick = () => zoom(z * 1.4);
   $("zo").onclick = () => zoom(z / 1.4);
   $("zc").onclick = () => $("dlg").close();

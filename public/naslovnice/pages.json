@@ -10,27 +10,52 @@
     "w": 819,
     "h": 522,
     "page": 4,
-    "text": "Premog prodajajo na cente. Metrske mere so v Avstriji obvezne od leta 1876."
+    "text": "Premog prodajajo na cente. Metrske mere so v Avstriji obvezne od leta 1876.",
+    "box": [
+     66.11,
+     83.61,
+     30.33,
+     12.78
+    ]
    },
    {
     "img": "naslovnice/namigi/slovenec-a-2.jpg",
     "w": 837,
     "h": 492,
     "page": 4,
-    "text": "»Z današnjim dnevom« začenja izhajati nov list. Njegov tekmec, Slovenski narod, izhaja od leta 1868."
+    "text": "»Z današnjim dnevom« začenja izhajati nov list. Njegov tekmec, Slovenski narod, izhaja od leta 1868.",
+    "box": [
+     66.11,
+     21.45,
+     31.0,
+     12.05
+    ]
    },
    {
     "img": "naslovnice/namigi/slovenec-a-3.jpg",
     "w": 834,
     "h": 297,
     "page": 4,
-    "text": "Zakonca praznujeta šestdesetletnico, piše pa tudi, kdaj sta se poročila. Zdaj moraš samo še seštevati."
+    "text": "Zakonca praznujeta šestdesetletnico, piše pa tudi, kdaj sta se poročila. Zdaj moraš samo še seštevati.",
+    "box": [
+     4.22,
+     81.26,
+     30.89,
+     7.27
+    ]
    }
   ],
   "src": "naslovnice/img/slovenec-a.jpg",
   "about": "Slovenec je nastal kot katoliški odgovor na liberalni Slovenski narod. Julija 1883 je postal dnevnik, leta 1945 pa ga je nova oblast ukinila. To je njegova prva številka, »List na ogled«.",
   "story": "V podlistku beremo o ponarejevalcih desetakov pri Litiji. Na sled so jim prišli, ko je neka ženska s ponarejenim denarjem hotela plačati davek. Jože Veber, ki je bankovce tiskal, je dobil 15 let težke ječe.",
-  "mini": "naslovnice/mini/slovenec-a.jpg"
+  "mini": "naslovnice/mini/slovenec-a.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/slovenec-a-4.webp",
+    "mini": "naslovnice/strani/slovenec-a-4-m.webp"
+   }
+  ]
  },
  {
   "id": "narod",
@@ -43,27 +68,52 @@
     "w": 1000,
     "h": 186,
     "page": 4,
-    "text": "Na borzi trgujejo s posojilom iz leta 1860, cene pa so v goldinarjih."
+    "text": "Na borzi trgujejo s posojilom iz leta 1860, cene pa so v goldinarjih.",
+    "box": [
+     51.11,
+     91.84,
+     47.56,
+     5.44
+    ]
    },
    {
     "img": "naslovnice/namigi/narod-2.jpg",
     "w": 1000,
     "h": 124,
     "page": 4,
-    "text": "Garibaldi je še živ in piše volivcem. Umrl je leta 1882."
+    "text": "Garibaldi je še živ in piše volivcem. Umrl je leta 1882.",
+    "box": [
+     50.89,
+     88.03,
+     47.33,
+     3.61
+    ]
    },
    {
     "img": "naslovnice/namigi/narod-3.jpg",
     "w": 1000,
     "h": 86,
     "page": 4,
-    "text": "»Ko bi se primerila vojska med Prusijo in Francijo«, ugiba list. Vojna je res izbruhnila julija 1870."
+    "text": "»Ko bi se primerila vojska med Prusijo in Francijo«, ugiba list. Vojna je res izbruhnila julija 1870.",
+    "box": [
+     50.89,
+     85.44,
+     47.33,
+     2.52
+    ]
    }
   ],
   "src": "naslovnice/img/narod.jpg",
   "about": "Slovenski narod je začel izhajati v Mariboru. Leta 1872 se je preselil v Ljubljano, leto pozneje pa je postal prvi slovenski dnevnik.",
   "story": "Uvodnik ocenjuje osnutek zakona o slovenščini v šolah in uradih na Kranjskem. Slovenščino bi v gimnazije uvajali razred za razredom, zato se pisec jezi, da bo tam v celoti »še le čez 8 let«.",
-  "mini": "naslovnice/mini/narod.jpg"
+  "mini": "naslovnice/mini/narod.jpg",
+  "pages": [
+   {
+    "n": 4,
+    "img": "naslovnice/strani/narod-4.webp",
+    "mini": "naslovnice/strani/narod-4-m.webp"
+   }
+  ]
  },
  {
   "id": "brencelj",
@@ -76,27 +126,57 @@
     "w": 1000,
     "h": 901,
     "page": 8,
-    "text": "Gospodinja Slovenija kaže Hohenwartu in Habietinku, kaj so ji kozli naredili z zeljem. Vlada grofa Hohenwarta je trajala manj kot leto dni."
+    "text": "Gospodinja Slovenija kaže Hohenwartu in Habietinku, kaj so ji kozli naredili z zeljem. Vlada grofa Hohenwarta je trajala manj kot leto dni.",
+    "box": [
+     6.44,
+     52.91,
+     58.89,
+     41.33
+    ]
    },
    {
     "img": "naslovnice/namigi/brencelj-2.jpg",
     "w": 1000,
     "h": 147,
     "page": 7,
-    "text": "Satirični abecednik pri črki N zbada Napoleona III. Prestol je izgubil septembra 1870."
+    "text": "Satirični abecednik pri črki N zbada Napoleona III. Prestol je izgubil septembra 1870.",
+    "box": [
+     6.67,
+     91.82,
+     42.22,
+     4.84
+    ]
    },
    {
     "img": "naslovnice/namigi/brencelj-3.jpg",
     "w": 1000,
     "h": 376,
     "page": 8,
-    "text": "Admiral Tegetthoff, zmagovalec pomorske bitke pri Visu leta 1866, pravkar prihaja v nebesa. Umrl je le pet let po bitki."
+    "text": "Admiral Tegetthoff, zmagovalec pomorske bitke pri Visu leta 1866, pravkar prihaja v nebesa. Umrl je le pet let po bitki.",
+    "box": [
+     52.67,
+     27.84,
+     44.22,
+     12.97
+    ]
    }
   ],
   "src": "naslovnice/img/brencelj.jpg",
   "about": "Brencelj je imel težave z oblastjo že v prvem letu. Številke so mu zaplenili, urednik Jakob Alešovec pa se je moral zagovarjati pred poroto.",
   "story": "Šala se začne že v glavi časopisa. List izhaja dvakrat na mesec, »kedar ga prebere in ne konfiscira policija«. Kdor ga bere, a ga ni kupil, bo »ostro kaznovan«.",
-  "mini": "naslovnice/mini/brencelj.jpg"
+  "mini": "naslovnice/mini/brencelj.jpg",
+  "pages": [
+   {
+    "n": 7,
+    "img": "naslovnice/strani/brencelj-7.webp",
+    "mini": "naslovnice/strani/brencelj-7-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/brencelj-8.webp",
+    "mini": "naslovnice/strani/brencelj-8-m.webp"
+   }
+  ]
  },
  {
   "id": "edinost",
@@ -109,27 +189,57 @@
     "w": 828,
     "h": 330,
     "page": 4,
-    "text": "Električna luč na tržaški razstavi je tako nova, da inženir med popravilom ne preživi dotika obeh žic. Edison je svojo žarnico predstavil leta 1879."
+    "text": "Električna luč na tržaški razstavi je tako nova, da inženir med popravilom ne preživi dotika obeh žic. Edison je svojo žarnico predstavil leta 1879.",
+    "box": [
+     4.67,
+     12.0,
+     30.67,
+     8.46
+    ]
    },
    {
     "img": "naslovnice/namigi/edinost-2.jpg",
     "w": 822,
     "h": 135,
     "page": 3,
-    "text": "Prestolonaslednik Rudolf potuje s soprogo Štefanijo. Poročila sta se maja 1881, umrl je leta 1889."
+    "text": "Prestolonaslednik Rudolf potuje s soprogo Štefanijo. Poročila sta se maja 1881, umrl je leta 1889.",
+    "box": [
+     34.0,
+     62.75,
+     30.44,
+     3.46
+    ]
    },
    {
     "img": "naslovnice/namigi/edinost-3.jpg",
     "w": 828,
     "h": 720,
     "page": 3,
-    "text": "Angleži pri Tel-el-Kebiru premagajo Arabi pašo in zasedejo Egipt. Njihova vojska je tam ostala več kot sedemdeset let, vse do leta 1956."
+    "text": "Angleži pri Tel-el-Kebiru premagajo Arabi pašo in zasedejo Egipt. Njihova vojska je tam ostala več kot sedemdeset let, vse do leta 1956.",
+    "box": [
+     64.67,
+     6.31,
+     30.67,
+     18.46
+    ]
    }
   ],
   "src": "naslovnice/img/edinost.jpg",
   "about": "Edinost je najprej izhajala vsakih štirinajst dni, pozneje pa kot dnevnik. Bila je glas tržaških Slovencev do leta 1928, ko je pod fašizmom morala utihniti.",
   "story": "Pesem Frana Cegnarja pozdravlja cesarja pred obiskom Trsta. Prav na dan izida so v Ronkah prijeli Guglielma Oberdanka, ki je nameraval cesarja ubiti. Decembra so ga usmrtili.",
-  "mini": "naslovnice/mini/edinost.jpg"
+  "mini": "naslovnice/mini/edinost.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/edinost-3.webp",
+    "mini": "naslovnice/strani/edinost-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/edinost-4.webp",
+    "mini": "naslovnice/strani/edinost-4-m.webp"
+   }
+  ]
  },
  {
   "id": "skrat",
@@ -142,27 +252,57 @@
     "w": 930,
     "h": 996,
     "page": 4,
-    "text": "Napis »C. k. pošta« pomeni, da smo v habsburški monarhiji. Škrat zaman čaka na naročnino."
+    "text": "Napis »C. k. pošta« pomeni, da smo v habsburški monarhiji. Škrat zaman čaka na naročnino.",
+    "box": [
+     9.78,
+     7.22,
+     34.44,
+     27.22
+    ]
    },
    {
     "img": "naslovnice/namigi/skrat-2.jpg",
     "w": 798,
     "h": 546,
     "page": 2,
-    "text": "List omenja »poslednje turškorusko bojišče«. Vojna med Rusijo in Turčijo se je končala leta 1878."
+    "text": "List omenja »poslednje turškorusko bojišče«. Vojna med Rusijo in Turčijo se je končala leta 1878.",
+    "box": [
+     35.33,
+     35.05,
+     29.56,
+     14.91
+    ]
    },
    {
     "img": "naslovnice/namigi/skrat-3.jpg",
     "w": 798,
     "h": 717,
     "page": 2,
-    "text": "Vse se vrti okoli volitev profesorja Šukljeta. Državni zbor so volili v letih 1879, 1885 in 1891."
+    "text": "Vse se vrti okoli volitev profesorja Šukljeta. Državni zbor so volili v letih 1879, 1885 in 1891.",
+    "box": [
+     35.33,
+     15.64,
+     29.56,
+     19.57
+    ]
    }
   ],
   "src": "naslovnice/img/skrat.jpg",
   "about": "Škrat je bil kratkega veka: izhajal je le od leta 1883 do 1885. Bralce je zabaval vsako prvo in tretjo soboto v mesecu.",
   "story": "V zgodbi »Vsi ga radi pijo« prihajajo družinski člani drug za drugim v krčmo po očeta, nato pa ob žganju obsedijo še sami.",
-  "mini": "naslovnice/mini/skrat.jpg"
+  "mini": "naslovnice/mini/skrat.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/skrat-2.webp",
+    "mini": "naslovnice/strani/skrat-2-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/skrat-4.webp",
+    "mini": "naslovnice/strani/skrat-4-m.webp"
+   }
+  ]
  },
  {
   "id": "novice",
@@ -175,27 +315,52 @@
     "w": 1000,
     "h": 351,
     "page": 8,
-    "text": "Žito merijo v hektolitrih, plačujejo pa v goldinarjih. Metrske mere so v Avstriji obvezne od leta 1876."
+    "text": "Žito merijo v hektolitrih, plačujejo pa v goldinarjih. Metrske mere so v Avstriji obvezne od leta 1876.",
+    "box": [
+     50.56,
+     80.81,
+     47.67,
+     12.02
+    ]
    },
    {
     "img": "naslovnice/namigi/novice-2.jpg",
     "w": 1000,
     "h": 271,
     "page": 8,
-    "text": "Papež pozdravlja odpravo suženjstva v Braziliji. Bila je zadnja država v Amerikah, ki ga je odpravila."
+    "text": "Papež pozdravlja odpravo suženjstva v Braziliji. Bila je zadnja država v Amerikah, ki ga je odpravila.",
+    "box": [
+     50.33,
+     24.52,
+     47.89,
+     9.32
+    ]
    },
    {
     "img": "naslovnice/namigi/novice-3.jpg",
     "w": 1000,
     "h": 191,
     "page": 8,
-    "text": "Hudo bolnega nemškega cesarja zdravi doktor Mackenzie. To je Friderik III., ki je vladal samo 99 dni."
+    "text": "Hudo bolnega nemškega cesarja zdravi doktor Mackenzie. To je Friderik III., ki je vladal samo 99 dni.",
+    "box": [
+     50.33,
+     5.25,
+     48.78,
+     6.69
+    ]
    }
   ],
   "src": "naslovnice/img/novice.jpg",
   "about": "Novice so prvi dve leti tiskali v bohoričici, od leta 1845 pa v gajici. Tako so pomagale uveljaviti pisavo, ki jo uporabljamo še danes.",
   "story": "Glavna novica je hrošč. Žitni brzec meri 15 milimetrov, podnevi se skriva pod kamenjem, ponoči pa pleza po klasju. Kot škodljivca so ga prvič opazili leta 1812 na Nemškem.",
-  "mini": "naslovnice/mini/novice.jpg"
+  "mini": "naslovnice/mini/novice.jpg",
+  "pages": [
+   {
+    "n": 8,
+    "img": "naslovnice/strani/novice-8.webp",
+    "mini": "naslovnice/strani/novice-8-m.webp"
+   }
+  ]
  },
  {
   "id": "slovenka",
@@ -208,27 +373,57 @@
     "w": 1000,
     "h": 148,
     "page": 23,
-    "text": "Uredništvu piše škof Josip Juraj Strossmayer. Živel je od leta 1815 do 1905."
+    "text": "Uredništvu piše škof Josip Juraj Strossmayer. Živel je od leta 1815 do 1905.",
+    "box": [
+     5.56,
+     48.43,
+     85.56,
+     7.46
+    ]
    },
    {
     "img": "naslovnice/namigi/slovenka-2.jpg",
     "w": 1000,
     "h": 153,
     "page": 24,
-    "text": "Ženske prodirajo na univerze. Ena od predavateljic je študij v Cambridgeu končala leta 1889."
+    "text": "Ženske prodirajo na univerze. Ena od predavateljic je študij v Cambridgeu končala leta 1889.",
+    "box": [
+     9.56,
+     32.02,
+     84.0,
+     7.67
+    ]
    },
    {
     "img": "naslovnice/namigi/slovenka-3.jpg",
     "w": 1000,
     "h": 76,
     "page": 24,
-    "text": "V Parizu je odprta že sedemnajsta razstava slikark in kipark. Prva je bila leta 1882, nato vsako leto ena."
+    "text": "V Parizu je odprta že sedemnajsta razstava slikark in kipark. Prva je bila leta 1882, nato vsako leto ena.",
+    "box": [
+     9.56,
+     40.09,
+     84.0,
+     3.84
+    ]
    }
   ],
   "src": "naslovnice/img/slovenka.jpg",
   "about": "Prva urednica Slovenke je bila tržaška učiteljica in pisateljica Marica Nadlišek, mati pisatelja Vladimirja Bartola. Za njo je list urejala Ivanka Anžič Klemenčič.",
   "story": "Naslovnica nima nobene novice, ampak dve ljubezenski pesmi. Avtorici sta podpisani samo kot Vlasta in Kristina.",
-  "mini": "naslovnice/mini/slovenka.jpg"
+  "mini": "naslovnice/mini/slovenka.jpg",
+  "pages": [
+   {
+    "n": 23,
+    "img": "naslovnice/strani/slovenka-23.webp",
+    "mini": "naslovnice/strani/slovenka-23-m.webp"
+   },
+   {
+    "n": 24,
+    "img": "naslovnice/strani/slovenka-24.webp",
+    "mini": "naslovnice/strani/slovenka-24-m.webp"
+   }
+  ]
  },
  {
   "id": "naprej",
@@ -241,27 +436,57 @@
     "w": 1000,
     "h": 355,
     "page": 7,
-    "text": "Delavci zahtevajo splošno in enako volilno pravico. Za državni zbor so jo moški dobili leta 1907."
+    "text": "Delavci zahtevajo splošno in enako volilno pravico. Za državni zbor so jo moški dobili leta 1907.",
+    "box": [
+     11.11,
+     75.23,
+     38.44,
+     9.34
+    ]
    },
    {
     "img": "naslovnice/namigi/naprej-2.jpg",
     "w": 1000,
     "h": 262,
     "page": 7,
-    "text": "Idrija slavi: »Elektriko imamo!« Ljubljana je javno elektrarno dobila leta 1898."
+    "text": "Idrija slavi: »Elektriko imamo!« Ljubljana je javno elektrarno dobila leta 1898.",
+    "box": [
+     50.89,
+     37.04,
+     39.78,
+     7.14
+    ]
    },
    {
     "img": "naslovnice/namigi/naprej-3.jpg",
     "w": 1000,
     "h": 302,
     "page": 6,
-    "text": "List primerja leti 1900 in 1902, nato pa vpraša: »Kako pa lani?!«"
+    "text": "List primerja leti 1900 in 1902, nato pa vpraša: »Kako pa lani?!«",
+    "box": [
+     50.56,
+     26.96,
+     40.0,
+     8.28
+    ]
    }
   ],
   "src": "naslovnice/img/naprej.jpg",
   "about": "Prvo številko so julija 1903 v tisoč izvodih razdelili po Idriji in okolici. Leta 1905 je Naprej! postal uradno glasilo socialdemokratske stranke.",
   "story": "Naslovni članek je napisal angleški socialist Robert Blatchford. Zavrača trditev, da je revščina posledica pijančevanja, in se sprašuje, zakaj so ljudje lačni, če pridelajo preveč hrane.",
-  "mini": "naslovnice/mini/naprej.jpg"
+  "mini": "naslovnice/mini/naprej.jpg",
+  "pages": [
+   {
+    "n": 6,
+    "img": "naslovnice/strani/naprej-6.webp",
+    "mini": "naslovnice/strani/naprej-6-m.webp"
+   },
+   {
+    "n": 7,
+    "img": "naslovnice/strani/naprej-7.webp",
+    "mini": "naslovnice/strani/naprej-7-m.webp"
+   }
+  ]
  },
  {
   "id": "soca",
@@ -274,27 +499,57 @@
     "w": 1000,
     "h": 485,
     "page": 6,
-    "text": "Vožnja iz Ljubljane v New York stane sto goldinarjev, čeprav je uradna valuta že krona."
+    "text": "Vožnja iz Ljubljane v New York stane sto goldinarjev, čeprav je uradna valuta že krona.",
+    "box": [
+     50.89,
+     75.79,
+     47.33,
+     14.87
+    ]
    },
    {
     "img": "naslovnice/namigi/soca-2.jpg",
     "w": 648,
     "h": 702,
     "page": 5,
-    "text": "List predstavlja Maksima Gorkega. Zadnja letnica v življenjepisu ti pove, da časopis ni starejši od tega."
+    "text": "List predstavlja Maksima Gorkega. Zadnja letnica v življenjepisu ti pove, da časopis ni starejši od tega.",
+    "box": [
+     25.56,
+     17.1,
+     24.0,
+     16.81
+    ]
    },
    {
     "img": "naslovnice/namigi/soca-3.jpg",
     "w": 1000,
     "h": 623,
     "page": 6,
-    "text": "Zadruga objavlja stanje denarja ob polletju. Tak podatek je bil ob izidu star le nekaj mesecev."
+    "text": "Zadruga objavlja stanje denarja ob polletju. Tak podatek je bil ob izidu star le nekaj mesecev.",
+    "box": [
+     50.56,
+     34.34,
+     48.11,
+     19.4
+    ]
    }
   ],
   "src": "naslovnice/img/soca.jpg",
   "about": "Soča je v Gorici izhajala od leta 1871 do 1915. Dolga leta jo je izdajal in tiskal Andrej Gabršček, ki je pozneje napisal zgodovino goriških Slovencev.",
   "story": "»Še dobro leto, in zapiskala in zahropela bode« skozi bohinjsko gorovje lokomotiva, napoveduje list. Od železnice si obeta trgovino, boji pa se tujega kapitala.",
-  "mini": "naslovnice/mini/soca.jpg"
+  "mini": "naslovnice/mini/soca.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/soca-5.webp",
+    "mini": "naslovnice/strani/soca-5-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/soca-6.webp",
+    "mini": "naslovnice/strani/soca-6-m.webp"
+   }
+  ]
  },
  {
   "id": "dolenjske",
@@ -307,27 +562,57 @@
     "w": 1000,
     "h": 338,
     "page": 10,
-    "text": "Kurjava stane 1,50 krone. Kronsko valuto je Avstro-Ogrska uvedla leta 1892."
+    "text": "Kurjava stane 1,50 krone. Kronsko valuto je Avstro-Ogrska uvedla leta 1892.",
+    "box": [
+     51.33,
+     53.17,
+     42.67,
+     10.55
+    ]
    },
    {
     "img": "naslovnice/namigi/dolenjske-2.jpg",
     "w": 1000,
     "h": 309,
     "page": 9,
-    "text": "Najhitrejša pot v Ameriko traja le pet do šest dni. Med parniki je Kaiser Wilhelm II., ki je začel pluti leta 1903."
+    "text": "Najhitrejša pot v Ameriko traja le pet do šest dni. Med parniki je Kaiser Wilhelm II., ki je začel pluti leta 1903.",
+    "box": [
+     2.44,
+     57.78,
+     90.44,
+     20.17
+    ]
    },
    {
     "img": "naslovnice/namigi/dolenjske-3.jpg",
     "w": 1000,
     "h": 567,
     "page": 10,
-    "text": "Sedlar pove, od kdaj že dela v mestu. Časopis je torej novejši od tega datuma."
+    "text": "Sedlar pove, od kdaj že dela v mestu. Časopis je torej novejši od tega datuma.",
+    "box": [
+     50.56,
+     18.51,
+     43.89,
+     18.18
+    ]
    }
   ],
   "src": "naslovnice/img/dolenjske.jpg",
   "about": "Dolenjske novice je v Novem mestu ustanovil tiskar Janez Krajec. Izhajale so do leta 1919, večinoma dvakrat na mesec.",
   "story": "Na naslovnici je kmetijski nasvet: travnikov ne preoravajte, ampak jih gnojite. Dolenjcem svetuje tudi, naj se povežejo v mlekarske zadruge.",
-  "mini": "naslovnice/mini/dolenjske.jpg"
+  "mini": "naslovnice/mini/dolenjske.jpg",
+  "pages": [
+   {
+    "n": 9,
+    "img": "naslovnice/strani/dolenjske-9.webp",
+    "mini": "naslovnice/strani/dolenjske-9-m.webp"
+   },
+   {
+    "n": 10,
+    "img": "naslovnice/strani/dolenjske-10.webp",
+    "mini": "naslovnice/strani/dolenjske-10-m.webp"
+   }
+  ]
  },
  {
   "id": "stajerc",
@@ -340,27 +625,57 @@
     "w": 756,
     "h": 576,
     "page": 8,
-    "text": "Kolesa Styria so izdelovali v Gradcu. Za novo je bilo treba odšteti najmanj 140 kron."
+    "text": "Kolesa Styria so izdelovali v Gradcu. Za novo je bilo treba odšteti najmanj 140 kron.",
+    "box": [
+     68.22,
+     50.25,
+     28.0,
+     15.07
+    ]
    },
    {
     "img": "naslovnice/namigi/stajerc-2.jpg",
     "w": 1000,
     "h": 509,
     "page": 7,
-    "text": "Na sejmu v Gradcu kažejo novosti: balon, kinematograf in tekmovanje v tipkanju."
+    "text": "Na sejmu v Gradcu kažejo novosti: balon, kinematograf in tekmovanje v tipkanju.",
+    "box": [
+     33.33,
+     62.42,
+     61.11,
+     21.98
+    ]
    },
    {
     "img": "naslovnice/namigi/stajerc-3.jpg",
     "w": 828,
     "h": 684,
     "page": 8,
-    "text": "Čez ocean v 5 dneh, 7 urah in 38 minutah: to je rekord parnika Deutschland iz leta 1900."
+    "text": "Čez ocean v 5 dneh, 7 urah in 38 minutah: to je rekord parnika Deutschland iz leta 1900.",
+    "box": [
+     5.78,
+     49.78,
+     30.67,
+     17.9
+    ]
    }
   ],
   "src": "naslovnice/img/stajerc.jpg",
   "about": "Štajerc je bil pisan v slovenščini, a je nasprotoval slovenskemu narodnemu gibanju. Tako je lažje dosegel kmete, hvalil pa se je z naklado 15.000 izvodov.",
   "story": "Uvodnik starše poziva, naj otroke vpišejo v nemške šole. Hvali se, da so prepolne: na Ptuju je bilo v razredu od 70 do 80 učencev.",
-  "mini": "naslovnice/mini/stajerc.jpg"
+  "mini": "naslovnice/mini/stajerc.jpg",
+  "pages": [
+   {
+    "n": 7,
+    "img": "naslovnice/strani/stajerc-7.webp",
+    "mini": "naslovnice/strani/stajerc-7-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/stajerc-8.webp",
+    "mini": "naslovnice/strani/stajerc-8-m.webp"
+   }
+  ]
  },
  {
   "id": "novadoba",
@@ -373,27 +688,57 @@
     "w": 816,
     "h": 645,
     "page": 4,
-    "text": "Pleskarja imata telefon in električni obrat. Podjetje je bilo ustanovljeno leta 1842."
+    "text": "Pleskarja imata telefon in električni obrat. Podjetje je bilo ustanovljeno leta 1842.",
+    "box": [
+     66.67,
+     24.75,
+     30.22,
+     16.12
+    ]
    },
    {
     "img": "naslovnice/namigi/novadoba-2.jpg",
     "w": 825,
     "h": 435,
     "page": 4,
-    "text": "Predsednik ZDA je Theodore Roosevelt (1901–1909), Panamski prekop pa še gradijo. Odprli so ga leta 1914."
+    "text": "Predsednik ZDA je Theodore Roosevelt (1901–1909), Panamski prekop pa še gradijo. Odprli so ga leta 1914.",
+    "box": [
+     36.22,
+     2.7,
+     30.56,
+     10.88
+    ]
    },
    {
     "img": "naslovnice/namigi/novadoba-3.jpg",
     "w": 834,
     "h": 270,
     "page": 3,
-    "text": "Norveška se je »nedavno odločila od švedskega kraljestva«. To se je zgodilo leta 1905."
+    "text": "Norveška se je »nedavno odločila od švedskega kraljestva«. To se je zgodilo leta 1905.",
+    "box": [
+     64.44,
+     20.55,
+     30.89,
+     6.75
+    ]
    }
   ],
   "src": "naslovnice/img/novadoba.jpg",
   "about": "Nova doba je bila glasilo nove Slovenske gospodarske stranke. Izhajala je ob sredah in sobotah.",
   "story": "»Nečastne smrti je umrl deželni zbor kranjski,« se začne uvodnik. Stranki sta z obstrukcijo tako dolgo ovirali delo, da ga vlada sploh ni več sklicala.",
-  "mini": "naslovnice/mini/novadoba.jpg"
+  "mini": "naslovnice/mini/novadoba.jpg",
+  "pages": [
+   {
+    "n": 3,
+    "img": "naslovnice/strani/novadoba-3.webp",
+    "mini": "naslovnice/strani/novadoba-3-m.webp"
+   },
+   {
+    "n": 4,
+    "img": "naslovnice/strani/novadoba-4.webp",
+    "mini": "naslovnice/strani/novadoba-4-m.webp"
+   }
+  ]
  },
  {
   "id": "gospodar",
@@ -406,27 +751,62 @@
     "w": 1000,
     "h": 687,
     "page": 10,
-    "text": "Kosilnico še vleče konj, stroji pa so že ameriški."
+    "text": "Kosilnico še vleče konj, stroji pa so že ameriški.",
+    "box": [
+     6.67,
+     4.92,
+     45.56,
+     21.66
+    ]
    },
    {
     "img": "naslovnice/namigi/gospodar-2.jpg",
     "w": 798,
     "h": 780,
     "page": 8,
-    "text": "Vožnja čez ocean traja le še pet dni. Takih potovanj je bilo konec, ko se je začela prva svetovna vojna."
+    "text": "Vožnja čez ocean traja le še pet dni. Takih potovanj je bilo konec, ko se je začela prva svetovna vojna.",
+    "box": [
+     9.11,
+     64.38,
+     29.56,
+     19.97
+    ]
    },
    {
     "img": "naslovnice/namigi/gospodar-3.jpg",
     "w": 831,
     "h": 450,
     "page": 9,
-    "text": "Srbija je mobilizirala »lani v kratkih dneh«. To je bilo pred prvo balkansko vojno oktobra 1912."
+    "text": "Srbija je mobilizirala »lani v kratkih dneh«. To je bilo pred prvo balkansko vojno oktobra 1912.",
+    "box": [
+     32.22,
+     82.82,
+     30.78,
+     11.52
+    ]
    }
   ],
   "src": "naslovnice/img/gospodar.jpg",
   "about": "Slovenskega gospodarja je leta 1867 v Mariboru ustanovil zdravnik Matija Prelog. Izhajal je do leta 1941, med okupacijo pa so Nemci izdajali list z imenom Štajerski gospodar.",
   "story": "Še nedavno so Srbi in Bolgari skupaj oblegali Odrin, zdaj pa »brat kolje brata«. List poroča, da je od 15.000 mož srbske timoške divizije preživelo le 4000 vojakov in 35 častnikov.",
-  "mini": "naslovnice/mini/gospodar.jpg"
+  "mini": "naslovnice/mini/gospodar.jpg",
+  "pages": [
+   {
+    "n": 8,
+    "img": "naslovnice/strani/gospodar-8.webp",
+    "mini": "naslovnice/strani/gospodar-8-m.webp"
+   },
+   {
+    "n": 9,
+    "img": "naslovnice/strani/gospodar-9.webp",
+    "mini": "naslovnice/strani/gospodar-9-m.webp"
+   },
+   {
+    "n": 10,
+    "img": "naslovnice/strani/gospodar-10.webp",
+    "mini": "naslovnice/strani/gospodar-10-m.webp"
+   }
+  ]
  },
  {
   "id": "ptujski",
@@ -439,27 +819,57 @@
     "w": 858,
     "h": 504,
     "page": 6,
-    "text": "Cene so še v kronah, čeprav Avstro-Ogrske ni več."
+    "text": "Cene so še v kronah, čeprav Avstro-Ogrske ni več.",
+    "box": [
+     33.56,
+     42.52,
+     31.78,
+     12.36
+    ]
    },
    {
     "img": "naslovnice/namigi/ptujski-2.jpg",
     "w": 870,
     "h": 768,
     "page": 5,
-    "text": "Kraljevi rojstni dan je že praznik nove države. Peter I. je umrl leta 1921."
+    "text": "Kraljevi rojstni dan je že praznik nove države. Peter I. je umrl leta 1921.",
+    "box": [
+     1.11,
+     11.17,
+     32.22,
+     18.82
+    ]
    },
    {
     "img": "naslovnice/namigi/ptujski-3.jpg",
     "w": 876,
     "h": 474,
     "page": 5,
-    "text": "Avstriji pravkar izročajo mirovne pogoje v Saint-Germainu. Pogodbo so podpisali 10. septembra."
+    "text": "Avstriji pravkar izročajo mirovne pogoje v Saint-Germainu. Pogodbo so podpisali 10. septembra.",
+    "box": [
+     1.11,
+     85.86,
+     32.44,
+     11.61
+    ]
    }
   ],
   "src": "naslovnice/img/ptujski.jpg",
   "about": "Ptujski list je izhajal samo od leta 1919 do 1922. Bil je liberalen in blizu Jugoslovanski demokratski stranki.",
   "story": "List svari pred boljševizmom z budimpeštanskimi cenami: gos naj bi tam stala 2000 kron. Pod debelim napisom »1000 K« pa ponuja nagrado za sled za tatovi, ki so oropali skladišče trgovca pri kolodvoru.",
-  "mini": "naslovnice/mini/ptujski.jpg"
+  "mini": "naslovnice/mini/ptujski.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/ptujski-5.webp",
+    "mini": "naslovnice/strani/ptujski-5-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/ptujski-6.webp",
+    "mini": "naslovnice/strani/ptujski-6-m.webp"
+   }
+  ]
  },
  {
   "id": "murska",
@@ -472,27 +882,57 @@
     "w": 1000,
     "h": 637,
     "page": 6,
-    "text": "»Zopet« prihaja blago iz tujine. Po dolgih letih vojne in pomanjkanja je bila to novica za oglas."
+    "text": "»Zopet« prihaja blago iz tujine. Po dolgih letih vojne in pomanjkanja je bila to novica za oglas.",
+    "box": [
+     60.67,
+     15.79,
+     38.0,
+     15.93
+    ]
    },
    {
     "img": "naslovnice/namigi/murska-2.jpg",
     "w": 864,
     "h": 720,
     "page": 5,
-    "text": "Nova država je na stare avstro-ogrske krone lepila kolke in pri tem zadržala petino vrednosti."
+    "text": "Nova država je na stare avstro-ogrske krone lepila kolke in pri tem zadržala petino vrednosti.",
+    "box": [
+     1.56,
+     45.9,
+     32.0,
+     17.54
+    ]
    },
    {
     "img": "naslovnice/namigi/murska-3.jpg",
     "w": 852,
     "h": 100,
     "page": 5,
-    "text": "Na nabor kličejo rojene v letih 1899 in 1900. Naborniki so bili stari približno dvajset let."
+    "text": "Na nabor kličejo rojene v letih 1899 in 1900. Naborniki so bili stari približno dvajset let.",
+    "box": [
+     33.78,
+     36.54,
+     31.56,
+     2.45
+    ]
    }
   ],
   "src": "naslovnice/img/murska.jpg",
   "about": "Murska straža je začela izhajati aprila 1919, potem ko je deželna vlada v Radgoni prevzela tamkajšnjo tiskarno.",
   "story": "List na cvetno nedeljo vabi na shod v Gornjo Radgono. Protestirali so, ker je pol milijona rojakov ob Jadranu ostalo zunaj nove države, pod Italijo.",
-  "mini": "naslovnice/mini/murska.jpg"
+  "mini": "naslovnice/mini/murska.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/murska-5.webp",
+    "mini": "naslovnice/strani/murska-5-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/murska-6.webp",
+    "mini": "naslovnice/strani/murska-6-m.webp"
+   }
+  ]
  },
  {
   "id": "kmetski",
@@ -505,27 +945,57 @@
     "w": 984,
     "h": 447,
     "page": 6,
-    "text": "Trgovec s šivalnimi stroji ima telefon 913. V Ljubljani so bile številke takrat še trimestne."
+    "text": "Trgovec s šivalnimi stroji ima telefon 913. V Ljubljani so bile številke takrat še trimestne.",
+    "box": [
+     1.56,
+     64.12,
+     36.44,
+     11.18
+    ]
    },
    {
     "img": "naslovnice/namigi/kmetski-2.jpg",
     "w": 519,
     "h": 186,
     "page": 5,
-    "text": "V Ameriki se je ponesrečil vojaški zrakoplov »Šenandouh« (Shenandoah). Cepelin Hindenburg je zgorel šele leta 1937."
+    "text": "V Ameriki se je ponesrečil vojaški zrakoplov »Šenandouh« (Shenandoah). Cepelin Hindenburg je zgorel šele leta 1937.",
+    "box": [
+     20.89,
+     71.25,
+     19.22,
+     4.65
+    ]
    },
    {
     "img": "naslovnice/namigi/kmetski-3.jpg",
     "w": 540,
     "h": 312,
     "page": 6,
-    "text": "Vino v Gradcu plačujejo v šilingih. Avstrija je z njimi zamenjala krone sredi dvajsetih let."
+    "text": "Vino v Gradcu plačujejo v šilingih. Avstrija je z njimi zamenjala krone sredi dvajsetih let.",
+    "box": [
+     1.11,
+     2.55,
+     20.0,
+     7.8
+    ]
    }
   ],
   "src": "naslovnice/img/kmetski.jpg",
   "about": "Kmetski list je izhajal od leta 1919 do 1941. Pozneje se je združil z Domovino v časopis Domovina in Kmetski list.",
   "story": "Na kmetski praznik na Bledu so prišli tudi gostje s Češke in Poljske. Prejšnje dni je »lilo kakor iz škafa«, na dan praznika pa se je zjasnilo.",
-  "mini": "naslovnice/mini/kmetski.jpg"
+  "mini": "naslovnice/mini/kmetski.jpg",
+  "pages": [
+   {
+    "n": 5,
+    "img": "naslovnice/strani/kmetski-5.webp",
+    "mini": "naslovnice/strani/kmetski-5-m.webp"
+   },
+   {
+    "n": 6,
+    "img": "naslovnice/strani/kmetski-6.webp",
+    "mini": "naslovnice/strani/kmetski-6-m.webp"
+   }
+  ]
  },
  {
   "id": "dom",
@@ -538,26 +1008,61 @@
     "w": 1000,
     "h": 595,
     "page": 7,
-    "text": "Izseljenci v Argentini pošiljajo brzojavke v Jugoslavijo. Država se tako uradno imenuje od leta 1929."
+    "text": "Izseljenci v Argentini pošiljajo brzojavke v Jugoslavijo. Država se tako uradno imenuje od leta 1929.",
+    "box": [
+     2.67,
+     19.96,
+     37.33,
+     15.97
+    ]
    },
    {
     "img": "naslovnice/namigi/dom-2.jpg",
     "w": 1000,
     "h": 178,
     "page": 8,
-    "text": "Oglej si datum žrebanja: 29. februar. Leto je torej prestopno."
+    "text": "Oglej si datum žrebanja: 29. februar. Leto je torej prestopno.",
+    "box": [
+     15.56,
+     59.31,
+     74.22,
+     9.5
+    ]
    },
    {
     "img": "naslovnice/namigi/dom-3.jpg",
     "w": 1000,
     "h": 277,
     "page": 2,
-    "text": "Nemčija voli predsednika, Hitler pa je še v opoziciji. Kancler je postal januarja 1933."
+    "text": "Nemčija voli predsednika, Hitler pa je še v opoziciji. Kancler je postal januarja 1933.",
+    "box": [
+     40.22,
+     5.99,
+     37.22,
+     7.42
+    ]
    }
   ],
   "src": "naslovnice/img/dom.jpg",
   "about": "Slovenski dom je začel izhajati v začetku tridesetih let, ko je bilo v Argentini že več slovenskih časopisov. Prvi, Gospodarstvo, je izšel leta 1926.",
   "story": "Švicarski lovec Rattin trdi, da je v brazilskem pragozdu srečal ujetega polkovnika Fawcetta. Britanski raziskovalec je izginil leta 1925 pri iskanju izgubljenega mesta. Našli ga niso nikoli.",
-  "mini": "naslovnice/mini/dom.jpg"
+  "mini": "naslovnice/mini/dom.jpg",
+  "pages": [
+   {
+    "n": 2,
+    "img": "naslovnice/strani/dom-2.webp",
+    "mini": "naslovnice/strani/dom-2-m.webp"
+   },
+   {
+    "n": 7,
+    "img": "naslovnice/strani/dom-7.webp",
+    "mini": "naslovnice/strani/dom-7-m.webp"
+   },
+   {
+    "n": 8,
+    "img": "naslovnice/strani/dom-8.webp",
+    "mini": "naslovnice/strani/dom-8-m.webp"
+   }
+  ]
  }
 ]
