@@ -33,6 +33,8 @@
 <body data-era="0">
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
     <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></symbol>
     <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2Z"/><path d="M8 7v11a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1H12v1a2 2 0 0 1-2 2"/><path d="M11 9h5M11 12.5h5"/></symbol>
@@ -70,6 +72,7 @@
       </nav>
 
       <nav class="nav-actions">
+        <button type="button" class="icon-btn icon-only" id="help" title="Kako igrati" aria-label="Kako igrati"><svg class="ic"><use href="#i-help" /></svg></button>
         <button type="button" class="icon-btn icon-only" id="theme" aria-label="Preklopi temno ali svetlo temo"><svg class="ic"><use href="#i-sun" /></svg></button>
       </nav>
     </div>
@@ -282,6 +285,65 @@
       <button id="zo" type="button" aria-label="Pomanjšaj">−</button>
       <button id="zi" type="button" aria-label="Povečaj">+</button>
       <button id="zc" type="button">Zapri</button>
+    </div>
+  </dialog>
+  <dialog class="np-modal" id="rules" aria-labelledby="rules-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="rules-title">Kako igrati</h3>
+        <button type="button" class="btn-close-modal" id="rules-x" aria-label="Zapri"><svg class="ic"><use href="#i-close" /></svg></button>
+      </div>
+      <ul class="rules-list">
+        <li>
+          <span class="rule-icon"><svg class="ic"><use href="#i-calendar" /></svg></span>
+          <div><strong>Vsak dan nova naslovnica.</strong> Pred tabo je prva stran starega slovenskega časopisa z zakritim datumom. Naslovnica je enaka za vse igralce in se zamenja ob polnoči.</div>
+        </li>
+        <li>
+          <span class="rule-icon red"><svg class="ic"><use href="#i-target" /></svg></span>
+          <div><strong>Pet poskusov.</strong> Časopisi so iz let 1840–1950. Letnico natipkaj, nastavi z drsnikom ali popravi z gumboma −1 in +1. Po vsakem poskusu izveš, ali je časopis <b>novejši ↑</b> ali <b>starejši ↓</b>.</div>
+        </li>
+        <li>
+          <span class="rule-icon"><svg class="ic"><use href="#i-zoom" /></svg></span>
+          <div><strong>Poglej od blizu.</strong> Naslovnico lahko povečaš. Pisava, cene, oglasi in novice povedo veliko o času, v katerem je časopis izšel.</div>
+        </li>
+        <li>
+          <span class="rule-icon gold"><svg class="ic"><use href="#i-news" /></svg></span>
+          <div><strong>Trije namigi.</strong> Vsak odklene notranjo stran iste številke ali na že odklenjeni označi novo mesto. Zraven dobiš še podatek o tistem času. Namig stane 10 točk.</div>
+        </li>
+        <li>
+          <span class="rule-icon gold"><svg class="ic"><use href="#i-check" /></svg></span>
+          <div><strong>Prej ko zadeneš, več točk.</strong>
+            <ul class="rules-tiers">
+              <li><span>🎯 1. poskus</span><span></span><b>100</b></li>
+              <li><span>2. poskus</span><span></span><b>80</b></li>
+              <li><span>3. poskus</span><span></span><b>60</b></li>
+              <li><span>4. poskus</span><span></span><b>40</b></li>
+              <li><span>5. poskus</span><span></span><b>20</b></li>
+              <li><span>Zgrešeno</span><span>1–9 let</span><b>9–1</b></li>
+            </ul>
+            Zadetek je tudi z namigi vreden vsaj 10 točk.
+          </div>
+        </li>
+        <li>
+          <span class="rule-icon emerald"><svg class="ic"><use href="#i-scroll" /></svg></span>
+          <div><strong>Zgodba in zbirka.</strong> Na koncu prebereš zanimivost o časopisu in o tem, o čem piše. Časopis, ki mu uganeš letnico, se shrani v tvojo zbirko.</div>
+        </li>
+        <li>
+          <span class="rule-icon"><svg class="ic"><use href="#i-users" /></svg></span>
+          <div><strong>Niz, prosta igra in sobe.</strong> Igraj vsak dan za dnevni niz. V prosti igri te čaka pet naslovnic, v sobah pa se pri naslovnici dneva pomeriš s prijatelji.</div>
+        </li>
+      </ul>
+    </div>
+  </dialog>
+  <dialog class="np-modal" id="intro" aria-labelledby="intro-title">
+    <div class="first-intro-card">
+      <b id="intro-title">Kako igraš</b>
+      <ol>
+        <li><span>1</span><p>Oglej si naslovnico. <b>Datum je zakrit.</b></p></li>
+        <li><span>2</span><p><b>Vpiši letnico</b> ali jo nastavi z <b>drsnikom</b>. Imaš pet poskusov, vsak ti pove, ali je časopis novejši ali starejši.</p></li>
+        <li><span>3</span><p>Če se zatakne, vzemi <b>namig</b>: odklene notranjo stran iste številke in stane 10 točk.</p></li>
+      </ol>
+      <button type="button" class="first-intro-go" id="intro-go">Začni ▸</button>
     </div>
   </dialog>
   <script src="naslovnice/jedro.js"></script>

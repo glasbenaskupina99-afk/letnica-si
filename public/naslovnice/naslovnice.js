@@ -241,7 +241,7 @@
     const t = today(), d = !dailyOpen(), won = d && t.g.includes(page(t.id).year), n = streak();
     const [y, m, dd] = day.split("-").map(Number);
     $("go-tag").textContent = `Naslovnica #${N.dayNumber(day)} · ${d ? `odigrano, ${won ? t.g.length : "X"}/${MAX}` : `${dd}. ${m}. ${y}`}`;
-    $("go-title").textContent = d ? "Poglej rezultat" : t.g.length || t.h ? "Nadaljuj z ugibanjem" : "Igraj naslovnico dneva";
+    $("go-title").textContent = d ? "Ugani letnico časopisa" : t.g.length || t.h ? "Nadaljuj z ugibanjem" : "Igraj naslovnico dneva";
     $("s-found").textContent = `${P.filter((p) => D.found[p.id]).length} od ${P.length}`;
     $("s-streak").textContent = `${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}`;
     $("s-best").textContent = pt(S.best);
@@ -403,9 +403,11 @@
     say("");
     draw();
     scrollTo(0, 0);
+    intro();
   }
   addEventListener("popstate", () => {
     if (!P.length || $("dlg").open) return;
+    for (const i of ["rules", "intro"]) if ($(i).open) $(i).close();
     setScreen(HASH[location.hash]);
     draw();
     scrollTo(0, 0);
@@ -496,6 +498,18 @@
   pan.onpointermove = (e) => drag && pan.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY);
   pan.onpointerup = pan.onpointercancel = () => (drag = null);
 
+  // Navodila: gumb v zgornji vrstici in kratka kartica pred prvo igro
+  const SEEN = "casolov_naslovnice_navodila";
+  function intro() {
+    if (!playing || load(SEEN) || Object.keys(D.found).length || Object.values(D.days).some((x) => x.g && x.g.length) || S.r || S.g.length) return;
+    if (!$("intro").open) $("intro").showModal();
+  }
+  $("intro").onclose = () => store(SEEN, 1);
+  $("intro-go").onclick = () => $("intro").close();
+  $("help").onclick = () => $("rules").showModal();
+  $("rules-x").onclick = () => $("rules").close();
+  $("rules").onclick = (e) => e.target === $("rules") && $("rules").close();
+
   // Tema je skupna z glavno igro
   $("theme").onclick = () => {
     const root = document.documentElement, light = root.dataset.theme !== "light";
@@ -525,6 +539,7 @@
     if (!S || !Array.isArray(S.ids) || S.ids.length !== ROUNDS || !S.ids.every(page) || !S.log || (dailyOpen() && S.ids.slice(S.r).includes(today().id))) S = fresh(S);
     draw();
     sendResults();
+    intro();
   }
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode, playing }));
