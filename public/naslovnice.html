@@ -157,6 +157,16 @@
             </div>
             <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
           </a>
+          <button type="button" class="panel menu-btn-archive" id="go-k">
+            <div class="panel-head">
+              <span class="panel-icon gold"><svg class="ic"><use href="#i-calendar" /></svg></span>
+              <div>
+                <div class="panel-title">Koledar naslovnic</div>
+                <div class="panel-sub">Zamudil včeraj? Včerajšnjo naslovnico lahko še nadoknadiš.</div>
+              </div>
+            </div>
+            <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </button>
           <a class="panel menu-btn-archive" href="/">
             <div class="panel-head">
               <span class="panel-icon violet"><svg class="ic"><use href="#i-calendar" /></svg></span>
@@ -184,10 +194,21 @@
     </section>
   </main>
 
+  <main class="container np-cal" id="cal" hidden>
+    <button type="button" class="np-back" id="cal-back"><svg class="ic"><use href="#i-arrow" /></svg>Začetni zaslon</button>
+    <div class="archive-header-card">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Koledar</div>
+        <h2>Pretekle naslovnice dneva</h2>
+        <p>Številka pod dnevom so tvoje točke, svetlejše zlato pomeni več točk. Zamujeno naslovnico lahko odigraš le še naslednji dan, starejše so zaklenjene 🔒.</p>
+      </div>
+    </div>
+    <div class="archive-grid" id="cal-grid"></div>
+  </main>
   <main class="container np" id="game" hidden>
     <div class="np-head">
       <div>
-        <button type="button" class="np-back" id="back"><svg class="ic"><use href="#i-arrow" /></svg>Začetni zaslon</button>
+        <button type="button" class="np-back" id="back"><svg class="ic"><use href="#i-arrow" /></svg><span id="back-t">Začetni zaslon</span></button>
         <h1>Katerega leta je izšel?</h1>
       </div>
       <div class="np-status">
@@ -340,7 +361,7 @@
         </li>
         <li>
           <span class="rule-icon gold"><svg class="ic"><use href="#i-news" /></svg></span>
-          <div><strong>Trije namigi.</strong> Vsak odklene notranjo stran iste številke ali na že odklenjeni označi novo mesto. Zraven dobiš še podatek o tistem času. Namig stane 10 točk.</div>
+          <div><strong>Trije namigi.</strong> Vsak odklene notranjo stran iste številke ali na njej pokaže drug izrezek. Zraven dobiš še podatek o tistem času. Namig stane 10 točk.</div>
         </li>
         <li>
           <span class="rule-icon gold"><svg class="ic"><use href="#i-check" /></svg></span>
@@ -362,7 +383,7 @@
         </li>
         <li>
           <span class="rule-icon"><svg class="ic"><use href="#i-users" /></svg></span>
-          <div><strong>Niz, prosta igra in sobe.</strong> Igraj vsak dan za dnevni niz. V prosti igri te čaka pet naslovnic, v sobah pa se pri naslovnici dneva pomeriš s prijatelji.</div>
+          <div><strong>Niz, prosta igra in sobe.</strong> Igraj vsak dan za dnevni niz. Včerajšnjo naslovnico lahko nadoknadiš v koledarju, a za niz ne šteje. V prosti igri te čaka pet naslovnic, v sobah pa se pri naslovnici dneva pomeriš s prijatelji.</div>
         </li>
       </ul>
     </div>

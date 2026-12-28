@@ -132,7 +132,9 @@
 }
 
 /* Začetni zaslon: gradniki so iz menija glavne igre, namesto časoplova je pahljača naslovnic */
-#start[hidden], #game[hidden] { display: none; }
+#start[hidden], #game[hidden], #cal[hidden], #timer[hidden], #rooms[hidden] { display: none; }
+.np-cal .np-back { margin: 4px 0 12px; }
+.np-cal .archive-header-card h2 { line-height: 1.1; }
 .np-start p { margin-top: 0; }
 .np-start a.panel { color: inherit; text-decoration: none; }
 .np-hero { background: radial-gradient(60% 90% at 78% 40%, #3a2a16, #0b1020 75%); }
@@ -198,3 +200,5 @@
   #hintbox .np-hints p { margin: 0; font-size: 14px; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) { .np-hintcard[open] { animation: none; } }
+.np-cal .archive-grid { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+.np-cal .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }

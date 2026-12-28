@@ -29,13 +29,17 @@
   let D = N.read(); // dnevne igre in zbirka
   let day = N.dateKey();
   let mode = "d"; // "d" = naslovnica dneva, "f" = prosta igra
-  let playing = false; // false = začetni zaslon
+  let playing = false; // false = začetni zaslon ali koledar
+  let cal = false; // koledar preteklih naslovnic
+  let pick = null; // datum pretekle naslovnice, odprte iz koledarja (null = današnja)
   let view = { id: null, n: 1, k: -1 }; // odprta stran časopisa in namig, označen na njej
 
   const today = () => D.days[day];
-  const G = () => (mode === "d" ? today() : S); // trenutna igra: g = poskusi, h = namigi, v = izbrana letnica
+  const shown = () => pick || day; // datum odprte naslovnice dneva
+  const that = () => D.days[shown()];
+  const G = () => (mode === "d" ? that() : S); // trenutna igra: g = poskusi, h = namigi, v = izbrana letnica
   const page = (id) => P.find((p) => p.id === id);
-  const cur = () => page(mode === "d" ? today().id : S.ids[S.r]);
+  const cur = () => page(mode === "d" ? that().id : S.ids[S.r]);
   const over = (id, g) => g.includes(page(id).year) || g.length >= MAX;
   const won = () => G().g.includes(cur().year);
   const done = () => over(cur().id, G().g);
@@ -52,8 +56,22 @@
   // ------------------------------------------------------------ začetek igre
   function openDay() {
     day = N.dateKey();
-    if (!D.days[day] || !page(D.days[day].id)) D.days[day] = { id: N.dailyId(day), g: [], h: 0, v: null };
+    openKey(day);
   }
+  function openKey(key) {
+    if (!D.days[key] || !page(D.days[key].id)) D.days[key] = { id: N.dailyId(key), g: [], h: 0, v: null };
+  }
+  // Pravilo je enako kot v Časolovu: zamujeni dan je odprt le še naslednji dan, podpornikom vsi
+  function supporter() {
+    const p = load("casolov_player");
+    try {
+      return !!(p && p.id && p.token) && localStorage.getItem("casolov_supporter") === p.id;
+    } catch {
+      return false;
+    }
+  }
+  const finishedDay = (key) => !!(D.days[key] && page(D.days[key].id) && over(D.days[key].id, D.days[key].g));
+  const canPlay = (key) => key >= N.EPOCH && key <= day && (key >= N.shiftKey(day, -1) || supporter());
   const dailyOpen = () => !over(today().id, today().g);
 
   function mix(a) {
@@ -174,15 +192,16 @@
   function draw() {
     const c = cur(), s = G(), d = done(), daily = mode === "d", [lo, hi] = lim();
     const pc = (v) => ((v - A) / (B - A)) * 100 + "%";
-    for (const [id, on] of [["tab-d", daily], ["tab-f", !daily]]) {
+    for (const [id, on] of [["tab-d", daily && !pick], ["tab-f", !daily]]) {
       $(id).classList.toggle("active", on);
       $(id).setAttribute("aria-pressed", on);
     }
 
     $("dots").hidden = daily;
+    $("back-t").textContent = daily && pick ? "Koledar" : "Začetni zaslon";
     if (daily) {
       const n = streak();
-      $("stat").textContent = `Naslovnica #${N.dayNumber(day)}` + (n ? ` · niz ${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}` : "");
+      $("stat").textContent = `Naslovnica #${N.dayNumber(shown())}` + (pick ? ` · ${dateText(pick)}` : n ? ` · niz ${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}` : "");
     } else {
       $("stat").textContent = pt(S.sum + (d ? pts() : 0)) + (S.best ? ` · rekord ${S.best}` : "");
       const log = [...S.log];
@@ -213,13 +232,13 @@
     $("marks").innerHTML = s.g.map((g) => `<i style="left:${pc(g)}"></i>`).join("");
 
     // Po koncu se pokažejo vsi izrezki, tudi neuporabljeni
-    const shown = d ? N.HINTS : s.h;
+    const count = d ? N.HINTS : s.h;
     const box = $("hints");
-    if (box.dataset.k !== c.id || box.children.length > shown) {
+    if (box.dataset.k !== c.id || box.children.length > count) {
       box.replaceChildren();
       box.dataset.k = c.id;
     }
-    for (let i = box.children.length; i < shown; i++) box.append(hintItem(c.hints[i], i));
+    for (let i = box.children.length; i < count; i++) box.append(hintItem(c.hints[i], i));
     $("hints-t").hidden = !d;
     if (d) $("facts").append($("clips"));
     else $("hintbox").prepend($("clips"));
@@ -233,11 +252,13 @@
     if (d) drawEnd(c, s, daily);
     drawStart();
     drawCollection();
+    if (cal) drawCalendar();
     save();
   }
 
   function drawStart() {
-    $("start").hidden = playing;
+    $("start").hidden = playing || cal;
+    $("cal").hidden = !cal;
     $("game").hidden = !playing;
     const t = today(), d = !dailyOpen(), won = d && t.g.includes(page(t.id).year), n = streak();
     const [y, m, dd] = day.split("-").map(Number);
@@ -262,10 +283,12 @@
     $("about").textContent = c.about;
     $("story").textContent = c.story;
     $("daily-end").hidden = !daily;
-    $("next").textContent = daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
+    $("next").textContent = daily && pick ? "Nazaj na koledar" : daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
     $("next").className = daily ? "btn-secondary-action" : "btn-next-round";
     if (daily) {
       $("emo").textContent = N.emojis(c.year, s.g);
+      $("timer").hidden = !!pick;
+      $("rooms").hidden = !!pick && pick !== N.shiftKey(day, -1); // v sobah šteta danes in včeraj
       tick();
       drawRooms();
     }
@@ -286,9 +309,9 @@
     const c = cur();
     if (won()) D.found[c.id] = D.found[c.id] || N.dateKey();
     if (mode !== "d") return;
-    Object.assign(today(), { p: pts(), w: won() });
+    Object.assign(that(), { p: pts(), w: won() });
     // Naslovnica dneva podaljša isti niz kot dnevni izziv; dan šteje le enkrat
-    if (day === N.dateKey()) {
+    if (!pick && day === N.dateKey()) {
       const m = load(MAIN) || {};
       if (m.lastCompletedDate !== day) {
         m.streak = m.lastCompletedDate === N.shiftKey(day, -1) ? (m.streak || 0) + 1 : 1;
@@ -330,7 +353,7 @@
     const player = load("casolov_player");
     const room = load("casolov_last_room");
     $("rooms").href = player && room ? `/#soba-${room}` : "/#sobe";
-    $("rooms").textContent = today().sent ? "Rezultat je v tvojih sobah. Primerjaj se s prijatelji" : "Tekmuj s prijatelji v zasebni sobi";
+    $("rooms").textContent = that().sent ? "Rezultat je v tvojih sobah. Primerjaj se s prijatelji" : "Tekmuj s prijatelji v zasebni sobi";
   }
 
   function tick() {
@@ -340,10 +363,10 @@
   }
   function dayCheck() {
     if (!P.length) return;
-    if (N.dateKey() !== day && (mode === "f" || done() || !today().g.length)) {
+    if (N.dateKey() !== day && (mode === "f" || pick || done() || !today().g.length)) {
       openDay();
       if (S.ids.slice(S.r).includes(today().id) && dailyOpen()) S = fresh(S);
-      say("");
+      if (!pick) say("");
       draw();
     } else if (mode === "d" && done()) tick();
   }
@@ -403,17 +426,26 @@
   $("hintcard").onclose = () => done() || $("f").scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
 
   // Zaslon je zapisan v naslovu (#dnevna, #prosta), da delujeta gumb Nazaj in osvežitev
-  const HASH = { "#dnevna": "d", "#prosta": "f" };
-  function setScreen(m) {
-    playing = !!m;
-    mode = m || mode;
+  // #koledar je seznam preteklih, #dnevna-2027-01-05 pa pretekla naslovnica
+  const HASH = { "#dnevna": "d", "#prosta": "f", "#koledar": "k" };
+  function fromHash() {
+    const key = (/^#dnevna-(\d{4}-\d\d-\d\d)$/.exec(location.hash) || [])[1];
+    if (!key) return [HASH[location.hash]];
+    return key === day ? ["d"] : canPlay(key) || finishedDay(key) ? ["d", key] : ["k"];
   }
-  function show(m) {
+  function setScreen(m, key) {
+    cal = m === "k";
+    playing = !!m && !cal;
+    if (playing) mode = m;
+    pick = key || null;
+    if (pick) openKey(pick);
+  }
+  function show(m, key) {
     const was = playing;
-    setScreen(m);
+    setScreen(m, key);
     try {
-      const url = m === "d" ? "#dnevna" : m === "f" ? "#prosta" : location.pathname + location.search;
-      history[was && m ? "replaceState" : "pushState"](null, "", url);
+      const url = key ? `#dnevna-${key}` : m === "k" ? "#koledar" : m === "d" ? "#dnevna" : m === "f" ? "#prosta" : location.pathname + location.search;
+      history[was && playing ? "replaceState" : "pushState"](null, "", url);
     } catch {
       /* okolje brez zgodovine */
     }
@@ -425,14 +457,18 @@
   addEventListener("popstate", () => {
     if (!P.length) return;
     for (const i of ["dlg", "hintcard", "stats", "rules", "intro"]) if ($(i).open) $(i).close();
-    setScreen(HASH[location.hash]);
+    setScreen(...fromHash());
+    say("");
     draw();
     scrollTo(0, 0);
   });
   $("tab-d").onclick = $("go-d").onclick = () => P.length && show("d");
   $("tab-f").onclick = $("go-f").onclick = () => P.length && show("f");
-  $("back").onclick = () => show(null);
+  $("go-k").onclick = () => P.length && show("k");
+  $("cal-back").onclick = () => show(null);
+  $("back").onclick = () => show(mode === "d" && pick ? "k" : null);
   $("next").onclick = () => {
+    if (mode === "d" && pick) return show("k");
     if (mode === "f") {
       const t = S.sum + pts();
       if (S.r === S.ids.length - 1) {
@@ -444,8 +480,8 @@
     $("win").focus({ preventScroll: true });
   };
   $("share").onclick = async () => {
-    const s = today(), h = s.h;
-    const text = `Časopisni Časolov #${N.dayNumber(day)}\n${$("emo").textContent} ${won() ? s.g.length : "X"}/${MAX}${h ? ` · ${h} ${form(h, ["namig", "namiga", "namigi", "namigov"])}` : ""}\nhttps://casolov.si/naslovnice`;
+    const s = that(), h = s.h;
+    const text = `Časopisni Časolov #${N.dayNumber(shown())}\n${$("emo").textContent} ${won() ? s.g.length : "X"}/${MAX}${h ? ` · ${h} ${form(h, ["namig", "namiga", "namigi", "namigov"])}` : ""}\nhttps://casolov.si/naslovnice`;
     const label = $("share-t");
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {
@@ -526,6 +562,45 @@
   $("help").onclick = () => $("rules").showModal();
   $("rules-x").onclick = () => $("rules").close();
   $("rules").onclick = (e) => e.target === $("rules") && $("rules").close();
+
+  // ---------------------------------------------------------------- koledar
+  // Isti videz kot koledar izzivov v Časolovu; toplina zlate so točke
+  const MONTHS = ["januar", "februar", "marec", "april", "maj", "junij", "julij", "avgust", "september", "oktober", "november", "december"];
+  const dateText = (key) => key.split("-").reverse().map(Number).join(". ");
+  function drawCalendar() {
+    const [ey, em] = N.EPOCH.split("-").map(Number);
+    let [y, m] = day.split("-").map(Number), html = "";
+    for (; y > ey || (y === ey && m >= em); m === 1 ? ((m = 12), y--) : m--) {
+      const lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+      let cells = '<span class="cal-cell empty" aria-hidden="true"></span>'.repeat(lead), played = 0;
+      for (let d = 1; d <= days; d++) {
+        const key = N.dateKey(new Date(y, m - 1, d)), now = key === day;
+        if (key > day || key < N.EPOCH) {
+          cells += `<span class="cal-cell off" aria-hidden="true"><b>${d}</b></span>`;
+          continue;
+        }
+        const name = `Naslovnica #${N.dayNumber(key)} · ${dateText(key)}`, x = D.days[key];
+        if (finishedDay(key)) {
+          played++;
+          const { year, paper } = page(x.id), p = N.points(year, x.g, x.h), t = `${name} · ${paper}, ${pt(p)}`;
+          cells += `<button type="button" class="cal-cell played${p === 100 ? " perfect" : ""}${now ? " today" : ""}" data-key="${key}" style="--heat: ${18 + Math.round(p * 0.72)}%" data-tip="${t}" aria-label="${t}"><b>${d}</b><i>${p} tč</i></button>`;
+        } else if (canPlay(key)) {
+          const t = `${name} · ${x && x.g.length ? "začeta" : "še ni odigrana"}`;
+          cells += `<button type="button" class="cal-cell open${now ? " today" : ""}" data-key="${key}" data-tip="${t}" aria-label="${t}"><b>${d}</b><i>${now ? "danes" : "▶"}</i></button>`;
+        } else cells += `<span class="cal-cell locked" role="img" data-tip="${name} · zaklenjena" aria-label="${name}, zaklenjena"><b>${d}</b><i>🔒</i></span>`;
+      }
+      html += `<section class="cal-month"><header class="cal-head"><h3>${MONTHS[m - 1]} ${y}</h3><span>${played} odigranih</span></header><div class="cal-grid">${["Pon", "Tor", "Sre", "Čet", "Pet", "Sob", "Ned"].map((w) => `<span class="cal-wd">${w}</span>`).join("")}${cells}</div></section>`;
+    }
+    $("cal-grid").innerHTML = `${html}<div class="cal-legend"><span><i class="lg-cell open"></i>Še ni odigrano</span>${supporter() ? "<span>⭐ Kot podpornik lahko odigraš vse pretekle naslovnice. Hvala!</span>" : '<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujeno naslovnico lahko odigraš le še naslednji dan</span>'}<span class="lg-scale">Točke <em>0</em><i class="lg-ramp"></i><em>100</em></span></div>`;
+  }
+  $("cal-grid").onclick = (e) => {
+    const b = e.target.closest("button[data-key]");
+    if (!b) return;
+    const key = b.dataset.key;
+    if (key === day) show("d");
+    else if (canPlay(key) || finishedDay(key)) show("d", key);
+    else drawCalendar(); // medtem je minila polnoč
+  };
 
   // -------------------------------------------------------------- statistika
   // Štejejo končane naslovnice dneva; dosežki se izračunajo iz shranjenih iger
@@ -622,8 +697,11 @@
       D = kept.D;
       mode = kept.mode;
       playing = kept.playing;
-    } else setScreen(HASH[location.hash]);
+      cal = !!kept.cal;
+      pick = kept.pick || null;
+    }
     openDay();
+    if (!(kept && kept.D)) setScreen(...fromHash());
     S = (kept && kept.S) || load(KEY);
     if (!S || !Array.isArray(S.ids) || S.ids.length !== ROUNDS || !S.ids.every(page) || !S.log || (dailyOpen() && S.ids.slice(S.r).includes(today().id))) S = fresh(S);
     draw();
@@ -631,7 +709,7 @@
     intro();
   }
   const hot = window.claude && window.claude.hot;
-  if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode, playing }));
+  if (hot && hot.snapshot) hot.snapshot(() => ({ S, D, mode, playing, cal, pick }));
   if (hot && hot.ready) hot.ready(start);
   else start(hot && hot.data);
 })();
