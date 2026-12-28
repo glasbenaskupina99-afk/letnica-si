@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b16" />
+  <title>Naslovnice — Časolov</title>
+  <meta name="description" content="Katerega leta je izšel ta časopis? Ugani letnico stare slovenske naslovnice v petih poskusih, z namigi in zanimivostmi." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="canonical" href="https://casolov.si/naslovnice" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Časolov" />
+  <meta property="og:locale" content="sl_SI" />
+  <meta property="og:url" content="https://casolov.si/naslovnice" />
+  <meta property="og:title" content="Naslovnice — Časolov" />
+  <meta property="og:description" content="Katerega leta je izšel ta časopis? Ugani letnico stare slovenske naslovnice v petih poskusih." />
+  <meta property="og:image" content="https://casolov.si/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem("letnica_si_state_v2") || "{}");
+      if (s.theme === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="naslovnice/naslovnice.css" />
+</head>
+<body data-era="0">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2Z"/><path d="M8 7v11a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1H12v1a2 2 0 0 1-2 2"/><path d="M11 9h5M11 12.5h5"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Časolov — na glavno igro" style="color: inherit; text-decoration: none;">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M9 6h14M9 26h14M11 6c0 6 10 6 10 10s-10 4-10 10M21 6c0 6-10 6-10 10s10 4 10 10" /></svg>
+        </div>
+        <div class="brand-title">
+          <p class="brand-name">Časo<span>lov</span></p>
+          <span class="brand-subtitle">Polet skozi slovensko zgodovino</span>
+        </div>
+      </a>
+      <nav class="nav-actions">
+        <a class="icon-btn" href="/" style="text-decoration: none;"><svg class="ic"><use href="#i-home" /></svg><span class="hide-sm">Meni</span></a>
+        <button type="button" class="icon-btn icon-only" id="theme" aria-label="Preklopi temno ali svetlo temo"><svg class="ic"><use href="#i-sun" /></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container np">
+    <div class="np-head">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Naslovnice</div>
+        <h1>Katerega leta je izšel?</h1>
+      </div>
+      <div class="np-status">
+        <div class="round-dots" id="dots" role="img"></div>
+        <p id="stat"></p>
+      </div>
+    </div>
+
+    <div class="np-grid">
+      <button type="button" class="np-cover" id="win" aria-label="Povečaj naslovnico">
+        <img id="pic" alt="Naslovnica starega časopisa z zakritim datumom" />
+        <span><svg class="ic"><use href="#i-zoom" /></svg>Povečaj</span>
+      </button>
+
+      <section class="guess-panel np-panel">
+        <div>
+          <h2 class="np-paper" id="paper">Nalagam časopise …</h2>
+          <p class="np-left" id="left"></p>
+        </div>
+        <ol class="np-tries" id="tries"></ol>
+
+        <form id="f" hidden>
+          <div class="np-row">
+            <button type="button" class="np-step" id="minus" aria-label="Eno leto manj">−1</button>
+            <input id="y" class="year-input filled" type="number" inputmode="numeric" aria-label="Letnica" autocomplete="off" />
+            <button type="button" class="np-step" id="plus" aria-label="Eno leto več">+1</button>
+          </div>
+          <div class="np-track"><div id="span"></div><div id="marks"></div>
+            <input id="sl" type="range" aria-label="Letnica na časovnem traku" /></div>
+          <div class="np-ends"><span id="lo"></span><b id="mid"></b><span id="hi"></span></div>
+          <button class="btn-submit-year">Ugibaj</button>
+        </form>
+        <p class="np-msg" id="msg" role="status"></p>
+
+        <div id="end" hidden>
+          <div class="verdict" id="verdict">
+            <div class="v-tag" id="tag"></div>
+            <div class="v-big" id="ans"></div>
+            <div class="v-dir" id="res"></div>
+          </div>
+          <p class="np-total" id="total"></p>
+        </div>
+
+        <div id="hb" hidden>
+          <ol class="np-hints" id="hints"></ol>
+          <button type="button" class="btn-secondary-action np-hint" id="hint"></button>
+        </div>
+      </section>
+
+      <section class="np-facts" id="facts" aria-label="Zanimivosti" hidden>
+        <div class="explanation-card">
+          <h2><svg class="ic"><use href="#i-news" /></svg>O časopisu</h2>
+          <p id="about"></p>
+        </div>
+        <div class="explanation-card">
+          <h2><svg class="ic"><use href="#i-scroll" /></svg>O čem piše</h2>
+          <p id="story"></p>
+        </div>
+        <button type="button" class="btn-next-round" id="next"></button>
+      </section>
+    </div>
+    <p class="np-fine">V eni igri je pet naslovnic. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Časolov</span>
+    <nav aria-label="Informacije">
+      <a href="/">Igra</a>
+      <a href="/naslovnice" aria-current="page">Naslovnice</a>
+      <a href="/o-igri">O igri</a>
+      <a href="/obdobja">Obdobja</a>
+      <a href="/dogodki">Dogodki</a>
+      <a href="/arhiv">Arhiv</a>
+      <a href="/zasebnost">Zasebnost</a>
+      <a href="/stik">Stik</a>
+    </nav>
+  </footer>
+
+  <dialog class="np-zoom" id="dlg" aria-label="Povečana naslovnica">
+    <div id="pan" tabindex="0"><img id="big" alt="Povečana naslovnica" /></div>
+    <div class="np-zoombar">
+      <button id="zo" type="button" aria-label="Pomanjšaj">−</button>
+      <button id="zi" type="button" aria-label="Povečaj">+</button>
+      <button id="zc" type="button">Zapri</button>
+    </div>
+  </dialog>
+  <script src="naslovnice/naslovnice.js"></script>
+</body>
+</html>

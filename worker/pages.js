@@ -14,7 +14,7 @@ const ERAS = globalThis.SLOVENIAN_ERAS;
 
 const EVENTS = globalThis.SLOVENIAN_EVENTS;
 
-const STATIC_PAGES = ["", "o-igri", "obdobja", "dogodki", "arhiv", "zasebnost", "stik"];
+const STATIC_PAGES = ["", "naslovnice", "o-igri", "obdobja", "dogodki", "arhiv", "zasebnost", "stik"];
 
 // Berljiv in stalen URL za vsak dogodek (iz naslova; ob podvojitvi doda številko)
 function slugify(text) {
@@ -62,6 +62,7 @@ function prettyDate(key) {
 function footer(current) {
   const links = [
     ["/", "Igra"],
+    ["/naslovnice", "Naslovnice"],
     ["/o-igri", "O igri"],
     ["/obdobja", "Obdobja"],
     ["/dogodki", "Dogodki"],
