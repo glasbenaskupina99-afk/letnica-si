@@ -5732,16 +5732,17 @@ html.touch .hint-touch { display: inline; }
   .ht-range { font-size: 8.5px; }
 }
 
-/* Vstopni meni: levi stolpec (prosta igra + podpora) */
+/* Vstopni meni: levo prosta igra, zbirka in zgodovina, desno na vrhu podpora (enako kot v Časopisnem) */
 .menu-main { display: flex; flex-direction: column; gap: 12px; }
 .menu-main .freeplay-menu-box { flex: 1; }
 @media (max-width: 760px) {
-  /* Telefon: prosta igra → sobe → podpora → ostalo */
+  /* Telefon: prosta igra → podpora → sobe → ostalo */
   .menu-main, .menu-side { display: contents; }
   .menu-actions-grid > * , .menu-main > *, .menu-side > * { order: 4; }
   .menu-main .freeplay-menu-box { order: 1; }
-  #btn-menu-open-rooms { order: 2; }
-  #btn-menu-support { order: 3; }
+  #btn-menu-support { order: 2; }
+  #btn-menu-open-rooms { order: 3; }
+  #btn-menu-open-collection, #btn-menu-open-history { order: 5; }
 }
 .menu-support-btn .panel-sub b { color: var(--text); font-weight: 700; }
 
