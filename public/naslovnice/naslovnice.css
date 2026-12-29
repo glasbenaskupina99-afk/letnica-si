@@ -133,6 +133,8 @@
 
 /* Začetni zaslon: gradniki so iz menija glavne igre, namesto časoplova je pahljača naslovnic */
 #start[hidden], #game[hidden], #cal[hidden], #timer[hidden], #rooms[hidden] { display: none; }
+#pay-new[hidden], #pay-known[hidden] { display: none; }
+.cal-cell.np-buy { cursor: pointer; }
 .np-cal .np-back { margin: 4px 0 12px; }
 .np-cal .archive-header-card h2 { line-height: 1.1; }
 .np-start p { margin-top: 0; }

@@ -72,6 +72,16 @@
   }
   const finishedDay = (key) => !!(D.days[key] && page(D.days[key].id) && over(D.days[key].id, D.days[key].g));
   const canPlay = (key) => key >= N.EPOCH && key <= day && (key >= N.shiftKey(day, -1) || supporter());
+  // Prosta igra: ena na dan (šteje dan, ko je začeta), podpornikom neomejeno
+  const freeDone = () => S.r === S.ids.length - 1 && over(S.ids[S.r], S.g);
+  const freeLocked = () => freeDone() && S.d === N.dateKey() && !supporter();
+  const startFree = () => mode === "f" && !S.d && (S.d = N.dateKey());
+  function toMidnight() {
+    const now = new Date(), min = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 60000);
+    return `${min >= 60 ? `${Math.floor(min / 60)} h ` : ""}${min % 60} min`;
+  }
+  let checkout = null; // povezava za nakup podpore; null = nakup ni na voljo
+  const canBuy = () => !!checkout && !supporter();
   const dailyOpen = () => !over(today().id, today().g);
 
   function mix(a) {
@@ -94,7 +104,7 @@
       .slice(0, ROUNDS)
       .map((p) => p.id);
     const seen = unseen.every((p) => ids.includes(p.id)) ? [] : old; // vse videne: nov krog
-    return { ids, seen: [...seen, ...ids], log: [], r: 0, g: [], h: 0, sum: 0, best: o.best || 0, v: null };
+    return { ids, seen: [...seen, ...ids], log: [], r: 0, g: [], h: 0, sum: 0, best: o.best || 0, v: null, d: null };
   }
 
   // ------------------------------------------------------------------- izris
@@ -268,9 +278,12 @@
     $("s-streak").textContent = `${n} ${form(n, ["dan", "dneva", "dnevi", "dni"])}`;
     $("s-best").textContent = pt(S.best);
     N.gameCards(!!((load(MAIN) || {}).dailyHistory || {})[N.dateKey()]);
-    const going = S.r || S.g.length || S.h;
-    $("s-freebtn").textContent = going ? "Nadaljuj prosto igro" : "Začni prosto igro";
-    $("s-free").textContent = going ? `Si pri ${S.r + 1}. naslovnici od ${ROUNDS}.` : `Največ ${100 * ROUNDS} točk. Današnja naslovnica se ne pojavi, dokler je ne odigraš.`;
+    const going = !freeDone() && (S.r || S.g.length || S.h), locked = freeLocked();
+    $("go-f").disabled = locked;
+    document.querySelectorAll("[data-support]").forEach((e) => (e.hidden = !canBuy()));
+    $("free-support").hidden = !(locked && canBuy());
+    $("s-freebtn").textContent = locked ? `Nova igra čez ${toMidnight()}` : going ? "Nadaljuj prosto igro" : "Začni prosto igro";
+    $("s-free").textContent = locked ? `Današnja prosta igra je odigrana: ${pt(S.sum + N.points(page(S.ids[S.r]).year, S.g, S.h))}.` : going ? `Si pri ${S.r + 1}. naslovnici od ${ROUNDS}.` : `${supporter() ? "⭐ Neomejeno" : "Ena igra na dan"}, največ ${100 * ROUNDS} točk. Današnja naslovnica se ne pojavi, dokler je ne odigraš.`;
   }
 
   function drawEnd(c, s, daily) {
@@ -279,12 +292,15 @@
     $("tag").textContent = w ? `Zadetek v ${s.g.length}. poskusu` : "Tokrat ni šlo. Pravilna letnica je";
     $("ans").textContent = c.year;
     $("res").textContent = `${c.date} · ${pt(pts())}${!w && pts() ? " za bližino" : ""}`;
-    $("total").textContent = last ? `Končni rezultat: ${t} od ${100 * S.ids.length}${t > S.best ? ", nov rekord!" : ""}` : "";
+    $("total").textContent = last ? `Končni rezultat: ${t} od ${100 * S.ids.length}${S.rec ? ", nov rekord!" : ""}` : "";
     $("about").textContent = c.about;
     $("story").textContent = c.story;
     $("daily-end").hidden = !daily;
-    $("next").textContent = daily && pick ? "Nazaj na koledar" : daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
-    $("next").className = daily ? "btn-secondary-action" : "btn-next-round";
+    // Po porabljeni prosti igri gumb ponudi podporo ali le pove, kdaj bo nova
+    const locked = !(daily && pick) && (daily || last) && freeLocked();
+    $("next").textContent = daily && pick ? "Nazaj na koledar" : locked ? (canBuy() ? "⭐ Neomejena prosta igra · 5 € enkratno" : `Nova prosta igra čez ${toMidnight()}`) : daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
+    $("next").disabled = locked && !canBuy();
+    $("next").className = daily || locked ? "btn-secondary-action" : "btn-next-round";
     if (daily) {
       $("emo").textContent = N.emojis(c.year, s.g);
       $("timer").hidden = !!pick;
@@ -308,6 +324,11 @@
   function finished() {
     const c = cur();
     if (won()) D.found[c.id] = D.found[c.id] || N.dateKey();
+    if (mode === "f" && freeDone()) {
+      const t = S.sum + pts();
+      S.rec = t > S.best;
+      S.best = Math.max(S.best, t);
+    }
     report("play", { mode: mode === "d" ? "daily" : "freeplay", date: mode === "d" ? shown() : undefined, page: c.id, guesses: G().g, hints: G().h });
     if (mode !== "d") return;
     Object.assign(that(), { p: pts(), w: won() });
@@ -364,9 +385,7 @@
   }
 
   function tick() {
-    const now = new Date();
-    const min = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 60000);
-    $("timer").textContent = `Nova naslovnica čez ${min >= 60 ? `${Math.floor(min / 60)} h ` : ""}${min % 60} min`;
+    $("timer").textContent = `Nova naslovnica čez ${toMidnight()}`;
   }
   function dayCheck() {
     if (!P.length) return;
@@ -375,7 +394,8 @@
       if (S.ids.slice(S.r).includes(today().id) && dailyOpen()) S = fresh(S);
       if (!pick) say("");
       draw();
-    } else if (mode === "d" && done()) tick();
+    } else if (!playing) drawStart();
+    else if (done()) draw();
   }
   setInterval(dayCheck, 30000);
   document.addEventListener("visibilitychange", () => document.hidden || dayCheck());
@@ -390,6 +410,7 @@
     const v = +$("y").value, [lo, hi] = lim(), y = cur().year;
     if (!Number.isInteger(v) || v < A || v > B) return say(`Vpiši letnico med ${A} in ${B}.`);
     if (v < lo || v > hi) return say(`To je že izključeno. Letnica je med ${lo} in ${hi}.`);
+    startFree();
     G().g.push(v);
     if (!done()) {
       const [a, b] = lim();
@@ -404,6 +425,7 @@
   };
   $("hint").onclick = () => {
     if (G().h >= N.HINTS || done()) return;
+    startFree();
     const k = G().h++;
     say("");
     turn(cur().hints[k].page, k);
@@ -448,6 +470,7 @@
     if (pick) openKey(pick);
   }
   function show(m, key) {
+    if (m === "f" && freeDone() && !freeLocked()) S = fresh(S); // končana igra se umakne novi
     const was = playing;
     setScreen(m, key);
     try {
@@ -463,7 +486,7 @@
   }
   addEventListener("popstate", () => {
     if (!P.length) return;
-    for (const i of ["dlg", "hintcard", "stats", "rules", "intro"]) if ($(i).open) $(i).close();
+    for (const i of ["dlg", "hintcard", "stats", "rules", "intro", "support"]) if ($(i).open) $(i).close();
     setScreen(...fromHash());
     say("");
     draw();
@@ -476,13 +499,8 @@
   $("back").onclick = () => show(mode === "d" && pick ? "k" : null);
   $("next").onclick = () => {
     if (mode === "d" && pick) return show("k");
-    if (mode === "f") {
-      const t = S.sum + pts();
-      if (S.r === S.ids.length - 1) {
-        S.best = Math.max(S.best, t);
-        S = fresh(S);
-      } else Object.assign(S, { log: [...S.log.slice(0, S.r), won()], sum: t, r: S.r + 1, g: [], h: 0, v: null });
-    }
+    if (freeLocked()) return openSupport();
+    if (mode === "f" && !freeDone()) Object.assign(S, { log: [...S.log.slice(0, S.r), won()], sum: S.sum + pts(), r: S.r + 1, g: [], h: 0, v: null });
     show("f");
     $("win").focus({ preventScroll: true });
   };
@@ -568,7 +586,7 @@
   $("intro-go").onclick = () => $("intro").close();
   $("help").onclick = () => $("rules").showModal();
   $("rules-x").onclick = () => $("rules").close();
-  $("rules").onclick = (e) => e.target === $("rules") && $("rules").close();
+  $("rules").addEventListener("click", (e) => e.target === $("rules") && $("rules").close());
 
   // ---------------------------------------------------------------- koledar
   // Isti videz kot koledar izzivov v Časolovu; toplina zlate so točke
@@ -594,13 +612,16 @@
         } else if (canPlay(key)) {
           const t = `${name} · ${x && x.g.length ? "začeta" : "še ni odigrana"}`;
           cells += `<button type="button" class="cal-cell open${now ? " today" : ""}" data-key="${key}" data-tip="${t}" aria-label="${t}"><b>${d}</b><i>${now ? "danes" : "▶"}</i></button>`;
-        } else cells += `<span class="cal-cell locked" role="img" data-tip="${name} · zaklenjena" aria-label="${name}, zaklenjena"><b>${d}</b><i>🔒</i></span>`;
+        } else if (canBuy()) cells += `<button type="button" class="cal-cell locked np-buy" data-tip="${name} · zaklenjena" aria-label="${name}, zaklenjena. Odkleni s podporo"><b>${d}</b><i>🔒</i></button>`;
+        else cells += `<span class="cal-cell locked" role="img" data-tip="${name} · zaklenjena" aria-label="${name}, zaklenjena"><b>${d}</b><i>🔒</i></span>`;
       }
       html += `<section class="cal-month"><header class="cal-head"><h3>${MONTHS[m - 1]} ${y}</h3><span>${played} odigranih</span></header><div class="cal-grid">${["Pon", "Tor", "Sre", "Čet", "Pet", "Sob", "Ned"].map((w) => `<span class="cal-wd">${w}</span>`).join("")}${cells}</div></section>`;
     }
+    $("cal-rule").textContent = supporter() ? "Kot podpornik lahko odigraš vse." : "Zamujeno naslovnico lahko odigraš le še naslednji dan, starejše so zaklenjene 🔒.";
     $("cal-grid").innerHTML = `${html}<div class="cal-legend"><span><i class="lg-cell open"></i>Še ni odigrano</span>${supporter() ? "<span>⭐ Kot podpornik lahko odigraš vse pretekle naslovnice. Hvala!</span>" : '<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujeno naslovnico lahko odigraš le še naslednji dan</span>'}<span class="lg-scale">Točke <em>0</em><i class="lg-ramp"></i><em>100</em></span></div>`;
   }
   $("cal-grid").onclick = (e) => {
+    if (e.target.closest(".locked")) return openSupport();
     const b = e.target.closest("button[data-key]");
     if (!b) return;
     const key = b.dataset.key;
@@ -608,6 +629,69 @@
     else if (canPlay(key) || finishedDay(key)) show("d", key);
     else drawCalendar(); // medtem je minila polnoč
   };
+
+  // ----------------------------------------------------------------- podpora
+  // Enkratnih 5 € odklene obe igri; status je vezan na profil in skupen s Časolovom
+  const player = () => {
+    const p = load("casolov_player");
+    return p && p.id && p.token ? p : null;
+  };
+  async function initSupport() {
+    try {
+      const res = await fetch("/api/support/config");
+      if (res.ok) checkout = (await res.json()).checkoutUrl || null;
+      const p = player();
+      const me = p && (await fetch("/api/me", { headers: { "x-casolov-player": p.token } }));
+      if (me && me.ok) {
+        if ((await me.json()).supporter) localStorage.setItem("casolov_supporter", p.id);
+        else if (localStorage.getItem("casolov_supporter") === p.id) localStorage.removeItem("casolov_supporter");
+      }
+    } catch {
+      /* brez povezave: ostane shranjeno stanje */
+    }
+    draw();
+  }
+  function openSupport() {
+    if (!canBuy()) return;
+    const p = player();
+    $("pay-new").hidden = !!p;
+    $("pay-known").hidden = !p;
+    $("pay-who").textContent = p ? p.name : "";
+    $("pay-by").textContent = new URL(checkout).hostname === "buy.stripe.com" ? "Stripe" : "Lemon Squeezy";
+    $("pay-err").hidden = true;
+    $("pay").disabled = false;
+    if (!$("support").open) $("support").showModal();
+  }
+  $("pay-form").onsubmit = async (e) => {
+    e.preventDefault();
+    $("pay-err").hidden = true;
+    $("pay").disabled = true;
+    try {
+      let p = player();
+      if (!p) {
+        const name = $("pay-name").value.trim();
+        if (name.length < 2) throw new Error("Vpiši vzdevek (vsaj 2 znaka).");
+        const res = await fetch("/api/players", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Profila ni bilo mogoče ustvariti.");
+        p = { id: data.player.id, name: data.player.name, token: data.token };
+        localStorage.setItem("casolov_player", JSON.stringify(p));
+      }
+      const u = new URL(checkout);
+      u.searchParams.set(u.hostname === "buy.stripe.com" ? "client_reference_id" : "checkout[custom][player_id]", p.id);
+      location.href = u.toString();
+    } catch (err) {
+      $("pay-err").textContent = err.message;
+      $("pay-err").hidden = false;
+      $("pay").disabled = false;
+    }
+  };
+  document.querySelectorAll("[data-support]").forEach((e) => (e.onclick = openSupport));
+  $("support-x").onclick = () => $("support").close();
+  $("support").addEventListener("click", (e) => e.target === $("support") && $("support").close());
+  // Vrnitev s strani za plačilo z gumbom Nazaj ali nakup v drugem zavihku
+  addEventListener("pageshow", (e) => e.persisted && P.length && initSupport());
+  addEventListener("storage", (e) => e.key === "casolov_supporter" && P.length && draw());
 
   // -------------------------------------------------------------- statistika
   // Štejejo končane naslovnice dneva; dosežki se izračunajo iz shranjenih iger
@@ -679,7 +763,7 @@
     $("stats").showModal();
   };
   $("stats-x").onclick = () => $("stats").close();
-  $("stats").onclick = (e) => e.target === $("stats") && $("stats").close();
+  $("stats").addEventListener("click", (e) => e.target === $("stats") && $("stats").close());
 
   // Tema je skupna z glavno igro
   $("theme").onclick = () => {
@@ -714,6 +798,7 @@
     draw();
     sendResults();
     report("visit");
+    initSupport();
     intro();
   }
   const hot = window.claude && window.claude.hot;

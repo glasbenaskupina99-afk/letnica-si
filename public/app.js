@@ -2789,8 +2789,8 @@ function announceNaslovnice() {
 }
 
 // ============================================================================
-// PODPORNIKI: enkratno plačilo 5 € (Lemon Squeezy) odklene vse pretekle
-// izzive in neomejeno prosto igro. Status je vezan na profil igralca.
+// PODPORNIKI: enkratno plačilo 5 € odklene vse pretekle izzive in neomejeno
+// prosto igro v Časolovu in Časopisnem Časolovu. Status je vezan na profil igralca.
 // ============================================================================
 const SUPPORTER_KEY = "casolov_supporter";
 const PLAYER_STORE_KEY = "casolov_player";
@@ -2883,8 +2883,9 @@ function openSupportModal(mode = "offer") {
   if (!body) return;
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const perks = `<ul class="support-perks">
-      <li><span>🗓️</span><p><b>Vsi pretekli izzivi</b> odklenjeni</p></li>
+      <li><span>🗓️</span><p><b>Vsi pretekli izzivi in naslovnice</b> odklenjeni</p></li>
       <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le ena na dan</p></li>
+      <li><span>🗞️</span><p>Velja za <b>obe igri</b>: Časolov in <a href="/naslovnice">Časopisni Časolov</a></p></li>
       <li><span>⭐</span><p>Enkratno plačilo, <b>za vedno</b> — brez naročnine</p></li>
     </ul>`;
   if (mode === "waiting") {

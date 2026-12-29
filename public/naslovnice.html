@@ -73,6 +73,7 @@
       </nav>
 
       <nav class="nav-actions">
+        <button type="button" class="icon-btn icon-only support-top" data-support hidden title="Podpri Časolov · 5 € enkratno" aria-label="Podpri Časolov">⭐</button>
         <button type="button" class="icon-btn icon-only" id="stats-open" title="Statistika" aria-label="Statistika"><svg class="ic"><use href="#i-chart" /></svg></button>
         <button type="button" class="icon-btn icon-only" id="help" title="Kako igrati" aria-label="Kako igrati"><svg class="ic"><use href="#i-help" /></svg></button>
         <button type="button" class="icon-btn icon-only" id="theme" aria-label="Preklopi temno ali svetlo temo"><svg class="ic"><use href="#i-sun" /></svg></button>
@@ -144,9 +145,20 @@
             </div>
             <div class="freeplay-info"><span id="s-free"></span></div>
             <button type="button" class="btn btn-emerald" id="go-f"><svg class="ic"><use href="#i-play" /></svg><span id="s-freebtn">Začni prosto igro</span></button>
+            <button type="button" class="support-link" id="free-support" data-support hidden>⭐ Želiš igrati naprej? Neomejena prosta igra · 5 € enkratno</button>
           </div>
         </div>
         <div class="menu-side">
+          <button type="button" class="panel menu-btn-archive menu-support-btn" data-support hidden>
+            <div class="panel-head">
+              <span class="panel-icon gold">⭐</span>
+              <div>
+                <div class="panel-title">Podpri Časolov · 5 €</div>
+                <div class="panel-sub"><b>Enkratno plačilo, ne naročnina.</b> Odklene obe igri: pretekle izzive in neomejeno prosto igro.</div>
+              </div>
+            </div>
+            <span class="archive-arrow"><svg class="ic"><use href="#i-arrow" /></svg></span>
+          </button>
           <a class="panel menu-btn-archive rooms-btn" href="/#sobe">
             <div class="panel-head">
               <span class="panel-icon blue"><svg class="ic"><use href="#i-users" /></svg></span>
@@ -200,7 +212,8 @@
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span>Koledar</div>
         <h2>Pretekle naslovnice dneva</h2>
-        <p>Številka pod dnevom so tvoje točke, svetlejše zlato pomeni več točk. Zamujeno naslovnico lahko odigraš le še naslednji dan, starejše so zaklenjene 🔒.</p>
+        <p>Številka pod dnevom so tvoje točke, svetlejše zlato pomeni več točk. <span id="cal-rule"></span></p>
+        <button type="button" class="support-cta" data-support hidden>⭐ Odkleni vse pretekle naslovnice in neomejeno igro · 5 € enkratno</button>
       </div>
     </div>
     <div class="archive-grid" id="cal-grid"></div>
@@ -289,7 +302,7 @@
         <button type="button" class="btn-next-round" id="next"></button>
       </section>
     </div>
-    <p class="np-fine">Vsak dan izide ena naslovnica, enaka za vse. V prosti igri jih je pet. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Če letnice ne uganeš, šteje najbližji poskus: leto mimo je 9 točk, dve leti 8 in tako naprej do 0. Namig odklene notranjo stran iste številke in na njej označi mesto. Letnice izida so zakrite. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
+    <p class="np-fine">Vsak dan izide ena naslovnica, enaka za vse. V prosti igri jih je pet, brezplačna je ena igra na dan. Zadetek v prvem poskusu prinese 100 točk, vsak naslednji poskus 20 manj, vsak namig 10 manj. Če letnice ne uganeš, šteje najbližji poskus: leto mimo je 9 točk, dve leti 8 in tako naprej do 0. Namig odklene notranjo stran iste številke in na njej označi mesto. Letnice izida so zakrite. Naslovnice: <a href="https://www.dlib.si" target="_blank" rel="noopener">Digitalna knjižnica Slovenije</a>.</p>
   </main>
 
   <footer class="site-footer">
@@ -340,6 +353,28 @@
       <div class="ach-grid" id="st-ach"></div>
     </div>
   </dialog>
+  <dialog class="np-modal" id="support" aria-labelledby="support-title">
+    <div class="modal-card support-card">
+      <div class="modal-top">
+        <h3 id="support-title">Podpri Časolov ⭐</h3>
+        <button type="button" class="btn-close-modal" id="support-x" aria-label="Zapri"><svg class="ic"><use href="#i-close" /></svg></button>
+      </div>
+      <p class="support-lead">Časolov in Časopisni Časolov sta <b>brez oglasov</b>, ustvarjam ju sam. Če sta ti všeč, ju podpri z enkratnim plačilom <b>5 €</b>. V zahvalo se ti odkleneta <b>obe igri</b>:</p>
+      <ul class="support-perks">
+        <li><span>🗓️</span><p><b>Vsi pretekli izzivi in naslovnice</b> odklenjeni</p></li>
+        <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le ena na dan</p></li>
+        <li><span>⭐</span><p>Enkratno plačilo, <b>za vedno</b>, brez naročnine</p></li>
+      </ul>
+      <form id="pay-form" novalidate>
+        <label class="support-name" id="pay-new">Izberi vzdevek, na katerega se shrani podpora (vidijo ga le prijatelji v sobah)
+          <input id="pay-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>
+        <p class="support-fine" id="pay-known">Podpora se shrani na tvoj profil <b id="pay-who"></b>.</p>
+        <button class="support-pay" id="pay">Podpri s 5 € · enkratno ▸</button>
+        <p class="support-error" id="pay-err" role="alert" hidden></p>
+      </form>
+      <p class="support-fine">Plačilo varno izvede <b id="pay-by">plačilni ponudnik</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>. Si že podpornik na drugi napravi? Tam v Časolovu odpri Sobe s prijatelji in izberi »Igraj na drugi napravi«.</p>
+    </div>
+  </dialog>
   <dialog class="np-modal" id="rules" aria-labelledby="rules-title">
     <div class="modal-card">
       <div class="modal-top">
@@ -383,7 +418,7 @@
         </li>
         <li>
           <span class="rule-icon"><svg class="ic"><use href="#i-users" /></svg></span>
-          <div><strong>Niz, prosta igra in sobe.</strong> Igraj vsak dan za dnevni niz. Včerajšnjo naslovnico lahko nadoknadiš v koledarju, a za niz ne šteje. V prosti igri te čaka pet naslovnic, v sobah pa se pri naslovnici dneva pomeriš s prijatelji.</div>
+          <div><strong>Niz, prosta igra in sobe.</strong> Igraj vsak dan za dnevni niz. Včerajšnjo naslovnico lahko nadoknadiš v koledarju, a za niz ne šteje. V prosti igri te čaka pet naslovnic, na voljo je ena igra na dan (podpornikom neomejeno). V sobah pa se pri naslovnici dneva pomeriš s prijatelji.</div>
         </li>
       </ul>
     </div>

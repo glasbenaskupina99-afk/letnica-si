@@ -5692,7 +5692,7 @@ html.touch .hint-touch { display: inline; }
 .support-top { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold); font-weight: 800; }
 @media (max-width: 380px) {
   /* Ozki telefoni: z gumbom ⭐ ostane le logotip, da gre vrstica v eno vrsto */
-  .topbar-inner:has(#btn-top-support:not([hidden])) .brand-title { display: none; }
+  .topbar-inner:has(.support-top:not([hidden])) .brand-title { display: none; }
 }
 .rb-star { font-size: 0.85em; cursor: help; }
 
