@@ -5905,14 +5905,14 @@ body:has(#menu-view.visible) .game-switch, body:has(#start:not([hidden])) .game-
 .game-cards i[hidden] { display: none; }
 @media (min-width: 861px) {
   .game-cards { gap: 12px; margin-bottom: 14px; }
-  .game-cards a { min-height: 118px; padding: 18px 22px; gap: 4px; transition: border-color 0.18s, transform 0.18s; }
-  .game-cards a[aria-current] { padding: 17px 21px; }
+  .game-cards a { min-height: 74px; padding: 10px 20px; gap: 1px; align-content: center; transition: border-color 0.18s, transform 0.18s; }
+  .game-cards a[aria-current] { padding: 9px 19px; }
   .game-cards a:not([aria-current]):hover { border-color: var(--gold); transform: translateY(-2px); }
-  .game-cards b { font-size: 25px; }
-  .game-cards span { font-size: 14.5px; }
-  .game-cards .ic { top: 50%; right: 32px; width: 44px; height: 44px; transform: translateY(-50%); }
-  .game-cards img { top: 12px; right: 24px; width: 88px; }
-  .game-cards i { top: 16px; left: 21px; font-size: 12.5px; }
+  .game-cards b { font-size: 20px; }
+  .game-cards span { font-size: 13.5px; }
+  .game-cards .ic { top: 50%; right: 28px; width: 30px; height: 30px; transform: translateY(-50%); }
+  .game-cards img { top: 9px; right: 20px; width: 62px; }
+  .game-cards i { top: 50%; left: auto; right: 104px; font-size: 12.5px; transform: translateY(-50%); }
 }
 
 /* Povabilo v Časopisni Časolov po koncu dnevnega izziva */
