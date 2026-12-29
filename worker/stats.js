@@ -10,6 +10,7 @@
 // ============================================================================
 
 import { todayKeyLjubljana } from "./pages.js";
+import { coverStatsPage } from "./stats-naslovnice.js";
 import { webhookSecret, checkoutUrl, setCheckoutUrl, supporterStats, stripeSecret, setStripeSecret } from "./support.js";
 
 // Dan, ko se je začelo štetje vseh iger
@@ -18,7 +19,7 @@ const VISITS_FROM = "2026-12-04";
 
 const EVENTS_BY_ID = new Map(globalThis.SLOVENIAN_EVENTS.map((e) => [e.id, e]));
 
-function esc(text) {
+export function esc(text) {
   return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
@@ -27,7 +28,7 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function shiftKey(key, days) {
+export function shiftKey(key, days) {
   const [y, m, d] = key.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
 }
@@ -54,14 +55,14 @@ async function dailySalt(env, day) {
   return again.salt;
 }
 
-async function visitorHash(env, request, day = todayKeyLjubljana()) {
+export async function visitorHash(env, request, day = todayKeyLjubljana()) {
   const ip = request.headers.get("cf-connecting-ip") || "neznan";
   return (await sha256(`${ip}|${await dailySalt(env, day)}`)).slice(0, 16);
 }
 
 // Omejitev števila dejanj na obiskovalca na dan (zaščita brezplačne kvote pred boti)
 // Velikodušno, ker si šola ali podjetje lahko deli en IP-naslov
-export const LIMITS_PER_DAY = { player: 60, room: 30, join: 150, freeplay: 200, login: 10, push: 30 };
+export const LIMITS_PER_DAY = { player: 60, room: 30, join: 150, freeplay: 200, login: 10, push: 30, naslovnice: 500 };
 
 export async function rateLimit(env, request, action, HttpError) {
   const max = LIMITS_PER_DAY[action];
@@ -106,7 +107,7 @@ function loginCookieHeader(value, maxAge) {
   return `${COOKIE}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
 }
 
-function loginPage(error = "") {
+function loginPage(error = "", here = "/statistika") {
   return new Response(
     `<!DOCTYPE html><html lang="sl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" /><title>Prijava — Časolov</title>
@@ -118,7 +119,7 @@ function loginPage(error = "") {
   button { width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 11px; background: #f5b942; color: #1a1203; font-weight: 800; font-size: 15px; cursor: pointer; }
   .err { color: #f87171; margin: 0 0 10px; font-size: 14px; }
 </style></head><body>
-<form method="post" action="/statistika">
+<form method="post" action="${here}">
   <h1>Časolov · <span>statistika</span></h1>
   ${error ? `<p class="err">${esc(error)}</p>` : ""}
   <input type="password" name="k" placeholder="Ključ" autocomplete="current-password" autofocus required />
@@ -130,10 +131,12 @@ function loginPage(error = "") {
 
 // GET/POST /statistika: prijava s ključem → piškotek (30 dni); ključ ne ostane v naslovu
 export async function statsRoute(request, env, url, Core, HttpError) {
+  const covers = url.searchParams.get("igra") === "casopisni";
+  const here = covers ? "/statistika?igra=casopisni" : "/statistika";
   const redirectHome = (cookie) =>
     new Response(null, {
       status: 303,
-      headers: { location: "/statistika", "set-cookie": loginCookieHeader(cookie, 60 * 60 * 24 * 30), "cache-control": "no-store" }
+      headers: { location: here, "set-cookie": loginCookieHeader(cookie, 60 * 60 * 24 * 30), "cache-control": "no-store" }
     });
 
   if (url.searchParams.get("odjava") !== null) {
@@ -159,18 +162,19 @@ export async function statsRoute(request, env, url, Core, HttpError) {
     try {
       await rateLimit(env, request, "login", HttpError);
     } catch {
-      return loginPage("Preveč poskusov prijave. Poskusi znova jutri.");
+      return loginPage("Preveč poskusov prijave. Poskusi znova jutri.", here);
     }
     const form = await request.formData().catch(() => null);
     key = form ? String(form.get("k") || "") : "";
-    if (!(await keyIsValid(env, key))) return loginPage("Napačen ključ.");
+    if (!(await keyIsValid(env, key))) return loginPage("Napačen ključ.", here);
   } else if (url.searchParams.get("k")) {
     key = url.searchParams.get("k");
-    if (!(await keyIsValid(env, key))) return loginPage("Napačen ključ.");
+    if (!(await keyIsValid(env, key))) return loginPage("Napačen ključ.", here);
   }
   if (key) return redirectHome(await sha256(`casolov-stats-cookie|${key}`));
 
-  if (!(await isStatsOwner(request, env))) return loginPage();
+  if (!(await isStatsOwner(request, env))) return loginPage("", here);
+  if (covers) return coverStatsPage(env);
   return statsPage(env, url, Core);
 }
 
@@ -253,6 +257,37 @@ export async function recordVisit(request, env, json) {
 }
 
 // ---------------------------------------------------------------- zasebna stran
+export const STATS_CSS = `
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #060a14; color: #eef2f8; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h1 span { color: #f5b942; }
+  h2 { font-size: 17px; margin: 32px 0 10px; color: #f5b942; }
+  .muted { color: #8592a8; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+  .card { background: #0f1729; border: 1px solid rgba(160,174,200,.18); border-radius: 14px; padding: 14px 16px; }
+  .card b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .card span { color: #8592a8; font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(160,174,200,.14); white-space: nowrap; }
+  td:first-child { white-space: normal; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8592a8; }
+  .r { text-align: right; }
+  .today { border: 1px solid rgba(245,185,66,.4); background: rgba(245,185,66,.07); border-radius: 18px; padding: 18px 18px 8px; margin-top: 20px; }
+  .today h2 { margin-top: 0; }
+  .today .card { background: rgba(6,10,20,.55); }
+  .hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 90px; margin: 14px 0 4px; }
+  .hours div { background: #f5b942; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+  .hours div.zero { background: rgba(160,174,200,.18); }
+  .hlabels { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; font-size: 10px; color: #8592a8; text-align: center; }
+  .tabs { display: flex; gap: 6px; margin: 12px 0 14px; }
+  .tabs a { padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(160,174,200,.25); color: #eef2f8; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .tabs a[aria-current] { background: #f5b942; border-color: #f5b942; color: #1a1203; }
+`;
+export const statsTabs = (cur) =>
+  `<nav class="tabs">${[["casolov", "/statistika", "Časolov"], ["casopisni", "/statistika?igra=casopisni", "Časopisni"]].map(([k, h, t]) => `<a href="${h}"${k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+
 async function statsPage(env, url, Core) {
   const today = todayKeyLjubljana();
   const from = shiftKey(today, -29);
@@ -414,33 +449,10 @@ async function statsPage(env, url, Core) {
   const html = `<!DOCTYPE html>
 <html lang="sl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" /><title>Statistika — Časolov</title>
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #060a14; color: #eef2f8; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h1 span { color: #f5b942; }
-  h2 { font-size: 17px; margin: 32px 0 10px; color: #f5b942; }
-  .muted { color: #8592a8; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
-  .card { background: #0f1729; border: 1px solid rgba(160,174,200,.18); border-radius: 14px; padding: 14px 16px; }
-  .card b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
-  .card span { color: #8592a8; font-size: 13px; }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(160,174,200,.14); white-space: nowrap; }
-  td:first-child { white-space: normal; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8592a8; }
-  .r { text-align: right; }
-  .today { border: 1px solid rgba(245,185,66,.4); background: rgba(245,185,66,.07); border-radius: 18px; padding: 18px 18px 8px; margin-top: 20px; }
-  .today h2 { margin-top: 0; }
-  .today .card { background: rgba(6,10,20,.55); }
-  .hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 90px; margin: 14px 0 4px; }
-  .hours div { background: #f5b942; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
-  .hours div.zero { background: rgba(160,174,200,.18); }
-  .hlabels { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; font-size: 10px; color: #8592a8; text-align: center; }
-</style></head>
+<style>${STATS_CSS}</style></head>
 <body><main>
   <h1>Časolov · <span>statistika iger</span> <a href="/statistika?odjava" style="float:right;font-size:13px;color:#8592a8;font-weight:500">Odjava</a></h1>
+  ${statsTabs("casolov")}
   <p class="muted">Danes je ${fmt(today)}. »Obiskovalci« so različni IP-naslovi, ki so odprli igro, »igralci« pa tisti, ki so odigrali vsaj eno igro; oboje se šteje na dan (iz IP-naslova in dnevno spremenljive vrednosti; IP-naslovi se ne shranjujejo). Isti igralec je na različne dni štet ločeno.</p>
 
   <section class="today">

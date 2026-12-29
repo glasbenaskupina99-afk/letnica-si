@@ -11,6 +11,7 @@ import "../public/naslovnice/jedro.js";
 import NASLOVNICE from "../public/naslovnice/pages.json";
 import { archiveIndex, archiveDay, sitemap, eventsIndex, eventPage } from "./pages.js";
 import { recordPlay, recordVisit, statsRoute, rateLimit, isStatsOwner } from "./stats.js";
+import { recordCoverVisit, recordCoverPlay } from "./stats-naslovnice.js";
 import { pushRoute, sendReminders } from "./push.js";
 import { supportRoute, isSupporter } from "./support.js";
 
@@ -563,6 +564,8 @@ async function handleApi(request, env, url) {
   if (path === "/api/rooms" && method === "POST") return createRoom(request, env);
   if (path === "/api/results" && method === "POST") return submitResult(request, env);
   if (path === "/api/naslovnica" && method === "POST") return submitNaslovnica(request, env);
+  if (path === "/api/naslovnica/play" && method === "POST") return recordCoverPlay(request, env, json, HttpError);
+  if (path === "/api/naslovnica/visit" && method === "POST") return recordCoverVisit(request, env, json);
   if (path === "/api/play" && method === "POST") return recordPlay(request, env, Core, json, HttpError);
   if (path === "/api/visit" && method === "POST") return recordVisit(request, env, json);
   if (path.startsWith("/api/support/")) return supportRoute(request, env, path, method, json, HttpError, isStatsOwner);

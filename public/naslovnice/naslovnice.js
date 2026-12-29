@@ -308,6 +308,7 @@
   function finished() {
     const c = cur();
     if (won()) D.found[c.id] = D.found[c.id] || N.dateKey();
+    report("play", { mode: mode === "d" ? "daily" : "freeplay", date: mode === "d" ? shown() : undefined, page: c.id, guesses: G().g, hints: G().h });
     if (mode !== "d") return;
     Object.assign(that(), { p: pts(), w: won() });
     // Naslovnica dneva podaljša isti niz kot dnevni izziv; dan šteje le enkrat
@@ -321,6 +322,12 @@
     }
     save();
     sendResults();
+  }
+
+  // Anonimna statistika (samo na strežniku igre); napaka ne vpliva na igro
+  function report(what, body) {
+    if (!/^https?:$/.test(location.protocol) || window.claude) return;
+    fetch(`/api/naslovnica/${what}`, { method: "POST", keepalive: true, ...(body && { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) }).catch(() => {});
   }
 
   let sending = false;
@@ -706,6 +713,7 @@
     if (!S || !Array.isArray(S.ids) || S.ids.length !== ROUNDS || !S.ids.every(page) || !S.log || (dailyOpen() && S.ids.slice(S.r).includes(today().id))) S = fresh(S);
     draw();
     sendResults();
+    report("visit");
     intro();
   }
   const hot = window.claude && window.claude.hot;
