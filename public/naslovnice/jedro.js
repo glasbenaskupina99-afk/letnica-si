@@ -1,7 +1,7 @@
 // Naslovnice: skupna pravila za stran /naslovnice, glavno igro in strežnik (worker)
 (() => {
   // Dan, ko izide naslovnica #1
-  const EPOCH = "2026-12-28";
+  const EPOCH = "2026-12-29";
   // Vrstni red dnevnih naslovnic. Nove dodaj NA KONEC: pridejo na vrsto takoj, ko
   // se obstoječe iztečejo; ko zmanjka novih, se seznam začne znova.
   const ORDER = [
