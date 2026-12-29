@@ -2882,10 +2882,14 @@ function openSupportModal(mode = "offer") {
   const body = document.getElementById("support-body");
   if (!body) return;
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const perks = `<ul class="support-perks">
+  const perks = `<div class="both-games" role="img" aria-label="Ena podpora odklene obe igri: Časolov in Časopisni Časolov">
+      <span><svg class="ic"><use href="#i-calendar" /></svg><b>Časolov</b><small>✓ vključen</small></span>
+      <i>+</i>
+      <span><svg class="ic"><use href="#i-scroll" /></svg><b>Časopisni</b><small>✓ vključen</small></span>
+    </div>
+    <ul class="support-perks">
       <li><span>🗓️</span><p><b>Vsi pretekli izzivi in naslovnice</b> odklenjeni</p></li>
       <li><span>♾️</span><p><b>Neomejena prosta igra</b>, ne le ena na dan</p></li>
-      <li><span>🗞️</span><p>Velja za <b>obe igri</b>: Časolov in <a href="/naslovnice">Časopisni Časolov</a></p></li>
       <li><span>⭐</span><p>Enkratno plačilo, <b>za vedno</b> — brez naročnine</p></li>
     </ul>`;
   if (mode === "waiting") {
@@ -2893,7 +2897,8 @@ function openSupportModal(mode = "offer") {
   } else if (mode === "thanks" || (mode === "offer" && isSupporterLocal())) {
     const p = storedPlayer();
     const link = p ? `${location.origin}/#prenos-${p.token}` : "";
-    body.innerHTML = `<p class="support-lead">Hvala, da podpiraš Časolov! ⭐</p>${perks}
+    body.innerHTML = `<p class="support-lead">Hvala za podporo! ⭐ Odklenjeni imaš <b>obe igri</b>.</p>${perks}
+      <p class="support-fine"><a href="/naslovnice">Odpri Časopisni Časolov ▸</a></p>
       ${p ? `<div class="support-transfer">
         <p class="st-title">📱 Igraš tudi na drugi napravi?</p>
         <p class="st-text">Podpora je shranjena <b>v tem brskalniku</b>. Da jo dobiš tudi na telefonu ali računalniku, odpri spodnjo povezavo na drugi napravi. Pošlji jo samo sebi in jo shrani — z njo podporo obnoviš tudi, če počistiš brskalnik.</p>
@@ -2920,11 +2925,11 @@ function openSupportModal(mode = "offer") {
       <p class="support-fine">Če si plačal, osveži stran čez minuto ali dve. Če se odklepanje ne zgodi, piši prek strani <a href="/stik">Stik</a> in priloži številko naročila iz e-pošte.</p>`;
   } else {
     const p = storedPlayer();
-    body.innerHTML = `<p class="support-lead">Časolov je <b>brez oglasov</b> in ga ustvarjam sam. Če ti je igra všeč, jo podpri z enkratnim plačilom <b>5 €</b> — denar gre za njeno delovanje (strežnik, domena, nova vprašanja). V zahvalo dobiš:</p>
+    body.innerHTML = `<p class="support-lead">Obe igri sta <b>brez oglasov</b> in ju ustvarjam sam. Če sta ti všeč, ju podpri z <b>enim plačilom 5 €</b> — denar gre za njuno delovanje (strežnik, domena, nova vprašanja). V zahvalo v obeh dobiš:</p>
       ${perks}
       ${p ? `<p class="support-fine">Podpora se shrani na tvoj profil <b>${esc(p.name)}</b>.</p>` : `<label class="support-name">Izberi vzdevek, na katerega se shrani podpora (vidijo ga le prijatelji v sobah)
         <input id="support-name" maxlength="24" autocomplete="nickname" placeholder="npr. Zgodovinar" /></label>`}
-      <button type="button" class="support-pay" id="support-pay">Podpri s 5 € · enkratno ▸</button>
+      <button type="button" class="support-pay" id="support-pay">Odkleni obe igri · 5 € enkratno ▸</button>
       <p class="support-error" id="support-error" hidden></p>
       <p class="support-fine">Plačilo varno izvede <b>${supportProvider()}</b>, ki ti pošlje tudi račun. Ob nakupu sprejmeš <a href="/pogoji">pogoje</a>.</p>`;
     document.getElementById("support-pay").addEventListener("click", startSupportCheckout);

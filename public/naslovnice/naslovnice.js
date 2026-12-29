@@ -298,7 +298,7 @@
     $("daily-end").hidden = !daily;
     // Po porabljeni prosti igri gumb ponudi podporo ali le pove, kdaj bo nova
     const locked = !(daily && pick) && (daily || last) && freeLocked();
-    $("next").textContent = daily && pick ? "Nazaj na koledar" : locked ? (canBuy() ? "⭐ Neomejena prosta igra · 5 € enkratno" : `Nova prosta igra čez ${toMidnight()}`) : daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
+    $("next").textContent = daily && pick ? "Nazaj na koledar" : locked ? (canBuy() ? "⭐ Odkleni obe igri · 5 € enkratno" : `Nova prosta igra čez ${toMidnight()}`) : daily ? "Igraj prosto igro" : last ? "Nova igra" : "Naslednja naslovnica";
     $("next").disabled = locked && !canBuy();
     $("next").className = daily || locked ? "btn-secondary-action" : "btn-next-round";
     if (daily) {
