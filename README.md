@@ -1,14 +1,14 @@
-# 🇸🇮 Časolov — polet skozi slovensko zgodovino (0 – 2026)
+# 🇸🇮 Časolov — polet skozi slovensko zgodovino (0 – danes)
 
 Interaktivna dnevna igra slovenske zgodovine po vzoru **Eraly.io**.
 
 ## 🛸 Kako deluje igra?
 - **Dnevni izziv brez ponavljanja:** vsak dan je iz vsakega sklopa izbran en dogodek; v vsakem ciklu (toliko dni, kolikor ima sklop dogodkov) pride na vrsto vsak dogodek sklopa natanko enkrat, med dvema ponovitvama pa je vedno vsaj pol cikla.
-- **Popotovanje od leta `0` do leta `2026`:** Tvoj časoplov s popotnikom štarta v **letu 0**. V vsaki igri dobiš **5 zgodovinskih dogodkov** iz slovenske zgodovine (od rimske Emone in Karantanije do osamosvojitve in sodobne Slovenije).
+- **Popotovanje od leta `0` do sedanjega leta:** Tvoj časoplov s popotnikom štarta v **letu 0**. V vsaki igri dobiš **5 zgodovinskih dogodkov** iz slovenske zgodovine (od rimske Emone in Karantanije do osamosvojitve in sodobne Slovenije).
 - **⏱️ 20 sekund na vprašanje:** Za vsak dogodek imaš natanko **20 sekund**, da vpišeš letnico. Če čas poteče brez odgovora, motor časoplova obstane (`0 točk`, `+0 let premika`).
-- **60fps animacija poleta skozi 5 zgodovinskih dob:** Po vsakem odgovoru časoplov poleti čez drsečo pokrajino slovenskih zgodovinskih mejnikov (*Rimska Emona*, *Knežji kamen*, *Brižinski spomeniki*, *Blejski otok*, *Grad Celjskih grofov*, *Trubarjev Katekizem*, *Južna železnica*, *Aljažev stolp*, *Plečnikova Ljubljana*, *Samostojna Slovenija 1991* ➔ *Portal 2026*).
+- **60fps animacija poleta skozi 5 zgodovinskih dob:** Po vsakem odgovoru časoplov poleti čez drsečo pokrajino slovenskih zgodovinskih mejnikov (*Rimska Emona*, *Knežji kamen*, *Brižinski spomeniki*, *Blejski otok*, *Grad Celjskih grofov*, *Trubarjev Katekizem*, *Južna železnica*, *Aljažev stolp*, *Plečnikova Ljubljana*, *Samostojna Slovenija 1991* ➔ *Portal sedanjosti*).
 - **⚡ Zlato nebo (Golden Sky):** Ob zadetku točne letnice (`0 let` odstopanja) se nebo obarva v zlato barvo.
-- **🎯 Ekskluzivni cilj leta 2026:** V **leto 2026** priletiš **zgolj in samo, če zadeneš vseh 5 letnic točno v nulo!**
+- **🎯 Ekskluzivni cilj:** V **sedanje leto** (leto izziva, samodejno iz datuma) priletiš **zgolj in samo, če zadeneš vseh 5 letnic točno v nulo!**
 
 ## ✨ Doživetje
 - **Zvok in vibracija** (sintetizirano v brskalniku, brez datotek): motor, ki sledi hitrosti, prehodi obdobij, zlati zvončki, tiktakanje zadnjih sekund — izklop z gumbom v zgornji vrstici.

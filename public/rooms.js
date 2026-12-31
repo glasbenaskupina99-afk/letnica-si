@@ -459,7 +459,7 @@ const CasolovRooms = (() => {
             <span class="rb-year">${r.reachedYear}</span>
             <span class="rb-points">${r.points} tč</span>`;
         if (r.late) detail += `<span class="rb-late" title="Odigrano po dnevu izziva — ne šteje na lestvicah sobe">⏪ ne šteje</span>`;
-        return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${(r.reachedYear === 2026 || r.points === 100) && cover === ("tries" in r) && !r.late ? " perfect" : ""}">
+        return `<li class="rb-row${r.isYou ? " you" : ""}${r.late ? " late" : ""}${(isLanding(r.reachedYear) || r.points === 100) && cover === ("tries" in r) && !r.late ? " perfect" : ""}">
             <span class="rb-rank">${rank}</span>
             <span class="rb-name">${esc(r.name)}${r.supporter ? ' <span class="rb-star" title="Podpornik Časolova">⭐</span>' : ""}${r.isYou ? " <em>(ti)</em>" : ""}</span>
             ${detail}
@@ -577,7 +577,7 @@ const CasolovRooms = (() => {
         </div>
         <div class="room-week-scroll">
           <table class="room-week-table">
-            <thead><tr><th class="num">#</th><th>Igralec</th><th class="num">Dni</th><th class="num">Točke</th>${cover ? `<th class="num">Uganjene</th>` : `<th class="num">Povp. leto</th><th class="num">2026</th>`}</tr></thead>
+            <thead><tr><th class="num">#</th><th>Igralec</th><th class="num">Dni</th><th class="num">Točke</th>${cover ? `<th class="num">Uganjene</th>` : `<th class="num">Povp. leto</th><th class="num" title="Pristanki v sedanjosti">Cilj</th>`}</tr></thead>
             <tbody>${tableRows(activePeriod.rows)}</tbody>
           </table>
         </div>

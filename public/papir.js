@@ -153,7 +153,7 @@
       if (h && (k < 0 || k > 3)) continue;
       if (!h && k > 3 && at(RX, u - 1) > 0.95 && at(RY, u - 1) > 1.1) break;
       const id = b - k,
-        sk = h ? sky : this.paperSky(clamp(this.displayYear + (1.5 - u) * STEP * 0.8 * fb, 0, 2026)),
+        sk = h ? sky : this.paperSky(clamp(this.displayYear + (1.5 - u) * STEP * 0.8 * fb, 0, goalYear)),
         outer = h ? PAGE : sk.top,
         a = clamp(u + 1, 0, 1);
       const v = clamp(u, 0, 3),

@@ -271,7 +271,7 @@ function monthStartKey(key) {
 async function periodTotals(env, code, from, to) {
   const rows = await env.DB.prepare(
     `SELECT r.player_id, COUNT(*) AS days, SUM(r.points) AS points, SUM(r.reached_year) AS years,
-            SUM(CASE WHEN r.reached_year = 2026 THEN 1 ELSE 0 END) AS landings
+            SUM(CASE WHEN r.reached_year >= 2026 THEN 1 ELSE 0 END) AS landings
        FROM results r JOIN room_members m ON m.player_id = r.player_id AND m.room_code = ?
       WHERE r.date_key BETWEEN ? AND ? AND r.on_time = 1
       GROUP BY r.player_id`

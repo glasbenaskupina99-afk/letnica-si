@@ -8,6 +8,20 @@
 // začne nov izziv z naslednjo številko, prejšnji pa ostane v koledarju.
 const EPOCH_START = new Date(2026, 10, 18);
 
+// Cilj poleta je leto izziva: izzivi iz leta 2026 letijo do 2026, od 1. 1. 2027
+// do 2027 in tako naprej. Shranjeni rezultati starih izzivov ostanejo enaki.
+// Pristanek v cilju je zato vsako doseženo leto >= FIRST_GOAL_YEAR: brez petih
+// točnih letnic je največ 4950 točk, kar je še desetletja premalo za 2026.
+const FIRST_GOAL_YEAR = 2026;
+
+function goalYearFor(dateKey) {
+  return Math.max(FIRST_GOAL_YEAR, Number(String(dateKey).slice(0, 4)) || 0);
+}
+
+function isLanding(reachedYear) {
+  return reachedYear >= FIRST_GOAL_YEAR;
+}
+
 // ============================================================================
 // POMOŽNE FUNKCIJE ZA DATUME IN DETERMINISTIČNO SEME (SEED)
 // ============================================================================
@@ -158,8 +172,8 @@ function orderDailyEvents(dateKey, events) {
 }
 
 // ============================================================================
-// TOČKOVANJE IN IZRAČUN POLETA OD LETA 0 DO LETA 2026
-// (Do leta 2026 priletiš ZGOLJ, če zadeneš vseh 5 letnic točno v nulo!)
+// TOČKOVANJE IN IZRAČUN POLETA OD LETA 0 DO CILJA (goalYearFor)
+// (Do cilja priletiš ZGOLJ, če zadeneš vseh 5 letnic točno v nulo!)
 // ============================================================================
 // ============================================================================
 // TOČKOVANJE — od UNIFIED_SCORING_FROM enotno za vsa obdobja:
@@ -215,18 +229,18 @@ function calculateScore(guessYear, actualYear, eraId, dateKey = null) {
   return { points, ...tierForPoints(points, diff) };
 }
 
-function computeJourneyYearFromGuesses(guesses) {
+function computeJourneyYearFromGuesses(guesses, goal) {
   if (!guesses || guesses.length === 0) return 0;
   const totalPoints = guesses.reduce((sum, g) => sum + g.points, 0);
   const allFivePerfect =
     guesses.length === 5 && guesses.every((g) => !g.timedOut && g.diff === 0);
 
   if (allFivePerfect) {
-    return 2026;
+    return goal;
   }
 
-  const calculated = Math.floor((totalPoints / 5000) * 2026);
-  return Math.min(2025, calculated);
+  const calculated = Math.floor((totalPoints / 5000) * goal);
+  return Math.min(FIRST_GOAL_YEAR - 1, calculated);
 }
 
 // ============================================================================
@@ -238,14 +252,15 @@ function scoreDailyAnswers(dateKey, answers) {
   if (!Array.isArray(answers) || answers.length !== events.length) {
     throw new Error("Pričakovanih je natanko 5 odgovorov.");
   }
+  const goal = goalYearFor(dateKey);
   const guesses = events.map((ev, i) => {
     const raw = answers[i];
     if (raw === null || raw === undefined) {
       return { eventId: ev.id, guessYear: null, actualYear: ev.year, diff: null, points: 0, tier: "tier-miss", emoji: "⏰", timedOut: true };
     }
     const guessYear = Number(raw);
-    if (!Number.isInteger(guessYear) || guessYear < 1 || guessYear > 2026) {
-      throw new Error("Letnica mora biti celo število med 1 in 2026.");
+    if (!Number.isInteger(guessYear) || guessYear < 1 || guessYear > goal) {
+      throw new Error(`Letnica mora biti celo število med 1 in ${goal}.`);
     }
     const { points, tier, emoji } = calculateScore(guessYear, ev.year, ev.era, dateKey);
     return { eventId: ev.id, guessYear, actualYear: ev.year, diff: Math.abs(guessYear - ev.year), points, tier, emoji, timedOut: false };
@@ -254,7 +269,7 @@ function scoreDailyAnswers(dateKey, answers) {
   return {
     guesses,
     points,
-    reachedYear: computeJourneyYearFromGuesses(guesses),
+    reachedYear: computeJourneyYearFromGuesses(guesses, goal),
     exactCount: guesses.filter((g) => !g.timedOut && g.diff === 0).length,
     emojis: guesses.map((g) => g.emoji).join("")
   };
@@ -307,6 +322,7 @@ globalThis.CasolovCore = {
   difficultyStars,
   performanceRating,
   EPOCH_START,
+  goalYearFor,
   formatDateKey,
   getDayNumberFromDateKey,
   getDayIndexFromDateKey,

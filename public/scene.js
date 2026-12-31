@@ -8,6 +8,9 @@ const PREFERS_REDUCED_MOTION =
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Cilj poleta; app.js ga nastavi za vsako igro (setGoalYear)
+let goalYear = goalYearFor(formatDateKey(new Date()));
+
 const LANDMARKS = [
   { year: 14, name: "Rimska Emona", type: "emona", desc: "Rimska kolonija na mestu današnje Ljubljane z mogočnim obzidjem in vrati.", h: 50 },
   { year: 394, name: "Bitka pri Mrzli reki", type: "claustra", desc: "Pri Mrzli reki v Vipavski dolini Teodozij premaga uzurpatorja Evgenija.", h: 34 },
@@ -21,7 +24,7 @@ const LANDMARKS = [
   { year: 1895, name: "Aljažev stolp", type: "aljaz", desc: "Župnik Jakob Aljaž na vrh Triglava postavi kovinski stolp.", h: 82 },
   { year: 1932, name: "Plečnikovo Tromostovje", type: "plecnik", desc: "Plečnik je stari most v letih 1929–1932 razširil v Tromostovje.", h: 40 },
   { year: 1991, name: "Samostojna Slovenija", type: "slovenija91", desc: "Razglasitev samostojne Republike Slovenije.", h: 76 },
-  { year: 2026, name: "CILJ · SEDANJOST", type: "portal2026", desc: "Sedanjost — dosežeš jo le s petimi zadetki v nulo.", h: 92 }
+  { get year() { return goalYear; }, name: "CILJ · SEDANJOST", type: "portal2026", desc: "Sedanjost — dosežeš jo le s petimi zadetki v nulo.", h: 92 }
 ];
 
 const ERA_GATES = [
@@ -333,7 +336,7 @@ class EralySceneRenderer {
     if (!d) return;
     const rounded = Math.round(yearVal);
     if (d.year) d.year.textContent = `${rounded}`;
-    if (d.fill) d.fill.style.width = `${clamp((yearVal / 2026) * 100, 0, 100)}%`;
+    if (d.fill) d.fill.style.width = `${clamp((yearVal / goalYear) * 100, 0, 100)}%`;
     if (d.eraPill) {
       const name = `${eraNameForYear(rounded)} · Leto ${rounded}`;
       if (name !== this.lastEraName) {
@@ -365,7 +368,7 @@ class EralySceneRenderer {
     let raw = 0;
 
     if (this.isPreview) {
-      this.displayYear = (this.displayYear + dt * 0.065) % 2026;
+      this.displayYear = (this.displayYear + dt * 0.065) % goalYear;
       raw = 0.42;
       if (this.displayYear > prevYear) this.detectCrossings(prevYear, this.displayYear, now);
     } else if (this.isFlying) {
@@ -397,7 +400,7 @@ class EralySceneRenderer {
     this.shipPitch = lerp(this.shipPitch, pitchTarget, 1 - Math.exp(-dt / 120));
     if (!this.isFlying) this.stallDip = lerp(this.stallDip, 0, 1 - Math.exp(-dt / 200));
 
-    const gTarget = this.goldenTarget > 0 ? 1 : this.displayYear >= 2026 && !this.isPreview ? 1 : 0;
+    const gTarget = this.goldenTarget > 0 ? 1 : isLanding(this.displayYear) && !this.isPreview ? 1 : 0;
     if (this.goldenGlow < gTarget) this.goldenGlow = Math.min(1, this.goldenGlow + dt / 380);
     else if (this.goldenGlow > gTarget) this.goldenGlow = Math.max(0, this.goldenGlow - dt / 2600);
 

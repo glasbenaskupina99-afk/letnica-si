@@ -44,7 +44,7 @@ const SLOVENIAN_ERAS = [
     id: 5,
     code: "V",
     name: "Osamosvojitev in sodobna Slovenija",
-    rangeText: "1988 – 2026",
+    rangeText: "1988 – danes",
     minYear: 1988,
     maxYear: 2026,
     color: "#10b981"

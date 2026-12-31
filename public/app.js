@@ -1,5 +1,5 @@
 // ============================================================================
-// ČASOLOV — IGRALNI POGON + ERALY.IO 60FPS ANIMIRANI ČASOPLOV (0 ➔ 2026)
+// ČASOLOV — IGRALNI POGON + ERALY.IO 60FPS ANIMIRANI ČASOPLOV (0 ➔ SEDANJOST)
 // ============================================================================
 
 const STORAGE_KEY = "letnica_si_state_v2";
@@ -132,8 +132,8 @@ function renderFreeplayLimit() {
 }
 
 function getRankTitleByYear(reachedYear) {
-  if (reachedYear === 2026) return "👑 Časovni mojster (Timekeeper) — Priletel si v leto 2026!";
-  if (reachedYear >= 1991) return "🇸🇮 Kapitan sodobne Slovenije (1991–2025)";
+  if (isLanding(reachedYear)) return `👑 Časovni mojster (Timekeeper) — Priletel si v leto ${reachedYear}!`;
+  if (reachedYear >= 1991) return "🇸🇮 Kapitan sodobne Slovenije";
   if (reachedYear >= 1848) return "🏛️ Navigator Pomladi narodov in moderne dobe";
   if (reachedYear >= 1550) return "📜 Kronist Trubarjeve in Valvasorjeve dobe";
   if (reachedYear >= 623) return "⚔️ Raziskovalec Karantanije in srednjega veka";
@@ -200,7 +200,7 @@ function pruneDailyHistory() {
       const guesses = rescoreGuesses(key, entry.guesses);
       const score = guesses.reduce((sum, g) => sum + (g.points || 0), 0);
       if (score !== entry.score) {
-        state.dailyHistory[key] = { ...entry, guesses, score, reachedYear: computeJourneyYearFromGuesses(guesses) };
+        state.dailyHistory[key] = { ...entry, guesses, score, reachedYear: computeJourneyYearFromGuesses(guesses, goalYearFor(key)) };
         changed = true;
       }
     }
@@ -318,7 +318,14 @@ function showMenuView() {
   renderMenuDashboard();
 }
 
+// Cilj trenutne igre (ali današnjega dne v meniju); prepiše tudi vsa besedila
+function setGoalYear(dateKey = formatDateKey(new Date())) {
+  goalYear = goalYearFor(dateKey);
+  document.querySelectorAll("[data-goal]").forEach((el) => (el.textContent = String(goalYear)));
+}
+
 function renderMenuDashboard() {
+  setGoalYear();
   const entries = Object.values(state.dailyHistory);
   const played = entries.length;
   const bestYear =
@@ -401,8 +408,8 @@ function rescoreGuesses(dateKey, guesses) {
       const { points, tier, emoji } = calculateScore(g.guessYear, ev.year, ev.era, dateKey);
       ng = { ...ng, points, tier, emoji };
     }
-    const before = computeJourneyYearFromGuesses(out);
-    const after = computeJourneyYearFromGuesses([...out, ng]);
+    const before = computeJourneyYearFromGuesses(out, goalYearFor(dateKey));
+    const after = computeJourneyYearFromGuesses([...out, ng], goalYearFor(dateKey));
     ng.targetYearAfter = after;
     ng.yearGain = Math.max(0, after - before);
     out.push(ng);
@@ -442,6 +449,7 @@ function startDailyGame(dateKey = formatDateKey(new Date())) {
   state.mode = "daily";
   state.practiceEra = null;
   state.activeDateKey = dateKey;
+  setGoalYear(dateKey);
   state.activeDayNumber = getDayNumberFromDateKey(dateKey);
   state.events = getDailyEventsForDateKey(dateKey);
 
@@ -458,11 +466,11 @@ function startDailyGame(dateKey = formatDateKey(new Date())) {
     state.guesses = saved.guesses;
     state.currentRound = 4;
     state.roundSubmitted = true;
-    state.journeyYear = saved.reachedYear ?? computeJourneyYearFromGuesses(saved.guesses);
+    state.journeyYear = saved.reachedYear ?? computeJourneyYearFromGuesses(saved.guesses, goalYear);
 
     showGameView();
     if (gameScene) {
-      gameScene.setInstantYear(state.journeyYear, state.journeyYear === 2026);
+      gameScene.setInstantYear(state.journeyYear, isLanding(state.journeyYear));
     }
     updateHud();
     renderSummary();
@@ -523,6 +531,7 @@ function startPracticeGame(eraId) {
   state.mode = "freeplay";
   state.practiceEra = eraId;
   state.activeDateKey = null;
+  setGoalYear();
   state.events = pool.slice(0, 5);
   state.currentRound = 0;
   state.guesses = [];
@@ -576,6 +585,7 @@ function startFreeplayGame() {
   state.mode = "freeplay";
   state.practiceEra = null;
   state.activeDateKey = null;
+  setGoalYear();
   state.events = getFreeplayEvents();
   state.currentRound = 0;
   state.guesses = [];
@@ -830,15 +840,15 @@ function showFirstIntro(onStart) {
 const IS_TOUCH = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 if (IS_TOUCH) document.documentElement.classList.add("touch");
 
-// Drsnik pokriva celoten razpon 1–2026, a ne enakomerno: novejša leta dobijo
+// Drsnik pokriva celoten razpon od leta 1 do cilja, a ne enakomerno: novejša leta dobijo
 // več prostora, da je drsnik natančen tudi za 20. in 21. stoletje.
 // [od leta, do leta, od položaja, do položaja] — položaj 0–1000
-const SLIDER_SEGMENTS = [
+const sliderSegments = () => [
   [1, 1500, 0, 300],
   [1500, 1900, 300, 650],
-  [1900, 2026, 650, 1000]
+  [1900, goalYear, 650, 1000]
 ];
-const SLIDER_TICKS = [1, 1000, 1600, 1900, 1950, 2026];
+const sliderTicks = () => [1, 1000, 1600, 1900, 1950, goalYear];
 
 // Vaja po obdobju (šolski način): drsnik je linearen po razponu obdobja
 function practiceRange() {
@@ -850,8 +860,8 @@ function practiceRange() {
 function yearToPos(year) {
   const pr = practiceRange();
   if (pr) return ((Math.max(pr[0], Math.min(pr[1], year)) - pr[0]) / (pr[1] - pr[0])) * 1000;
-  const y = Math.max(1, Math.min(2026, year));
-  for (const [y0, y1, p0, p1] of SLIDER_SEGMENTS) {
+  const y = Math.max(1, Math.min(goalYear, year));
+  for (const [y0, y1, p0, p1] of sliderSegments()) {
     if (y <= y1) return p0 + ((y - y0) / (y1 - y0)) * (p1 - p0);
   }
   return 1000;
@@ -861,10 +871,10 @@ function posToYear(pos) {
   const p = Math.max(0, Math.min(1000, Number(pos)));
   const pr = practiceRange();
   if (pr) return Math.round(pr[0] + (p / 1000) * (pr[1] - pr[0]));
-  for (const [y0, y1, p0, p1] of SLIDER_SEGMENTS) {
+  for (const [y0, y1, p0, p1] of sliderSegments()) {
     if (p <= p1) return Math.round(y0 + ((p - p0) / (p1 - p0)) * (y1 - y0));
   }
-  return 2026;
+  return goalYear;
 }
 
 function configureSlider() {
@@ -874,7 +884,7 @@ function configureSlider() {
   slider.step = "any";
   slider.value = 500;
   const pr = practiceRange();
-  let ticks = SLIDER_TICKS;
+  let ticks = sliderTicks();
   if (pr) {
     const span = pr[1] - pr[0];
     const step = [10, 20, 25, 50, 100, 200, 250, 500].find((st) => span / st <= 5) || 500;
@@ -897,7 +907,7 @@ function updateSliderBubble() {
   const pos = hasValue ? yearToPos(typed) : Number(slider.value);
   slider.style.setProperty("--fill", `${pos / 10}%`);
   slider.classList.toggle("untouched", !hasValue);
-  input.classList.toggle("outside", hasValue && (typed < 1 || typed > 2026));
+  input.classList.toggle("outside", hasValue && (typed < 1 || typed > goalYear));
   input.classList.toggle("filled", hasValue);
   slider.setAttribute("aria-valuetext", `Leto ${hasValue ? typed : posToYear(slider.value)}`);
 }
@@ -961,13 +971,13 @@ function setupFineSlider(slider) {
   hit.addEventListener("pointercancel", end);
 }
 
-// Premik letnice za korak (tipkovnica, kolesce): ostane v razponu 1–2026
+// Premik letnice za korak (tipkovnica, kolesce): ostane v razponu od 1 do cilja
 function nudgeYear(step) {
   const yearInput = document.getElementById("year-input");
   const slider = document.getElementById("timeline-slider");
   const curr = parseInt(yearInput.value, 10);
   // Prazno polje: najprej pokaži leto, na katerem trenutno stoji drsnik
-  const next = isNaN(curr) ? posToYear(slider.value) : Math.max(1, Math.min(2026, curr + step));
+  const next = isNaN(curr) ? posToYear(slider.value) : Math.max(1, Math.min(goalYear, curr + step));
   yearInput.value = String(next);
   slider.value = yearToPos(next);
   updateSliderBubble();
@@ -1009,7 +1019,7 @@ function submitCurrentGuess() {
   const yearInput = document.getElementById("year-input");
   const rawVal = parseInt(yearInput.value, 10);
 
-  if (isNaN(rawVal) || rawVal < 1 || rawVal > 2026) {
+  if (isNaN(rawVal) || rawVal < 1 || rawVal > goalYear) {
     yearInput.focus();
     yearInput.style.borderColor = "var(--red)";
     restartAnimation(yearInput, "shake");
@@ -1029,7 +1039,7 @@ function submitCurrentGuess() {
 
   const prevYear = state.journeyYear;
   const tempGuesses = [...state.guesses, { points, diff, timedOut: false }];
-  const newJourneyYear = computeJourneyYearFromGuesses(tempGuesses);
+  const newJourneyYear = computeJourneyYearFromGuesses(tempGuesses, goalYear);
   const yearGain = Math.max(0, newJourneyYear - prevYear);
 
   state.journeyYear = newJourneyYear;
@@ -1127,7 +1137,7 @@ function showVerdict(g, ev) {
     dir.textContent = "Ni odgovora · 0 točk";
   } else {
     // Število let se na hitro odšteje do končne vrednosti
-    const from = Math.min(2025, g.diff * 3 + 25);
+    const from = Math.min(goalYear - 1, g.diff * 3 + 25);
     animateNumber(num, from, g.diff, 750, (n) => {
       unit.textContent = formatYearsWord(n);
       return String(n);
@@ -1168,7 +1178,7 @@ function revealRoundResult(guessRecord, ev, prevYear, newJourneyYear, roundIdx) 
   } else if (guessRecord.yearGain > 0) {
     jsbIcon.textContent = "🛸";
     jsbTitle.textContent = `Časoplov je poletel za +${guessRecord.yearGain} ${formatYearsWord(guessRecord.yearGain)} v prihodnost!`;
-    jsbSub.textContent = `Leto ${prevYear} ➔ Leto ${newJourneyYear} (do leta 2026 manjka še ${2026 - newJourneyYear} let)`;
+    jsbSub.textContent = `Leto ${prevYear} ➔ Leto ${newJourneyYear} (do leta ${goalYear} manjka še ${goalYear - newJourneyYear} let)`;
   } else {
     jsbIcon.textContent = "💨";
     jsbTitle.textContent = "Preveliko odstopanje — časoplov je obmiroval";
@@ -1222,8 +1232,8 @@ function revealRoundResult(guessRecord, ev, prevYear, newJourneyYear, roundIdx) 
       diffBanner.style.color = "var(--text-main)";
     }
 
-    const pctGuess = Math.max(2, Math.min(98, ((guessRecord.guessYear - 1) / 2025) * 100));
-    const pctActual = Math.max(2, Math.min(98, ((ev.year - 1) / 2025) * 100));
+    const pctGuess = Math.max(2, Math.min(98, ((guessRecord.guessYear - 1) / (goalYear - 1)) * 100));
+    const pctActual = Math.max(2, Math.min(98, ((ev.year - 1) / (goalYear - 1)) * 100));
 
     const pinGuess = document.getElementById("vt-pin-guess");
     const pinActual = document.getElementById("vt-pin-actual");
@@ -1312,7 +1322,7 @@ function advanceToNextRound() {
 function finishGameSession() {
   stopRoundTimer();
   const totalScore = state.guesses.reduce((sum, g) => sum + g.points, 0);
-  const reachedYear = computeJourneyYearFromGuesses(state.guesses);
+  const reachedYear = computeJourneyYearFromGuesses(state.guesses, goalYear);
   state.journeyYear = reachedYear;
   recordSeen(state.guesses);
 
@@ -1365,7 +1375,7 @@ function finishGameSession() {
   playFinale(() => {
     if (reachedYear >= 1800 && typeof confetti === "function") {
       const gold = ["#fde68a", "#f5b942", "#ffffff", "#fcd770"];
-      confetti({ particleCount: reachedYear === 2026 ? 180 : 80, spread: 75, origin: { y: 0.55 }, colors: reachedYear === 2026 ? gold : undefined });
+      confetti({ particleCount: isLanding(reachedYear) ? 180 : 80, spread: 75, origin: { y: 0.55 }, colors: isLanding(reachedYear) ? gold : undefined });
     }
     renderSummary();
     announceAchievements(freshAchievements);
@@ -1669,7 +1679,7 @@ function finishFinale(skipped) {
   finale.active = false;
   finale.timers.forEach(clearTimeout);
   finale.timers = [];
-  const golden = finale.finalYear === 2026;
+  const golden = isLanding(finale.finalYear);
 
   if (skipped && gameScene) gameScene.setInstantYear(finale.finalYear, golden);
 
@@ -1688,7 +1698,7 @@ function finishFinale(skipped) {
     }
   }
 
-  document.getElementById("finale-title").textContent = golden ? "Pristal si v letu 2026!" : "Pristanek";
+  document.getElementById("finale-title").textContent = golden ? `Pristal si v letu ${finale.finalYear}!` : "Pristanek";
   const done = finale.done;
   finale.done = null;
   setTimeout(
@@ -1753,9 +1763,9 @@ function renderSummary() {
   renderSummaryDifficulty(totalScore);
   const exactCount = state.guesses.filter((g) => !g.timedOut && g.diff === 0).length;
   document.getElementById("summary-subtitle").textContent =
-    reachedYear === 2026
-      ? `Popolnih 5/5 zadetkov v nulo! Tvoj časoplov je pristal v letu 2026 (${totalScore} / 5000 točk)!`
-      : `Zbral si ${totalScore} / 5000 točk (${exactCount}/5 zlatih poletov v nulo). Do leta 2026 prideš le z vsemi 5 zadetki v nulo!`;
+    isLanding(reachedYear)
+      ? `Popolnih 5/5 zadetkov v nulo! Tvoj časoplov je pristal v letu ${reachedYear} (${totalScore} / 5000 točk)!`
+      : `Zbral si ${totalScore} / 5000 točk (${exactCount}/5 zlatih poletov v nulo). Do leta ${goalYear} prideš le z vsemi 5 zadetki v nulo!`;
 
   const listEl = document.getElementById("summary-rounds-list");
   listEl.innerHTML = "";
@@ -1828,7 +1838,7 @@ function buildShareText() {
       : `Časolov · prosta igra 🇸🇮`;
   const emojiRow = state.guesses.map((g) => (g.timedOut ? "⏰" : g.emoji)).join("");
   const { diff, rating } = summaryRatingInfo(totalScore);
-  const statLine = `🛸 Leto ${reachedYear} / 2026 · ${totalScore} tč`;
+  const statLine = `🛸 Leto ${reachedYear} / ${goalYear} · ${totalScore} tč`;
   const diffLine = `📊 Zahtevnost ${difficultyStars(diff.level)}${rating === null ? "" : ` · ocena ${formatRating(rating)}/10`}`;
   const challenge = state.mode === "daily" ? "Me premagaš v današnjem izzivu? 👉" : "Me premagaš? 👉";
   return `${headerTitle}\n${emojiRow}\n${statLine}\n${diffLine}\n${challenge} https://casolov.si`;
@@ -1885,7 +1895,7 @@ async function renderShareImage() {
   c.height = H;
   const ctx = c.getContext("2d");
   const reached = state.journeyYear;
-  const golden = reached === 2026;
+  const golden = isLanding(reached);
   const totalScore = state.guesses.reduce((sum, g) => sum + g.points, 0);
 
   try {
@@ -1985,9 +1995,9 @@ async function renderShareImage() {
   ctx.shadowBlur = 0;
   ctx.fillStyle = "rgba(255,255,255,0.55)";
   ctx.font = '700 44px "Fraunces", Georgia, serif';
-  ctx.fillText("od 2026 let", W / 2, 660);
+  ctx.fillText(`od ${goalYear} let`, W / 2, 660);
 
-  // Pot 0 → 2026
+  // Pot 0 → cilj
   const bx = 140;
   const bw = W - 280;
   const by = 735;
@@ -2002,13 +2012,13 @@ async function renderShareImage() {
   fillGrad.addColorStop(1, "#fcd770");
   ctx.fillStyle = fillGrad;
   ctx.beginPath();
-  ctx.roundRect(bx, by, Math.max(14, (bw * reached) / 2026), 14, 7);
+  ctx.roundRect(bx, by, Math.max(14, (bw * reached) / goalYear), 14, 7);
   ctx.fill();
   ctx.fillStyle = "#fff7d6";
   ctx.shadowColor = "rgba(251,191,36,0.9)";
   ctx.shadowBlur = 24;
   ctx.beginPath();
-  ctx.arc(bx + (bw * reached) / 2026, by + 7, 15, 0, Math.PI * 2);
+  ctx.arc(bx + (bw * reached) / goalYear, by + 7, 15, 0, Math.PI * 2);
   ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = "rgba(255,255,255,0.5)";
@@ -2016,7 +2026,7 @@ async function renderShareImage() {
   ctx.textAlign = "left";
   ctx.fillText("0", bx, by + 56);
   ctx.textAlign = "right";
-  ctx.fillText("2026", bx + bw, by + 56);
+  ctx.fillText(String(goalYear), bx + bw, by + 56);
   ctx.textAlign = "center";
 
   // Pet krogov
@@ -2107,7 +2117,7 @@ const SL_MONTHS = ["januar", "februar", "marec", "april", "maj", "junij", "julij
 const SL_WEEKDAYS = ["Pon", "Tor", "Sre", "Čet", "Pet", "Sob", "Ned"];
 
 function reachedYearOf(entry) {
-  return entry.reachedYear ?? computeJourneyYearFromGuesses(entry.guesses);
+  return entry.reachedYear ?? computeJourneyYearFromGuesses(entry.guesses, FIRST_GOAL_YEAR);
 }
 
 function renderArchiveGrid() {
@@ -2152,9 +2162,9 @@ function renderArchiveGrid() {
       if (saved) {
         played++;
         const yr = reachedYearOf(saved);
-        const t = Math.max(0, Math.min(1, yr / 2026));
+        const t = Math.max(0, Math.min(1, yr / goalYear));
         const pct = Math.round(18 + t * 72);
-        cells += `<button type="button" class="cal-cell played${yr === 2026 ? " perfect" : ""}${isToday ? " today" : ""}" data-key="${key}"
+        cells += `<button type="button" class="cal-cell played${isLanding(yr) ? " perfect" : ""}${isToday ? " today" : ""}" data-key="${key}"
           style="--heat: ${pct}%" data-tip="Izziv #${dayNum} · ${formatSlovenianDate(key)} · ${dTip} · Leto ${yr}"
           aria-label="Izziv ${dayNum}, ${formatSlovenianDate(key)}, ${dTip}, odigrano, doseženo leto ${yr}">
           <b>${d}</b><i>${yr}</i>${dDots}</button>`;
@@ -2188,7 +2198,7 @@ function renderArchiveGrid() {
   legend.innerHTML = `
     <span><i class="lg-cell open"></i>Še ni odigrano</span>
     ${isSupporterLocal() ? `<span>⭐ Kot podpornik lahko odigraš vse pretekle izzive. Hvala!</span>` : `<span><i class="lg-cell locked">🔒</i>Zaklenjeno: zamujen izziv lahko odigraš le še naslednji dan</span>`}
-    <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>2026</em></span>
+    <span class="lg-scale">Doseženo leto <em>0</em><i class="lg-ramp"></i><em>${goalYear}</em></span>
     <span><i class="lg-diff">•••</i>Zahtevnost izziva: 1 pika = lahek, 5 pik = zelo zahteven</span>`;
   grid.appendChild(legend);
 
@@ -2236,17 +2246,17 @@ function renderStatsModal() {
         ${recent
           .map(([key, e]) => {
             const yr = reachedYearOf(e);
-            const h = Math.max(3, (yr / 2026) * 100);
+            const h = Math.max(3, (yr / goalYear) * 100);
             const [, mm, dd] = key.split("-");
             return `<div class="trend-col" role="listitem" data-tip="${formatSlovenianDate(key)} · Leto ${yr}" aria-label="${formatSlovenianDate(key)}: leto ${yr}">
               <span class="trend-val">${yr === best ? yr : ""}</span>
-              <span class="trend-bar${yr === 2026 ? " perfect" : ""}" style="height: ${h}%"></span>
+              <span class="trend-bar${isLanding(yr) ? " perfect" : ""}" style="height: ${h}%"></span>
               <span class="trend-x">${Number(dd)}.<span class="trend-mm"> ${Number(mm)}.</span></span>
             </div>`;
           })
           .join("")}
       </div>
-      <div class="trend-axis"><span>2026</span><span>1013</span><span>0</span></div>`;
+      <div class="trend-axis"><span>${goalYear}</span><span>${Math.round(goalYear / 2)}</span><span>0</span></div>`;
   }
 
   // 2) Natančnost po obdobjih: povprečne točke na vprašanje (0–1000)
@@ -2291,7 +2301,7 @@ function renderStatsModal() {
 
   // 3) Porazdelitev doseženih let
   const buckets = [
-    { label: "Leto 2026", min: 2026, max: 2026, count: 0 },
+    { label: "Pristanek", min: FIRST_GOAL_YEAR, max: Infinity, count: 0 },
     { label: "1800 – 2025", min: 1800, max: 2025, count: 0 },
     { label: "1400 – 1799", min: 1400, max: 1799, count: 0 },
     { label: "800 – 1399", min: 800, max: 1399, count: 0 },
@@ -2320,8 +2330,13 @@ function renderStatsModal() {
 // ============================================================================
 let thumbRenderer = null;
 
+// Portal cilja se seli z letom, odklene pa ga vsak pristanek v sedanjosti
+function landmarkReached(lm, year) {
+  return lm.type === "portal2026" ? isLanding(year) : lm.year <= year;
+}
+
 function unlockPassedLandmarks(reachedYear) {
-  const fresh = LANDMARKS.filter((lm) => lm.year <= reachedYear && !state.unlocked.includes(lm.type));
+  const fresh = LANDMARKS.filter((lm) => landmarkReached(lm, reachedYear) && !state.unlocked.includes(lm.type));
   if (fresh.length === 0) return;
   fresh.forEach((lm) => state.unlocked.push(lm.type));
   savePersistedState();
@@ -2394,7 +2409,7 @@ const ACHIEVEMENTS = [
   { id: "exact-3", icon: "🏹", name: "Ostrostrelec", desc: "V eni igri zadeni vsaj 3 letnice točno.", test: (c) => c.maxExactInGame >= 3 },
   { id: "year-1800", icon: "🕯️", name: "Do pomladi narodov", desc: "V dnevnem izzivu prileti vsaj do leta 1800.", test: (c) => c.bestYear >= 1800 },
   { id: "year-1950", icon: "📻", name: "V 20. stoletje", desc: "V dnevnem izzivu prileti vsaj do leta 1950.", test: (c) => c.bestYear >= 1950 },
-  { id: "year-2026", icon: "🏆", name: "Pristanek v sedanjosti", desc: "Prileti do leta 2026 — vseh 5 letnic točno (dnevni izziv ali prosta igra).", test: (c) => c.bestYear >= 2026 || c.perfectGame },
+  { id: "year-2026", icon: "🏆", name: "Pristanek v sedanjosti", desc: "Prileti do sedanjosti — vseh 5 letnic točno (dnevni izziv ali prosta igra).", test: (c) => isLanding(c.bestYear) || c.perfectGame },
   { id: "all-close", icon: "🧭", name: "Vsestranski", desc: "V eni igri vseh 5 letnic zgreši za največ 10 let.", test: (c) => c.allCloseGame },
   { id: "archivist", icon: "🗄️", name: "Arhivar", desc: "Iz koledarja odigraj 5 zamujenih izzivov.", test: (c) => c.catchUps >= 5 },
   { id: "freeplay-10", icon: "🔀", name: "Trening dela mojstra", desc: "Odigraj 10 prostih iger.", test: (c) => c.freeplayTotal >= 10 },
@@ -2412,7 +2427,7 @@ function achievementContext(lastGuesses) {
     anyExact: exactCounts.some((n) => n > 0),
     maxExactInGame: exactCounts.length ? Math.max(...exactCounts) : 0,
     bestYear: daily.length ? Math.max(...daily.map(([, e]) => reachedYearOf(e))) : 0,
-    // Pristanek v 2026 šteje tudi v prosti igri (5 točnih letnic)
+    // Pristanek v sedanjosti šteje tudi v prosti igri (5 točnih letnic)
     perfectGame: games.some((gs) => gs.length === 5 && gs.every(isExactGuess)),
     allCloseGame: games.some((gs) => gs.length === 5 && gs.every((g) => !g.timedOut && g.diff !== null && g.diff <= 10)),
     catchUps: daily.filter(([key, e]) => e.completedAt && formatDateKey(new Date(e.completedAt)) > key).length,
@@ -2597,7 +2612,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const digits = yearInput.value.replace(/\D/g, "").slice(0, 4);
     if (digits !== yearInput.value) yearInput.value = digits;
     const v = parseInt(digits, 10);
-    if (!isNaN(v) && v >= 1 && v <= 2026) slider.value = yearToPos(v);
+    if (!isNaN(v) && v >= 1 && v <= goalYear) slider.value = yearToPos(v);
     updateSliderBubble();
   });
 
@@ -2719,7 +2734,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Tiho naknadno odklepanje za igralce z obstoječo zgodovino
   const bestEver = Math.max(0, ...Object.values(state.dailyHistory).map(reachedYearOf));
   LANDMARKS.forEach((lm) => {
-    if (lm.year <= bestEver && !state.unlocked.includes(lm.type)) state.unlocked.push(lm.type);
+    if (landmarkReached(lm, bestEver) && !state.unlocked.includes(lm.type)) state.unlocked.push(lm.type);
   });
   renderCollectionCount();
   renderHistoryCount();

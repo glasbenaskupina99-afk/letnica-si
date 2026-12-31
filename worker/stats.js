@@ -213,13 +213,13 @@ export async function recordPlay(request, env, Core, json, HttpError) {
       if (!ev) throw new HttpError(400, "Neznan dogodek.");
       if (a.y == null) return { e: ev.id, d: null, p: 0 };
       const y = Number(a.y);
-      if (!Number.isInteger(y) || y < 1 || y > 2026) throw new HttpError(400, "Neveljavna letnica.");
+      if (!Number.isInteger(y) || y < 1 || y > Core.goalYearFor(shiftKey(day, 1))) throw new HttpError(400, "Neveljavna letnica.");
       return { e: ev.id, d: Math.abs(y - ev.year), p: Core.calculateScore(y, ev.year, ev.era).points };
     });
   }
 
   const guessesForYear = scored.map((s) => ({ points: s.p, diff: s.d, timedOut: s.d === null }));
-  const reachedYear = Core.computeJourneyYearFromGuesses(guessesForYear);
+  const reachedYear = Core.computeJourneyYearFromGuesses(guessesForYear, Core.goalYearFor(challengeDate || day));
   const points = scored.reduce((sum, s) => sum + s.p, 0);
   const exact = scored.filter((s) => s.d === 0).length;
   const timeouts = scored.filter((s) => s.d === null).length;
@@ -299,7 +299,7 @@ async function statsPage(env, url, Core) {
               SUM(mode = 'freeplay') AS free,
               COUNT(DISTINCT visitor) AS players,
               ROUND(AVG(reached_year)) AS avg_year,
-              SUM(reached_year = 2026) AS landings
+              SUM(reached_year >= 2026) AS landings
          FROM plays WHERE day >= ? GROUP BY day ORDER BY day DESC`
     )
       .bind(from)
@@ -344,7 +344,7 @@ async function statsPage(env, url, Core) {
     free: todayRows.filter((r) => r.mode === "freeplay").length,
     avgYear: todayRows.length ? Math.round(todayRows.reduce((a, r) => a + r.reached_year, 0) / todayRows.length) : 0,
     best: todayRows.length ? Math.max(...todayRows.map((r) => r.reached_year)) : 0,
-    landings: todayRows.filter((r) => r.reached_year === 2026).length
+    landings: todayRows.filter((r) => r.reached_year >= 2026).length
   };
   // Današnji izziv po vprašanjih
   const todayEvents = Core.getDailyEventsForDateKey(today);
@@ -388,7 +388,7 @@ async function statsPage(env, url, Core) {
 
   const totals = await env.DB.prepare(
     `SELECT COUNT(*) AS games, SUM(mode = 'daily') AS daily, SUM(mode = 'freeplay') AS free,
-            ROUND(AVG(reached_year)) AS avg_year, SUM(reached_year = 2026) AS landings, MIN(day) AS first_day
+            ROUND(AVG(reached_year)) AS avg_year, SUM(reached_year >= 2026) AS landings, MIN(day) AS first_day
        FROM plays`
   ).first();
 
@@ -465,7 +465,7 @@ async function statsPage(env, url, Core) {
       <div class="card"><b>${tStats.daily}</b><span>dnevnih izzivov</span></div>
       <div class="card"><b>${tStats.free}</b><span>prostih iger</span></div>
       <div class="card"><b>${tStats.avgYear}</b><span>povprečno leto</span></div>
-      <div class="card"><b>${tStats.best}</b><span>najdlje (${tStats.landings}× v 2026)</span></div>
+      <div class="card"><b>${tStats.best}</b><span>najdlje (${tStats.landings}× v cilju)</span></div>
     </div>
 
     <h2 style="font-size:14px;margin-top:22px">Igre po urah</h2>
@@ -495,7 +495,7 @@ async function statsPage(env, url, Core) {
     <div class="card"><b>${n(totals.daily)}</b><span>dnevnih izzivov</span></div>
     <div class="card"><b>${n(totals.free)}</b><span>prostih iger</span></div>
     <div class="card"><b>${n(totals.avg_year)}</b><span>povprečno doseženo leto</span></div>
-    <div class="card"><b>${n(totals.landings)}</b><span>pristankov v letu 2026</span></div>
+    <div class="card"><b>${n(totals.landings)}</b><span>pristankov v cilju</span></div>
   </div>
   <p class="muted">Štetje obiskov teče od ${fmt(VISITS_FROM)}, štetje vseh iger pa od ${fmt(COUNTING_FROM)}. Za dneve prej so znane le igre igralcev v sobah (zadnji stolpec spodaj); obisk strani za vse dni vidiš v Cloudflaru (casolov.si → Analytics).</p>
 
@@ -517,7 +517,7 @@ async function statsPage(env, url, Core) {
 
   <h2>Zadnjih 30 dni</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Dan</th><th class="r">Obiskovalci</th><th class="r">Ogledi</th><th class="r">Igralci</th><th class="r">Dnevni izziv</th><th class="r">Proste igre</th><th class="r">Povp. leto</th><th class="r">Pristanki 2026</th><th class="r">Igre v sobah</th></tr></thead>
+    <thead><tr><th>Dan</th><th class="r">Obiskovalci</th><th class="r">Ogledi</th><th class="r">Igralci</th><th class="r">Dnevni izziv</th><th class="r">Proste igre</th><th class="r">Povp. leto</th><th class="r">Pristanki v cilju</th><th class="r">Igre v sobah</th></tr></thead>
     <tbody>${allDays
       .map((day) => {
         const d = playsByDay.get(day) || {};
