@@ -1,7 +1,6 @@
 // ============================================================================
 // ČASOLOV — KINEMATOGRAFSKI 60FPS POLET SKOZI ČAS (Canvas renderer)
-// HiDPI platno · večplastna paralaksa · warp zvezde · velikanske letnice stoletij
-// · prehodi obdobij z naslovno karto · vzpon/pristanek z vzmetjo · zlati polet
+// Potek poleta, HUD, odometer in mejniki. Prizor nariše papir.js.
 // ============================================================================
 
 const PREFERS_REDUCED_MOTION =
@@ -123,7 +122,7 @@ function setOdometer(el, value, speed = 0) {
     const smear = k === 0 ? speed * 7 : k === 1 ? speed * 3.5 : 0;
     strip.style.textShadow =
       smear > 0.4
-        ? `0 ${smear.toFixed(1)}px ${(smear * 0.9).toFixed(1)}px rgba(255,255,255,0.45), 0 ${(-smear).toFixed(1)}px ${(smear * 0.9).toFixed(1)}px rgba(255,255,255,0.45)`
+        ? `0 ${smear.toFixed(1)}px ${(smear * 0.9).toFixed(1)}px rgba(27,24,66,0.28), 0 ${(-smear).toFixed(1)}px ${(smear * 0.9).toFixed(1)}px rgba(27,24,66,0.28)`
         : "";
     strip.style.opacity = k <= 1 ? `${1 - speed * (k === 0 ? 0.35 : 0.15)}` : "";
     col.classList.toggle("lead", y < pow && k > 0);
@@ -173,16 +172,11 @@ class EralySceneRenderer {
     this.shake = 0;
     this.flash = 0;
     this.flashColor = [255, 255, 255];
-    this.eraBanner = null;
     this.tension = 0; // 0..1 napetost zadnjih sekund odštevalnika
-    this.landmarkPulse = {};
-    this.arrival = null;
     this.propellerAngle = 0;
 
     this.particles = [];
-    this.speedLines = [];
     this.clouds = [];
-    this.stars = [];
     this.lastNow = performance.now();
     this.lastEraName = "";
 
@@ -201,7 +195,6 @@ class EralySceneRenderer {
         };
     if (this.dom && this.dom.odo) buildOdometer(this.dom.odo, 4);
 
-    this.cloudSprites = { cool: [], warm: [] };
     this.initAtmosphere();
   }
 
@@ -209,52 +202,6 @@ class EralySceneRenderer {
   // INICIALIZACIJA
   // --------------------------------------------------------------------------
   initAtmosphere() {
-    for (let i = 0; i < 70; i++) {
-      this.stars.push({
-        x: Math.random(),
-        y: Math.random() * 0.62,
-        r: 0.4 + Math.random() * 1.3,
-        tw: Math.random() * Math.PI * 2,
-        depth: 0.02 + Math.random() * 0.06
-      });
-    }
-
-    const makeSprite = (seed, tint) => {
-      const c = document.createElement("canvas");
-      c.width = 240;
-      c.height = 100;
-      const g = c.getContext("2d");
-      const puffs = 6 + Math.floor(hash1(seed) * 4);
-      for (let i = 0; i < puffs; i++) {
-        const px = 40 + (i / (puffs - 1)) * 160 + (hash1(seed + i * 3.1) - 0.5) * 20;
-        const r = 16 + hash1(seed + i * 7.7) * 22 * Math.sin((i / (puffs - 1)) * Math.PI + 0.2);
-        const py = 68 - r * 0.55;
-        const grad = g.createRadialGradient(px - r * 0.25, py - r * 0.35, r * 0.1, px, py, r);
-        grad.addColorStop(0, rgba(tint.hi, 1));
-        grad.addColorStop(0.7, rgba(tint.mid, 0.95));
-        grad.addColorStop(1, rgba(tint.lo, 0));
-        g.fillStyle = grad;
-        g.beginPath();
-        g.arc(px, py, Math.max(6, r), 0, Math.PI * 2);
-        g.fill();
-      }
-      const base = g.createLinearGradient(0, 50, 0, 80);
-      base.addColorStop(0, rgba(tint.mid, 0.8));
-      base.addColorStop(1, rgba(tint.lo, 0));
-      g.fillStyle = base;
-      g.beginPath();
-      g.ellipse(120, 70, 92, 10, 0, 0, Math.PI * 2);
-      g.fill();
-      return c;
-    };
-
-    const cool = { hi: [255, 255, 255], mid: [214, 224, 240], lo: [150, 165, 196] };
-    const warm = { hi: [255, 246, 226], mid: [255, 206, 150], lo: [214, 120, 90] };
-    for (let i = 0; i < 5; i++) {
-      this.cloudSprites.cool.push(makeSprite(i * 13.37 + 1, cool));
-      this.cloudSprites.warm.push(makeSprite(i * 13.37 + 1, warm));
-    }
-
     for (let i = 0; i < 16; i++) {
       const depth = i < 11 ? 0.08 + Math.random() * 0.3 : 0.75 + Math.random() * 0.4;
       this.clouds.push({
@@ -262,7 +209,6 @@ class EralySceneRenderer {
         y: depth > 0.7 ? 0.05 + Math.random() * 0.25 : 0.06 + Math.random() * 0.42,
         scale: depth > 0.7 ? 0.9 + Math.random() * 0.6 : 0.35 + depth * 0.9 + Math.random() * 0.25,
         depth,
-        sprite: i % 5,
         drift: 0.004 + Math.random() * 0.006
       });
     }
@@ -290,18 +236,6 @@ class EralySceneRenderer {
   get pxPerYear() {
     return clamp(this.W / 300, 2.0, 3.2);
   }
-  get shipBaseX() {
-    if (this.isPreview) return this.W * (this.W >= 760 ? 0.72 : 0.64);
-    return this.W * (this.W < 520 ? 0.24 : 0.3);
-  }
-  get groundY() {
-    return this.H - (this.isPreview ? 48 : 34);
-  }
-  get shipScale() {
-    if (this.isPreview) return 0.78;
-    return this.W < 520 ? 0.78 : 1;
-  }
-
   // --------------------------------------------------------------------------
   // JAVNI API
   // --------------------------------------------------------------------------
@@ -314,10 +248,7 @@ class EralySceneRenderer {
     this.flightKind = "normal";
     this.goldenGlow = isGolden ? 1 : 0;
     this.goldenTarget = isGolden ? 1 : 0;
-    this.eraBanner = null;
-    this.arrival = null;
     this.particles.length = 0;
-    this.speedLines.length = 0;
     this.speed = 0;
     this.flightBlend = 0;
     this.flash = 0;
@@ -338,7 +269,6 @@ class EralySceneRenderer {
     this.isFlying = true;
     this.onArrive = onArrive;
     this.suppressEvents = false;
-    this.arrival = null;
     this.flightKind = isTimeout || gain <= 0 ? "stall" : isExact ? "golden" : "normal";
 
     this.tension = 0;
@@ -487,14 +417,12 @@ class EralySceneRenderer {
   detectCrossings(fromY, toY, now) {
     LANDMARKS.forEach((lm) => {
       if (fromY < lm.year && toY >= lm.year) {
-        this.landmarkPulse[lm.type] = now;
         if (!this.isPreview) sfx("landmark");
       }
     });
     if (this.isPreview) return;
     ERA_GATES.forEach((g) => {
       if (fromY < g.year && toY >= g.year) {
-        this.eraBanner = { code: g.code, name: g.name, t0: now };
         sfx("eraGate");
         this.flash = Math.max(this.flash, 0.45);
         this.flashColor = this.flightKind === "golden" ? [255, 230, 160] : [190, 230, 255];
@@ -507,7 +435,6 @@ class EralySceneRenderer {
     this.isFlying = false;
     this.displayYear = this.targetYear;
     const kind = this.flightKind;
-    this.arrival = { t0: now, kind };
     this.goldenTarget = 0;
     if (!this.isPreview) sfx("land", kind);
 
@@ -523,7 +450,7 @@ class EralySceneRenderer {
         this.particles.push({
           x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
           size: 1.5 + Math.random() * 2.5, life: 1, decay: 0.012 + Math.random() * 0.012,
-          color: Math.random() > 0.4 ? [253, 224, 71] : [255, 255, 255], glow: true, gravity: 0.03
+          col: Math.random() > 0.4 ? "#ffc46b" : "#fff1e0", star: true, gravity: 0.03
         });
       }
     } else if (kind === "normal") {
@@ -533,7 +460,7 @@ class EralySceneRenderer {
         this.particles.push({
           x: sx, y: sy + 10, vx: Math.cos(a) * 1.6, vy: Math.sin(a) * 0.8,
           size: 2 + Math.random() * 2, life: 0.8, decay: 0.02,
-          color: [134, 239, 172], glow: true, gravity: 0
+          col: "#fff1e0", gravity: 0
         });
       }
     }
@@ -551,78 +478,6 @@ class EralySceneRenderer {
     const cb = this.onArrive;
     this.onArrive = null;
     if (cb) setTimeout(cb, PREFERS_REDUCED_MOTION ? 0 : 160);
-  }
-
-  shipY(now) {
-    const hover = Math.sin(now * 0.0021) * 4 + Math.sin(now * 0.0047) * 1.5;
-    const lift = -this.speed * 10;
-    const base = this.isPreview ? (this.W >= 760 ? 0.36 : 0.2) : 0.44;
-    return this.H * base + hover + lift + this.stallDip;
-  }
-
-  // --------------------------------------------------------------------------
-  // DELCI, HITROSTNE ČRTE
-  // --------------------------------------------------------------------------
-  spawnEffects(now, dt) {
-    const s = this.shipScale;
-    const sx = this.shipBaseX + this.shipDX;
-    const sy = this.shipY(now);
-    const nozzleX = sx - 30 * s;
-    const nozzleY = sy + 27 * s;
-    const f = dt / 16.67;
-
-    if (this.isFlying && this.flightKind === "stall") {
-      if (Math.random() < 0.22 * f) {
-        this.particles.push({
-          x: nozzleX, y: nozzleY, vx: -0.6 - Math.random(), vy: -0.4 - Math.random() * 0.5,
-          size: 3 + Math.random() * 4, grow: 0.12, life: 0.7, decay: 0.012,
-          color: [100, 116, 139], glow: false, gravity: -0.005
-        });
-      }
-    } else if (this.speed > 0.04 || this.isPreview) {
-      const golden = this.goldenGlow > 0.4;
-      const count = Math.round((1 + this.speed * 3) * f * (golden ? 1.5 : 1));
-      for (let i = 0; i < count; i++) {
-        const col = golden
-          ? Math.random() > 0.35 ? [253, 224, 71] : [255, 255, 255]
-          : Math.random() > 0.45 ? [52, 211, 153] : [96, 165, 250];
-        this.particles.push({
-          x: nozzleX + (Math.random() - 0.5) * 4,
-          y: nozzleY + (Math.random() - 0.5) * 5,
-          vx: -(1.5 + this.speed * 9 + Math.random() * 2),
-          vy: (Math.random() - 0.5) * 0.9,
-          size: (golden ? 1.8 : 1.4) + Math.random() * 2.2,
-          life: 1, decay: 0.022 + Math.random() * 0.02,
-          color: col, glow: true, gravity: 0
-        });
-      }
-    } else if (Math.random() < 0.05 * f) {
-      // mirovanje: rahel dim iz dimnika
-      this.particles.push({
-        x: nozzleX, y: nozzleY - 2, vx: -0.3, vy: -0.35,
-        size: 2, grow: 0.06, life: 0.4, decay: 0.006,
-        color: [203, 213, 225], glow: false, gravity: 0
-      });
-    }
-
-    if (this.speed > 0.22 && !PREFERS_REDUCED_MOTION && !this.isPreview) {
-      const n = this.speed * 1.6 * f;
-      for (let i = 0; i < Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); i++) {
-        this.speedLines.push({
-          x: this.W + 40,
-          y: 12 + Math.random() * (this.groundY - 20),
-          len: 50 + Math.random() * 180 * this.speed,
-          v: 18 + Math.random() * 26,
-          a: 0.08 + Math.random() * 0.22 * this.speed
-        });
-      }
-    }
-    for (let i = this.speedLines.length - 1; i >= 0; i--) {
-      const l = this.speedLines[i];
-      l.x -= l.v * f * (0.4 + this.speed);
-      if (l.x + l.len < -20) this.speedLines.splice(i, 1);
-    }
-    if (this.particles.length > 420) this.particles.splice(0, this.particles.length - 420);
   }
 
   // --------------------------------------------------------------------------
@@ -649,484 +504,14 @@ class EralySceneRenderer {
       bot = mixRGB(bot, GOLD_SKY.bot, g);
     }
     // Svetla tema: dnevno, pastelno nebo istega obdobja
-    if (this.lightMode) {
-      top = mixRGB(top, [150, 182, 222], 0.55);
-      mid = mixRGB(mid, [226, 214, 204], 0.45);
-      bot = mixRGB(bot, [255, 233, 200], 0.4);
-    }
     return { top, mid, bot };
   }
 
-  // --------------------------------------------------------------------------
-  // IZRIS SLIČICE
-  // --------------------------------------------------------------------------
-  drawFrame(now, dt) {
-    const ctx = this.ctx;
-    const W = this.W;
-    const H = this.H;
-    const gY = this.groundY;
-    const ppy = this.pxPerYear;
-    const worldPx = this.displayYear * ppy;
-    const shipX = this.shipBaseX;
-    const sky = this.getSky(this.displayYear);
-    const g = this.goldenGlow;
-
-    this.lightMode = document.documentElement.getAttribute("data-theme") === "light";
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.globalAlpha = 1;
-
-    // 1. Nebo
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, gY);
-    skyGrad.addColorStop(0, rgba(sky.top));
-    skyGrad.addColorStop(0.55, rgba(sky.mid));
-    skyGrad.addColorStop(1, rgba(sky.bot));
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, W, H);
-
-    // 2. Zvezde (ob hitrosti se raztegnejo v warp črte)
-    const lum = sky.top[0] * 0.3 + sky.top[1] * 0.59 + sky.top[2] * 0.11;
-    const starVis = clamp(1.25 - lum / 45, 0.12, 1) * (1 - g * 0.7);
-    if (starVis > 0.02) {
-      const span = W * 1.4;
-      const stretch = this.speed * 70;
-      ctx.lineCap = "round";
-      this.stars.forEach((st) => {
-        const sx = (((st.x * span - worldPx * st.depth) % span) + span) % span - W * 0.2;
-        const sy = st.y * gY;
-        const a = starVis * (0.35 + 0.45 * Math.sin(now * 0.0025 + st.tw) ** 2);
-        if (stretch > 3) {
-          ctx.strokeStyle = `rgba(255,255,255,${a})`;
-          ctx.lineWidth = st.r;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(sx + stretch * (st.depth / 0.08), sy);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = `rgba(255,255,255,${a})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-    }
-
-    // 3. Sonce / zlati disk z žarki
-    this.drawSun(ctx, now, sky);
-
-    // ---- KAMERA (tresenje + rahel zoom-out ob hitrosti) ----
-    ctx.save();
-    const shakeAmt = PREFERS_REDUCED_MOTION ? 0 : this.shake * 5;
-    const zoom = 1 - this.speed * 0.06;
-    const cx = shipX;
-    const cy = H * 0.6;
-    ctx.translate(cx + (Math.random() - 0.5) * shakeAmt, cy + (Math.random() - 0.5) * shakeAmt);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-cx, -cy);
-    const mL = -W * 0.12;
-    const mR = W * 1.12;
-
-    // 4. Velikanske letnice stoletij v ozadju — stoletja letijo mimo
-    this.drawCenturyGhosts(ctx, shipX, gY, ppy);
-
-    // 5. Oddaljeni oblaki
-    this.drawClouds(ctx, now, worldPx, sky, false);
-
-    // 6. Gorske plasti (Julijske Alpe) z zračno perspektivo
-    const farCol = mixRGB(mixRGB(sky.mid, sky.top, 0.35), [20, 26, 46], 0.35);
-    this.drawRange(ctx, mL, mR, gY, worldPx * 0.12, farCol, sky.bot, 0.55, (x) =>
-      34 + 46 * ridge(x * 0.0032 + 1.3) + 18 * ridge(x * 0.0107 + 4.1) + 6 * Math.sin(x * 0.05)
-    , true);
-    const midCol = mixRGB(sky.top, [12, 16, 30], 0.45);
-    this.drawRange(ctx, mL, mR, gY, worldPx * 0.3, midCol, sky.bot, 0.3, (x) =>
-      22 + 26 * ridge(x * 0.0049 + 2.7) + 9 * Math.sin(x * 0.019 + 0.7)
-    , true);
-
-    // 7. Vrata obdobij
-    ERA_GATES.forEach((gate) => {
-      const gx = shipX + (gate.year - this.displayYear) * ppy;
-      if (gx > mL - 60 && gx < mR + 60) this.drawEraGate(ctx, gx, gY, gate, now);
-    });
-
-    // 8. Bližnji griči z gozdom
-    const nearCol = this.lightMode ? mixRGB(sky.mid, [44, 58, 72], 0.62) : mixRGB([9, 13, 24], sky.top, 0.22);
-    this.drawHills(ctx, mL, mR, gY, worldPx * 0.62, nearCol, sky);
-
-    // 9. Mejniki
-    LANDMARKS.forEach((lm) => {
-      const lx = shipX + (lm.year - this.displayYear) * ppy;
-      if (lx > mL - 160 && lx < mR + 160) this.drawLandmark(ctx, lx, gY, lm, now, sky);
-    });
-
-    // 10. Tla in časovna tirnica
-    this.drawGround(ctx, mL, mR, gY, ppy, shipX, sky);
-
-    // 11. Senca časoplova
-    const sY = this.shipY(now);
-    const sxShip = shipX + this.shipDX;
-    const alt = clamp((gY - sY) / H, 0.1, 1);
-    ctx.fillStyle = `rgba(0,0,0,${0.32 * (1 - alt * 0.6)})`;
-    ctx.beginPath();
-    ctx.ellipse(sxShip - 4, gY + 4, 44 * this.shipScale * (1.1 - alt * 0.5), 3.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 12. Delci in časoplov
-    this.drawParticles(ctx, dt);
-    this.drawArrivalRing(ctx, now, sxShip, sY);
-    this.drawTimeAirship(ctx, now, sxShip, sY);
-
-    // 13. Bližnji oblaki pred kamero
-    this.drawClouds(ctx, now, worldPx, sky, true);
-
-    // 14. Hitrostne črte
-    if (this.speedLines.length) {
-      ctx.globalCompositeOperation = "lighter";
-      ctx.lineCap = "round";
-      this.speedLines.forEach((l) => {
-        const grad = ctx.createLinearGradient(l.x, 0, l.x + l.len, 0);
-        const c = g > 0.4 ? "253,230,138" : "220,240,255";
-        grad.addColorStop(0, `rgba(${c},${l.a})`);
-        grad.addColorStop(1, `rgba(${c},0)`);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(l.x, l.y);
-        ctx.lineTo(l.x + l.len, l.y);
-        ctx.stroke();
-      });
-      ctx.globalCompositeOperation = "source-over";
-    }
-
-    ctx.restore();
-    // ---- KONEC KAMERE ----
-
-    // 15. Naslovna karta obdobja
-    this.drawEraBanner(ctx, now);
-
-    // 16. Blisk
-    if (this.flash > 0.01) {
-      ctx.fillStyle = rgba(this.flashColor, this.flash * 0.55);
-      ctx.fillRect(0, 0, W, H);
-    }
-
-    // 16b. Napetost zadnjih sekund: utripajoč rdeč rob
-    if (this.tension > 0.01 && !this.isFlying) {
-      const pulse = 0.55 + 0.45 * Math.sin(now * 0.012);
-      const tg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.7);
-      tg.addColorStop(0, "rgba(239,68,68,0)");
-      tg.addColorStop(1, `rgba(239,68,68,${0.6 * this.tension * pulse})`);
-      ctx.fillStyle = tg;
-      ctx.fillRect(0, 0, W, H);
-    }
-
-    // 17. Vinjeta
-    const vig = ctx.createRadialGradient(W * 0.45, H * 0.5, Math.min(W, H) * 0.35, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
-    vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, `rgba(0,0,0,${(this.lightMode ? 0.12 : 0.28) + this.speed * 0.32})`);
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, W, H);
-
-    // 18. Kinematografski letterbox
-    if (this.flightBlend > 0.01 && !this.isPreview) {
-      const bh = 15 * this.flightBlend;
-      ctx.fillStyle = "#020409";
-      ctx.fillRect(0, 0, W, bh);
-      ctx.fillRect(0, H - bh, W, bh);
-    }
-  }
-
-  drawSun(ctx, now, sky) {
-    const W = this.W;
-    const H = this.H;
-    const g = this.goldenGlow;
-    const sx = W * 0.8;
-    const sy = H * 0.3 + (1 - this.displayYear / 2026) * H * 0.08;
-    const r = 18 + g * 10;
-
-    if (g > 0.05) {
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.translate(sx, sy);
-      ctx.rotate(now * 0.00012);
-      const rays = 14;
-      for (let i = 0; i < rays; i++) {
-        ctx.rotate((Math.PI * 2) / rays);
-        const grad = ctx.createLinearGradient(0, 0, 0, -H * 1.1);
-        grad.addColorStop(0, `rgba(255,230,140,${0.22 * g})`);
-        grad.addColorStop(1, "rgba(255,230,140,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(-5, 0);
-        ctx.lineTo(-26, -H * 1.1);
-        ctx.lineTo(26, -H * 1.1);
-        ctx.lineTo(5, 0);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    const halo = ctx.createRadialGradient(sx, sy, r * 0.4, sx, sy, r * 4.2);
-    halo.addColorStop(0, rgba(mixRGB(sky.bot, [255, 250, 220], 0.6), 0.55));
-    halo.addColorStop(1, rgba(sky.bot, 0));
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(sx, sy, r * 4.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    const disc = ctx.createRadialGradient(sx - r * 0.3, sy - r * 0.3, 1, sx, sy, r);
-    disc.addColorStop(0, "rgba(255,255,240,1)");
-    disc.addColorStop(1, rgba(mixRGB(sky.bot, [255, 236, 170], 0.5), 0.95));
-    ctx.fillStyle = disc;
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  drawCenturyGhosts(ctx, shipX, gY, ppy) {
-    const startC = Math.floor((this.displayYear - (shipX / ppy) * 1.2) / 100) * 100;
-    const endC = this.displayYear + (this.W / ppy) * 1.2;
-    const fontSize = Math.round(clamp(this.H * 0.36, 52, 110));
-    ctx.save();
-    ctx.font = `900 ${fontSize}px Fraunces, Georgia, serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-    for (let c = Math.max(0, startC); c <= Math.min(2000, endC); c += 100) {
-      const x = shipX + (c - this.displayYear) * ppy;
-      const near = 1 - smoothstep(0, this.W * 0.5, Math.abs(x - this.W * 0.5));
-      const a = (0.045 + this.speed * 0.16) * (0.5 + 0.5 * near);
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.fillText(`${c}`, x, gY - 62);
-    }
-    ctx.restore();
-  }
-
-  drawClouds(ctx, now, worldPx, sky, foreground) {
-    const W = this.W;
-    const span = W + 520;
-    const warm = clamp((sky.bot[0] - sky.bot[2]) / 140, 0, 1);
-    this.clouds.forEach((cl) => {
-      const fg = cl.depth > 0.7;
-      if (fg !== foreground) return;
-      const w = 240 * cl.scale;
-      const h = 100 * cl.scale;
-      const x = ((((cl.x * span - worldPx * cl.depth - now * cl.drift * cl.depth * 6) % span) + span) % span) - 260;
-      const y = cl.y * this.groundY;
-      const baseA = fg ? 0.16 + this.speed * 0.12 : 0.18 + cl.depth * 0.55;
-      if (warm < 0.98) {
-        ctx.globalAlpha = baseA * (1 - warm);
-        ctx.drawImage(this.cloudSprites.cool[cl.sprite], x, y, w, h);
-      }
-      if (warm > 0.02) {
-        ctx.globalAlpha = baseA * warm;
-        ctx.drawImage(this.cloudSprites.warm[cl.sprite], x, y, w, h);
-      }
-    });
-    ctx.globalAlpha = 1;
-  }
-
-  drawRange(ctx, x0, x1, gY, scroll, col, hazeCol, hazeAmt, heightFn, rim) {
-    const step = 6;
-    ctx.beginPath();
-    ctx.moveTo(x0, gY + 2);
-    const pts = [];
-    for (let x = x0; x <= x1 + step; x += step) {
-      const y = gY - heightFn(x + scroll);
-      pts.push([x, y]);
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(x1 + step, gY + 2);
-    ctx.closePath();
-    const grad = ctx.createLinearGradient(0, gY - 110, 0, gY);
-    grad.addColorStop(0, rgba(col));
-    grad.addColorStop(1, rgba(mixRGB(col, hazeCol, hazeAmt)));
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    if (rim) {
-      ctx.strokeStyle = rgba(mixRGB(hazeCol, [255, 255, 255], 0.3), 0.22);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.stroke();
-    }
-  }
-
-  drawHills(ctx, x0, x1, gY, scroll, col, sky) {
-    const hFn = (x) => 10 + 9 * Math.sin(x * 0.0081 + 0.4) + 5 * Math.sin(x * 0.023 + 2.2);
-    this.drawRange(ctx, x0, x1, gY, scroll, col, sky.bot, 0.12, hFn, false);
-    // Smreke
-    const spacing = 15;
-    const startI = Math.floor((x0 + scroll) / spacing);
-    const endI = Math.ceil((x1 + scroll) / spacing);
-    ctx.fillStyle = rgba(mixRGB(col, [0, 0, 0], 0.25));
-    for (let i = startI; i <= endI; i++) {
-      const r = hash1(i * 1.731);
-      if (r < 0.45) continue;
-      const wx = i * spacing + hash1(i * 9.1) * 8;
-      const x = wx - scroll;
-      const baseY = gY - hFn(wx) + 3;
-      const th = 8 + r * 14;
-      const tw = th * 0.42;
-      ctx.beginPath();
-      ctx.moveTo(x, baseY - th);
-      ctx.lineTo(x + tw, baseY);
-      ctx.lineTo(x - tw, baseY);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-
-  drawEraGate(ctx, x, gY, gate, now) {
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    const pulse = 0.75 + 0.25 * Math.sin(now * 0.004 + gate.year);
-    const beam = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
-    beam.addColorStop(0, "rgba(56,189,248,0)");
-    beam.addColorStop(0.5, `rgba(125,211,252,${0.22 * pulse})`);
-    beam.addColorStop(1, "rgba(56,189,248,0)");
-    ctx.fillStyle = beam;
-    ctx.fillRect(x - 26, 0, 52, gY);
-
-    const core = ctx.createLinearGradient(0, 0, 0, gY);
-    core.addColorStop(0, "rgba(186,230,253,0)");
-    core.addColorStop(0.6, `rgba(186,230,253,${0.5 * pulse})`);
-    core.addColorStop(1, `rgba(224,242,254,${0.9 * pulse})`);
-    ctx.fillStyle = core;
-    ctx.fillRect(x - 1, 0, 2, gY);
-
-    // Rune / iskre, ki se dvigajo ob vratih
-    for (let i = 0; i < 6; i++) {
-      const t = ((now * 0.0004 + i / 6 + gate.year * 0.01) % 1);
-      const py = gY - t * (gY - 20);
-      ctx.fillStyle = `rgba(186,230,253,${(1 - t) * 0.7})`;
-      ctx.beginPath();
-      ctx.arc(x + Math.sin(t * 12 + i) * 7, py, 1.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Napisna tablica
-    const label = `${gate.code}. ${gate.name}`;
-    ctx.font = "800 9.5px Inter, system-ui, sans-serif";
-    const tw = ctx.measureText(label).width + 16;
-    const ty = this.isPreview ? 10 : 62;
-    ctx.fillStyle = "rgba(8,14,28,0.78)";
-    ctx.strokeStyle = "rgba(125,211,252,0.6)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(x - tw / 2, ty, tw, 17, 8.5);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#e0f2fe";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(label, x, ty + 9);
-    ctx.textBaseline = "alphabetic";
-  }
-
-  drawGround(ctx, x0, x1, gY, ppy, shipX, sky) {
-    const H = this.H;
-    const grd = ctx.createLinearGradient(0, gY, 0, H);
-    grd.addColorStop(0, this.lightMode ? "#3a4659" : "#0a1020");
-    grd.addColorStop(1, this.lightMode ? "#2b3546" : "#04070f");
-    ctx.fillStyle = grd;
-    ctx.fillRect(x0, gY, x1 - x0, H - gY + 40);
-
-    // Tirnica časa (z odsevom neba)
-    const g = this.goldenGlow;
-    const railCol = g > 0.3 ? [251, 191, 36] : mixRGB([56, 189, 248], sky.bot, 0.25);
-    ctx.fillStyle = rgba(railCol, 0.16 + this.speed * 0.2);
-    ctx.fillRect(x0, gY - 2, x1 - x0, 5);
-    ctx.fillStyle = rgba(mixRGB(railCol, [255, 255, 255], 0.4), 0.95);
-    ctx.fillRect(x0, gY - 0.5, x1 - x0, 1.5);
-
-    // Napredek: zlato obarvan del tirnice za časoplovom
-    if (!this.isPreview) {
-      ctx.fillStyle = "rgba(251,191,36,0.55)";
-      const startX = shipX + (0 - this.displayYear) * ppy;
-      ctx.fillRect(Math.max(x0, startX), gY - 0.5, Math.max(0, shipX - Math.max(x0, startX)), 1.5);
-    }
-
-    // Oznake desetletij / stoletij
-    const y0 = Math.max(0, Math.floor((this.displayYear - (shipX - x0) / ppy) / 10) * 10);
-    const y1 = Math.min(2030, this.displayYear + (x1 - shipX) / ppy);
-    ctx.textAlign = "center";
-    ctx.font = "700 9px Inter, system-ui, sans-serif";
-    for (let yr = y0; yr <= y1; yr += 10) {
-      const tx = shipX + (yr - this.displayYear) * ppy;
-      const isC = yr % 100 === 0;
-      const isH = yr % 50 === 0;
-      const len = isC ? 9 : isH ? 6 : 3;
-      const near = 1 - smoothstep(0, 140, Math.abs(tx - shipX));
-      ctx.fillStyle = isC
-        ? `rgba(226,232,240,${0.7 + near * 0.3})`
-        : `rgba(148,163,184,${isH ? 0.55 : 0.3})`;
-      ctx.fillRect(tx - 0.5, gY + 2, isC ? 1.5 : 1, len);
-      if (isH && !this.isPreview) {
-        ctx.fillStyle = isC ? `rgba(226,232,240,${0.75 + near * 0.25})` : "rgba(148,163,184,0.5)";
-        ctx.fillText(`${yr}`, tx, gY + 22);
-      }
-    }
-
-    // Kazalec pod časoplovom (trenutno leto)
-    if (!this.isPreview) {
-      ctx.fillStyle = g > 0.3 ? "#fbbf24" : "#fde68a";
-      ctx.beginPath();
-      ctx.moveTo(shipX, gY + 1);
-      ctx.lineTo(shipX - 4, gY + 8);
-      ctx.lineTo(shipX + 4, gY + 8);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-
-  // --------------------------------------------------------------------------
-  // MEJNIKI SLOVENSKE ZGODOVINE
-  // --------------------------------------------------------------------------
-  // Sličica mejnika za album zbirke: nebo leta mejnika, gore, tla in mejnik
-  drawLandmarkThumb(ctx, w, h, lm, unlocked) {
-    const prev = { W: this.W, H: this.H, gg: this.goldenGlow };
-    this.W = w;
-    this.H = h;
-    this.goldenGlow = lm.type === "portal2026" ? 0.6 : 0;
-    const sky = this.getSky(lm.year);
-    const gY = h - 18;
-    const grad = ctx.createLinearGradient(0, 0, 0, gY);
-    grad.addColorStop(0, rgba(sky.top));
-    grad.addColorStop(0.6, rgba(sky.mid));
-    grad.addColorStop(1, rgba(sky.bot));
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-    const farCol = mixRGB(mixRGB(sky.mid, sky.top, 0.35), [20, 26, 46], 0.35);
-    this.drawRange(ctx, 0, w, gY, lm.year * 7, farCol, sky.bot, 0.5, (x) => 18 + 26 * ridge(x * 0.012 + 1.3), true);
-    ctx.fillStyle = "#070b14";
-    ctx.fillRect(0, gY, w, h - gY);
-    ctx.save();
-    const scale = Math.min(1.25, (h - 30) / (lm.h + 10));
-    ctx.translate(w / 2, gY);
-    ctx.scale(scale, scale);
-    this.drawLandmark(ctx, 0, 0, lm, 1000, sky, true);
-    ctx.restore();
-    if (!unlocked) {
-      ctx.fillStyle = "rgba(6,10,20,0.82)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(226,232,240,0.55)";
-      ctx.font = "900 34px Fraunces, Georgia, serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("?", w / 2, h / 2);
-    }
-    this.W = prev.W;
-    this.H = prev.H;
-    this.goldenGlow = prev.gg;
-  }
-
-  drawLandmark(ctx, x, gY, lm, now, sky, skipLabel = false) {
-    const body = rgba(mixRGB([14, 20, 36], sky.top, 0.2));
-    const rim = rgba(mixRGB(sky.bot, [255, 255, 255], 0.25), 0.55);
-    const win = "rgba(255,200,110,0.95)";
-    const stone = rgba(mixRGB([30, 38, 58], sky.bot, 0.12));
+  drawLandmark(ctx, x, gY, lm, now, sky) {
+    const body = "#fff1e0";
+    const rim = "#d9b5a6";
+    const win = "#5a3f86";
+    const stone = "#f08a6c";
 
     ctx.save();
     ctx.translate(x, gY);
@@ -1420,13 +805,10 @@ class EralySceneRenderer {
         ctx.fillRect(-54, -26, 108, 3);
         for (const lx of [-40, 0, 40]) {
           ctx.fillRect(lx - 1, -40, 2, 14);
-          ctx.fillStyle = win;
-          ctx.shadowColor = "rgba(255,200,110,0.9)";
-          ctx.shadowBlur = 8;
+          ctx.fillStyle = "#ffb648";
           ctx.beginPath();
           ctx.arc(lx, -42, 3, 0, Math.PI * 2);
           ctx.fill();
-          ctx.shadowBlur = 0;
           ctx.fillStyle = body;
         }
         break;
@@ -1473,7 +855,6 @@ class EralySceneRenderer {
         break;
       }
       case "portal2026": {
-        ctx.globalCompositeOperation = "lighter";
         const cy = -46;
         const halo = ctx.createRadialGradient(0, cy, 10, 0, cy, 70);
         halo.addColorStop(0, "rgba(251,191,36,0.45)");
@@ -1483,8 +864,8 @@ class EralySceneRenderer {
         ctx.arc(0, cy, 70, 0, Math.PI * 2);
         ctx.fill();
         for (let i = 0; i < 3; i++) {
-          ctx.strokeStyle = `rgba(253,224,71,${0.9 - i * 0.25})`;
-          ctx.lineWidth = 3 - i;
+          ctx.strokeStyle = ["#ee5d48", "#ffb648", "#fff1e0"][i];
+          ctx.lineWidth = 6 - i;
           ctx.beginPath();
           const r = 32 + i * 5;
           const a0 = now * 0.002 * (i % 2 ? -1 : 1) + i;
@@ -1493,12 +874,11 @@ class EralySceneRenderer {
         }
         for (let i = 0; i < 10; i++) {
           const a = now * 0.003 + (i / 10) * Math.PI * 2;
-          ctx.fillStyle = "rgba(255,255,255,0.8)";
+          ctx.fillStyle = "#ee5d48";
           ctx.beginPath();
-          ctx.arc(Math.cos(a) * 22, cy + Math.sin(a) * 30, 1.3, 0, Math.PI * 2);
+          ctx.arc(Math.cos(a) * 22, cy + Math.sin(a) * 30, 1.6, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.globalCompositeOperation = "source-over";
         break;
       }
       default: {
@@ -1507,7 +887,6 @@ class EralySceneRenderer {
     }
     ctx.restore();
 
-    if (!skipLabel) this.drawLandmarkLabel(ctx, x, gY, lm, now);
   }
 
   starPath(ctx, x, y, R, r) {
@@ -1521,378 +900,4 @@ class EralySceneRenderer {
     ctx.fill();
   }
 
-  drawLandmarkLabel(ctx, x, gY, lm, now) {
-    const pulseT0 = this.landmarkPulse[lm.type];
-    const age = pulseT0 ? now - pulseT0 : Infinity;
-    const pulse = age < 1400 ? 1 - age / 1400 : 0;
-    const shipX = this.shipBaseX + this.shipDX;
-    const dist = Math.abs(x - shipX);
-    let a = (0.4 + 0.6 * smoothstep(40, 140, dist)) * (1 - this.speed * 0.55);
-    a = Math.max(a, pulse);
-    if (a < 0.03) return;
-
-    const isGoal = lm.type === "portal2026";
-    const topY = gY - lm.h - (this.isPreview ? 8 : 14);
-    const yearTxt = isGoal ? "🎯 2026" : `${lm.year}`;
-    const nameTxt = lm.name;
-    const scale = 1 + pulse * 0.18;
-
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.translate(x, topY);
-    ctx.scale(scale, scale);
-    ctx.font = "800 10px Inter, system-ui, sans-serif";
-    const yw = ctx.measureText(yearTxt).width;
-    ctx.font = "600 10px Inter, system-ui, sans-serif";
-    const nw = this.isPreview ? 0 : ctx.measureText(nameTxt).width;
-    const pad = 7;
-    const gap = nw ? 6 : 0;
-    const total = yw + nw + gap + pad * 2;
-
-    ctx.fillStyle = isGoal ? "rgba(251,191,36,0.95)" : "rgba(8,13,26,0.82)";
-    ctx.strokeStyle = isGoal ? "#fef08a" : pulse > 0 ? `rgba(253,224,71,${0.5 + pulse * 0.5})` : "rgba(255,255,255,0.18)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(-total / 2, -16, total, 17, 8.5);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-    ctx.font = "800 10px Inter, system-ui, sans-serif";
-    ctx.fillStyle = isGoal ? "#0b0f17" : "#fbbf24";
-    ctx.fillText(yearTxt, -total / 2 + pad, -7.5);
-    if (nw) {
-      ctx.font = "600 10px Inter, system-ui, sans-serif";
-      ctx.fillStyle = isGoal ? "#0b0f17" : "#e2e8f0";
-      ctx.fillText(nameTxt, -total / 2 + pad + yw + gap, -7.5);
-    }
-    ctx.restore();
-
-    if (pulse > 0) {
-      ctx.save();
-      ctx.strokeStyle = `rgba(253,224,71,${pulse * 0.8})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(x, gY, 20 + (1 - pulse) * 60, 4 + (1 - pulse) * 10, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  // --------------------------------------------------------------------------
-  // DELCI
-  // --------------------------------------------------------------------------
-  drawParticles(ctx, dt) {
-    const f = dt / 16.67;
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const p = this.particles[i];
-      p.x += p.vx * f;
-      p.y += p.vy * f;
-      p.vy += (p.gravity || 0) * f;
-      p.vx *= Math.pow(0.985, f);
-      if (p.grow) p.size += p.grow * f;
-      p.life -= p.decay * f;
-      if (p.life <= 0) {
-        this.particles.splice(i, 1);
-        continue;
-      }
-      if (p.glow) {
-        ctx.globalCompositeOperation = "lighter";
-        ctx.fillStyle = rgba(p.color, p.life * 0.25);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = rgba(p.color, p.life);
-      } else {
-        ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = rgba(p.color, p.life * 0.6);
-      }
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalCompositeOperation = "source-over";
-  }
-
-  drawArrivalRing(ctx, now, x, y) {
-    if (!this.arrival) return;
-    const age = now - this.arrival.t0;
-    if (age > 900) {
-      this.arrival = null;
-      return;
-    }
-    const t = age / 900;
-    const kind = this.arrival.kind;
-    const col = kind === "golden" ? [253, 224, 71] : kind === "stall" ? [248, 113, 113] : [110, 231, 183];
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-    ctx.strokeStyle = rgba(col, (1 - t) * 0.85);
-    ctx.lineWidth = 3 * (1 - t) + 0.5;
-    ctx.beginPath();
-    ctx.arc(x, y, 20 + t * (kind === "golden" ? 140 : 80), 0, Math.PI * 2);
-    ctx.stroke();
-    if (kind === "golden") {
-      ctx.strokeStyle = rgba([255, 255, 255], (1 - t) * 0.6);
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(x, y, 10 + t * 90, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // --------------------------------------------------------------------------
-  // ČASOPLOV
-  // --------------------------------------------------------------------------
-  drawTimeAirship(ctx, now, x, y) {
-    const s = this.shipScale;
-    const g = this.goldenGlow > 0.3;
-    const stalling = this.isFlying && this.flightKind === "stall";
-    const jitter = stalling ? (Math.random() - 0.5) * 1.6 : 0;
-
-    ctx.save();
-    ctx.translate(x + jitter, y);
-    ctx.rotate(this.shipPitch);
-    ctx.scale(s, s);
-
-    // Topel sij svetilke pod gondolo
-    const lamp = ctx.createRadialGradient(0, 34, 2, 0, 34, 48);
-    lamp.addColorStop(0, g ? "rgba(253,224,71,0.35)" : "rgba(255,200,120,0.22)");
-    lamp.addColorStop(1, "rgba(255,200,120,0)");
-    ctx.fillStyle = lamp;
-    ctx.beginPath();
-    ctx.arc(0, 34, 48, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Plamen potisnika
-    if ((this.speed > 0.05 && !stalling) || this.isPreview) {
-      const flen = 10 + this.speed * 46 + Math.random() * 7;
-      ctx.globalCompositeOperation = "lighter";
-      const fg = ctx.createLinearGradient(-30, 0, -30 - flen, 0);
-      fg.addColorStop(0, "rgba(255,255,255,0.95)");
-      fg.addColorStop(0.3, g ? "rgba(253,224,71,0.9)" : "rgba(52,211,153,0.85)");
-      fg.addColorStop(1, g ? "rgba(245,158,11,0)" : "rgba(59,130,246,0)");
-      ctx.fillStyle = fg;
-      ctx.beginPath();
-      ctx.moveTo(-29, 23);
-      ctx.quadraticCurveTo(-30 - flen * 0.6, 21, -30 - flen, 27);
-      ctx.quadraticCurveTo(-30 - flen * 0.6, 33, -29, 31);
-      ctx.closePath();
-      ctx.fill();
-      ctx.globalCompositeOperation = "source-over";
-    }
-
-    // Repne plavuti
-    const finGrad = ctx.createLinearGradient(-60, -26, -40, 18);
-    finGrad.addColorStop(0, g ? "#fde68a" : "#f59e0b");
-    finGrad.addColorStop(1, g ? "#b45309" : "#9a3412");
-    ctx.fillStyle = finGrad;
-    ctx.strokeStyle = "rgba(15,23,42,0.85)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(-38, -16);
-    ctx.lineTo(-62, -30);
-    ctx.quadraticCurveTo(-60, -16, -50, -8);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(-38, 2);
-    ctx.lineTo(-62, 16);
-    ctx.quadraticCurveTo(-60, 2, -50, -6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Vrvi
-    ctx.strokeStyle = "rgba(203,213,225,0.85)";
-    ctx.lineWidth = 1;
-    for (const rx of [-22, -8, 8, 22]) {
-      ctx.beginPath();
-      ctx.moveTo(rx, 10);
-      ctx.lineTo(rx * 0.72, 22);
-      ctx.stroke();
-    }
-
-    // Balon (trup)
-    const hull = ctx.createLinearGradient(0, -30, 0, 14);
-    if (g) {
-      hull.addColorStop(0, "#fff7cc");
-      hull.addColorStop(0.45, "#fbbf24");
-      hull.addColorStop(1, "#92400e");
-    } else {
-      hull.addColorStop(0, "#ffffff");
-      hull.addColorStop(0.5, "#dbe3ee");
-      hull.addColorStop(1, "#7c8aa3");
-    }
-    ctx.fillStyle = hull;
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.ellipse(0, -8, 50, 21, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.save();
-    ctx.clip();
-    // Rebra
-    ctx.strokeStyle = g ? "rgba(146,64,14,0.35)" : "rgba(51,65,85,0.25)";
-    ctx.lineWidth = 1;
-    for (const rx of [-30, -12, 6, 24]) {
-      ctx.beginPath();
-      ctx.ellipse(rx, -8, 6, 21, 0, -Math.PI / 2, Math.PI / 2);
-      ctx.stroke();
-    }
-    // Pas
-    ctx.fillStyle = g ? "#b45309" : "#d97706";
-    ctx.fillRect(-52, -11, 104, 6);
-    ctx.fillStyle = "rgba(255,255,255,0.25)";
-    ctx.fillRect(-52, -11, 104, 1.2);
-    // Odsev
-    ctx.fillStyle = "rgba(255,255,255,0.45)";
-    ctx.beginPath();
-    ctx.ellipse(-8, -21, 28, 4.5, -0.05, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.ellipse(0, -8, 50, 21, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Nosna kapa
-    ctx.fillStyle = g ? "#fde047" : "#f59e0b";
-    ctx.beginPath();
-    ctx.arc(48, -8, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Tri zvezde na pasu
-    ctx.fillStyle = "#fef08a";
-    for (const sx of [-14, 0, 14]) this.starPath(ctx, sx, -8, 3, 1.3);
-
-    // Gondola
-    const gond = ctx.createLinearGradient(0, 21, 0, 35);
-    gond.addColorStop(0, "#92400e");
-    gond.addColorStop(1, "#451a03");
-    ctx.fillStyle = gond;
-    ctx.strokeStyle = "#fbbf24";
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    ctx.roundRect(-23, 21, 46, 13, [3, 3, 7, 7]);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "rgba(255,210,120,0.95)";
-    for (const wx of [-13, -3]) {
-      ctx.beginPath();
-      ctx.arc(wx, 28, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Popotnik s šalom
-    ctx.fillStyle = "#10b981";
-    ctx.fillRect(8, 15, 7, 7);
-    ctx.fillStyle = "#fde68a";
-    ctx.beginPath();
-    ctx.arc(11.5, 12, 3.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#1e293b";
-    ctx.beginPath();
-    ctx.ellipse(11.5, 9, 4.6, 1.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillRect(9.2, 5.5, 4.6, 3.5);
-    // šal plapola glede na hitrost
-    const scarfLen = 8 + this.speed * 16;
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath();
-    ctx.moveTo(9, 15.5);
-    for (let i = 0; i <= 6; i++) {
-      const t = i / 6;
-      ctx.lineTo(9 - t * scarfLen, 15.5 + Math.sin(now * 0.02 + t * 6) * (1 + this.speed * 2.5) * t + t * (1 - this.speed) * 5);
-    }
-    for (let i = 6; i >= 0; i--) {
-      const t = i / 6;
-      ctx.lineTo(9 - t * scarfLen, 18 + Math.sin(now * 0.02 + t * 6) * (1 + this.speed * 2.5) * t + t * (1 - this.speed) * 5);
-    }
-    ctx.closePath();
-    ctx.fill();
-    // daljnogled
-    ctx.strokeStyle = "#fbbf24";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(14, 13);
-    ctx.lineTo(21, 11);
-    ctx.stroke();
-
-    // Propeler (disk zabrisa ob hitrosti)
-    ctx.translate(-27, 27);
-    const spin = Math.cos(this.propellerAngle);
-    if (this.speed > 0.15 && !stalling) {
-      ctx.fillStyle = `rgba(226,232,240,${0.12 + this.speed * 0.2})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 2.5, 11, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = "#f8fafc";
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(0, -spin * 11);
-    ctx.lineTo(0, spin * 11);
-    ctx.stroke();
-    ctx.fillStyle = "#475569";
-    ctx.beginPath();
-    ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  // --------------------------------------------------------------------------
-  // NASLOVNA KARTA OBDOBJA
-  // --------------------------------------------------------------------------
-  drawEraBanner(ctx, now) {
-    const b = this.eraBanner;
-    if (!b) return;
-    const age = now - b.t0;
-    const dur = 1700;
-    if (age > dur) {
-      this.eraBanner = null;
-      return;
-    }
-    const inT = smoothstep(0, 220, age);
-    const outT = 1 - smoothstep(dur - 380, dur, age);
-    const a = inT * outT;
-    const W = this.W;
-    const cy = this.H * 0.68;
-
-    ctx.save();
-    const band = ctx.createLinearGradient(0, 0, W, 0);
-    band.addColorStop(0, "rgba(2,6,16,0)");
-    band.addColorStop(0.5, `rgba(2,6,16,${0.72 * a})`);
-    band.addColorStop(1, "rgba(2,6,16,0)");
-    ctx.fillStyle = band;
-    ctx.fillRect(0, cy - 26, W, 52);
-
-    // Svetlobni sweep
-    const sweepX = lerp(-W * 0.2, W * 1.2, smoothstep(0, 900, age));
-    const sweep = ctx.createLinearGradient(sweepX - 80, 0, sweepX + 80, 0);
-    sweep.addColorStop(0, "rgba(186,230,253,0)");
-    sweep.addColorStop(0.5, `rgba(186,230,253,${0.7 * a})`);
-    sweep.addColorStop(1, "rgba(186,230,253,0)");
-    ctx.fillStyle = sweep;
-    ctx.fillRect(0, cy - 26, W, 1.2);
-    ctx.fillRect(0, cy + 25, W, 1.2);
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.globalAlpha = a;
-    ctx.fillStyle = "#7dd3fc";
-    ctx.font = "800 9.5px Inter, system-ui, sans-serif";
-    ctx.fillText(`VSTOP V OBDOBJE ${b.code}`.split("").join(String.fromCharCode(8202)), W / 2, cy - 11);
-    const spread = (1 - inT) * 8;
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `900 ${W < 520 ? 19 : 26}px Fraunces, Georgia, serif`;
-    ctx.shadowColor = "rgba(125,211,252,0.8)";
-    ctx.shadowBlur = 14;
-    ctx.fillText(b.name, W / 2 + spread, cy + 8);
-    ctx.restore();
-  }
 }
