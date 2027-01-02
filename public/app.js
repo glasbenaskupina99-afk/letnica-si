@@ -2402,18 +2402,38 @@ const ACHIEVEMENTS = [
   { id: "first-flight", icon: "🛫", name: "Prvi polet", desc: "Odigraj svoj prvi dnevni izziv.", test: (c) => c.daily.length >= 1 },
   { id: "daily-10", icon: "🗓️", name: "Stalni potnik", desc: "Odigraj 10 dnevnih izzivov.", test: (c) => c.daily.length >= 10 },
   { id: "daily-50", icon: "📚", name: "Kronist", desc: "Odigraj 50 dnevnih izzivov.", test: (c) => c.daily.length >= 50 },
+  { id: "daily-100", icon: "💯", name: "Stoti polet", desc: "Odigraj 100 dnevnih izzivov.", test: (c) => c.daily.length >= 100 },
   { id: "streak-3", icon: "🔥", name: "Na ognju", desc: "Dnevni niz 3 dni zapored.", test: (c) => c.streak >= 3 },
   { id: "streak-7", icon: "⚡", name: "Teden v časoplovu", desc: "Dnevni niz 7 dni zapored.", test: (c) => c.streak >= 7 },
   { id: "streak-30", icon: "🌙", name: "Mesec brez premora", desc: "Dnevni niz 30 dni zapored.", test: (c) => c.streak >= 30 },
+  { id: "streak-100", icon: "☄️", name: "Sto dni brez premora", desc: "Dnevni niz 100 dni zapored.", test: (c) => c.streak >= 100 },
   { id: "exact-1", icon: "🎯", name: "Zadetek v nulo", desc: "Prvič zadeni točno letnico.", test: (c) => c.anyExact },
   { id: "exact-3", icon: "🏹", name: "Ostrostrelec", desc: "V eni igri zadeni vsaj 3 letnice točno.", test: (c) => c.maxExactInGame >= 3 },
+  { id: "exact-row", icon: "🎳", name: "Dvojni zadetek", desc: "Zadeni točno dve letnici zapored v isti igri.", test: (c) => c.exactInRow },
+  { id: "exact-10", icon: "🎖️", name: "Deset v nulo", desc: "Točno zadeni letnice 10 različnih dogodkov.", test: (c) => c.exactEvents.length >= 10 },
+  { id: "exact-eras", icon: "🌈", name: "Mojster vseh obdobij", desc: "Zadeni točno vsaj eno letnico v vsakem od petih obdobij.", test: (c) => new Set(c.exactEvents.map((e) => e.era)).size >= 5 },
+  { id: "exact-hard", icon: "🌰", name: "Trd oreh", desc: "Točno zadeni letnico dogodka najvišje zahtevnosti.", test: (c) => c.exactEvents.some((e) => e.difficulty === 5) },
+  { id: "exact-ancient", icon: "🏺", name: "Sledi davnine", desc: "Točno zadeni letnico dogodka pred letom 1000.", test: (c) => c.exactEvents.some((e) => e.year < 1000) },
+  { id: "year-623", icon: "🪨", name: "Do Karantanije", desc: "V dnevnem izzivu prileti vsaj do leta 623.", test: (c) => c.bestYear >= 623 },
+  { id: "year-1550", icon: "📖", name: "Do Trubarja", desc: "V dnevnem izzivu prileti vsaj do leta 1550.", test: (c) => c.bestYear >= 1550 },
   { id: "year-1800", icon: "🕯️", name: "Do pomladi narodov", desc: "V dnevnem izzivu prileti vsaj do leta 1800.", test: (c) => c.bestYear >= 1800 },
   { id: "year-1950", icon: "📻", name: "V 20. stoletje", desc: "V dnevnem izzivu prileti vsaj do leta 1950.", test: (c) => c.bestYear >= 1950 },
   { id: "year-2026", icon: "🏆", name: "Pristanek v sedanjosti", desc: "Prileti do sedanjosti — vseh 5 letnic točno (dnevni izziv ali prosta igra).", test: (c) => isLanding(c.bestYear) || c.perfectGame },
   { id: "all-close", icon: "🧭", name: "Vsestranski", desc: "V eni igri vseh 5 letnic zgreši za največ 10 let.", test: (c) => c.allCloseGame },
+  { id: "all-close-5", icon: "⏱️", name: "Švicarska ura", desc: "V eni igri vseh 5 letnic zgreši za največ 5 let.", test: (c) => c.allVeryCloseGame },
+  { id: "comeback", icon: "🦅", name: "Feniks", desc: "Prvo letnico zgreši za več kot 100 let, a igro končaj z vsaj 3000 točkami.", test: (c) => c.comeback },
   { id: "archivist", icon: "🗄️", name: "Arhivar", desc: "Iz koledarja odigraj 5 zamujenih izzivov.", test: (c) => c.catchUps >= 5 },
+  { id: "seen-100", icon: "🔎", name: "Raziskovalni duh", desc: "Odkrij 100 različnih dogodkov.", test: (c) => c.seenCount >= 100 },
+  { id: "seen-300", icon: "🧠", name: "Hodeča enciklopedija", desc: "Odkrij 300 različnih dogodkov.", test: (c) => c.seenCount >= 300 },
+  { id: "night-owl", icon: "🦉", name: "Nočni polet", desc: "Dnevni izziv končaj med polnočjo in peto uro zjutraj.", test: (c) => c.nightGame },
+  { id: "new-year", icon: "🎆", name: "Novoletni polet", desc: "Dnevni izziv odigraj 1. ali 2. januarja.", test: (c) => c.playedOn("01-01", "01-02") },
+  { id: "holiday", icon: "🇸🇮", name: "Praznični polet", desc: "Dnevni izziv odigraj 8. februarja, 27. aprila, 25. junija ali 26. decembra.", test: (c) => c.playedOn("02-08", "04-27", "06-25", "12-26") },
   { id: "freeplay-10", icon: "🔀", name: "Trening dela mojstra", desc: "Odigraj 10 prostih iger.", test: (c) => c.freeplayTotal >= 10 },
-  { id: "collector", icon: "🏛️", name: "Zbiratelj mejnikov", desc: "Odkleni vse mejnike v zbirki.", test: (c) => c.unlockedAll }
+  { id: "collector", icon: "🏛️", name: "Zbiratelj mejnikov", desc: "Odkleni vse mejnike v zbirki.", test: (c) => c.unlockedAll },
+  { id: "cover-1", icon: "📰", name: "Prva naslovnica", desc: "V Časopisnem Časolovu ugani letnico prvega časopisa.", test: (c) => c.coversFound >= 1 },
+  { id: "cover-10", icon: "🗞️", name: "Časopisni zbiralec", desc: "V Časopisnem Časolovu odkrij 10 različnih časopisov.", test: (c) => c.coversFound >= 10 },
+  { id: "cover-first", icon: "🔮", name: "Iz prve roke", desc: "Letnico naslovnice dneva ugani v prvem poskusu.", test: (c) => c.coverFirstTry },
+  { id: "both-games", icon: "🤝", name: "Dvojni dan", desc: "Odigraj dnevni izziv in naslovnico istega dne.", test: (c) => c.bothGames }
 ];
 
 function achievementContext(lastGuesses) {
@@ -2421,6 +2441,11 @@ function achievementContext(lastGuesses) {
   const games = daily.map(([, e]) => e.guesses || []);
   if (lastGuesses && lastGuesses.length === 5) games.push(lastGuesses);
   const exactCounts = games.map((gs) => gs.filter(isExactGuess).length);
+  const within = (years) => games.some((gs) => gs.length === 5 && gs.every((g) => !g.timedOut && g.diff !== null && g.diff <= years));
+  const seen = Object.entries(state.seen).filter(([id]) => EVENT_BY_ID.has(id));
+  // Izzivi, odigrani na svoj dan (ne kot zamujeni)
+  const onTime = daily.filter(([key, e]) => e.completedAt && formatDateKey(new Date(e.completedAt)) === key).map(([key]) => key);
+  const covers = window.CasolovNaslovnice.read();
   return {
     daily,
     streak: state.streak,
@@ -2429,7 +2454,17 @@ function achievementContext(lastGuesses) {
     bestYear: daily.length ? Math.max(...daily.map(([, e]) => reachedYearOf(e))) : 0,
     // Pristanek v sedanjosti šteje tudi v prosti igri (5 točnih letnic)
     perfectGame: games.some((gs) => gs.length === 5 && gs.every(isExactGuess)),
-    allCloseGame: games.some((gs) => gs.length === 5 && gs.every((g) => !g.timedOut && g.diff !== null && g.diff <= 10)),
+    allCloseGame: within(10),
+    allVeryCloseGame: within(5),
+    exactInRow: games.some((gs) => gs.some((g, i) => i > 0 && isExactGuess(g) && isExactGuess(gs[i - 1]))),
+    exactEvents: seen.filter(([, v]) => v.d === 0).map(([id]) => EVENT_BY_ID.get(id)),
+    seenCount: seen.length,
+    comeback: games.some((gs) => gs.length === 5 && !gs[0].timedOut && gs[0].diff > 100 && gs.reduce((sum, g) => sum + (g.points || 0), 0) >= 3000),
+    nightGame: daily.some(([, e]) => e.completedAt && new Date(e.completedAt).getHours() < 5),
+    playedOn: (...days) => onTime.some((key) => days.includes(key.slice(5))),
+    coversFound: Object.keys(covers.found).length,
+    coverFirstTry: Object.values(covers.days).some((x) => x && x.w === true && Array.isArray(x.g) && x.g.length === 1),
+    bothGames: daily.some(([key]) => playedNaslovnica(key)),
     catchUps: daily.filter(([key, e]) => e.completedAt && formatDateKey(new Date(e.completedAt)) > key).length,
     freeplayTotal: state.freeplayTotal,
     unlockedAll: state.unlocked.length >= LANDMARKS.length
@@ -2447,12 +2482,34 @@ function checkAchievements(lastGuesses) {
   return fresh;
 }
 
+// Ob odprtju strani: dosežke iz Časopisnega Časolova objavi kot nove; kar je
+// igralec izpolnil že pred dodajanjem novih dosežkov, pa povzame v enem oblačku
+const ACHIEVEMENTS_KNOWN_KEY = "casolov_achievements_known";
+
+function catchUpAchievements() {
+  const fresh = checkAchievements(null);
+  let known = null;
+  try {
+    known = Number(localStorage.getItem(ACHIEVEMENTS_KNOWN_KEY));
+    localStorage.setItem(ACHIEVEMENTS_KNOWN_KEY, String(ACHIEVEMENTS.length));
+  } catch {
+    /* zasebni način */
+  }
+  if (fresh.length === 0) return;
+  if (known === ACHIEVEMENTS.length) announceAchievements(fresh);
+  else
+    setTimeout(
+      () => showToast(`<span class="toast-k">V igri so novi dosežki</span><strong>✨ Že odklenjenih: ${fresh.length}</strong>`, () => openStatsAt("stats-achievements-head")),
+      1200
+    );
+}
+
 function announceAchievements(list) {
   list = list || [];
   // Največ trije oblački naenkrat; ostale povzame zadnji
   if (list.length > 3) {
     const rest = list.length - 2;
-    list = [...list.slice(0, 2), { icon: "✨", name: `in še ${rest} ${rest === 3 || rest === 4 ? "dosežki" : "dosežkov"}` }];
+    list = [...list.slice(0, 2), { icon: "✨", name: `in še ${rest} ${rest === 2 ? "dosežka" : rest === 3 || rest === 4 ? "dosežki" : "dosežkov"}` }];
   }
   list.forEach((a, i) =>
     setTimeout(() => {
@@ -2526,12 +2583,16 @@ function closeModal(id) {
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
   loadPersistedState();
-  window.addEventListener("pageshow", (e) => e.persisted && syncSharedState());
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    syncSharedState();
+    catchUpAchievements();
+  });
   window.addEventListener("storage", (e) => e.key === STORAGE_KEY && syncSharedState());
   reportVisitAnonymously();
   initSupport();
   document.querySelectorAll("[data-support]").forEach((el) => el.addEventListener("click", () => openSupportModal()));
-  checkAchievements(null); // obstoječim igralcem tiho odkleni že izpolnjene dosežke
+  catchUpAchievements();
   applyTheme();
   updateTopbarStreak();
 
